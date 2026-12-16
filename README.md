@@ -40,6 +40,13 @@ uv run python scripts/query_demo.py -s all
 # 5. Run tests
 uv run python tests/test_bm25_rag.py
 
-# 6. (Optional) Start FastAPI endpoint for agent / frontend integration
+# 6. Evaluate Recall@3, Recall@5, Recall@10 against ground truth
+uv run python scripts/evaluate_rag.py
+
+# 7. Test live AI model response (put your API key in .env first)
+uv run python scripts/test_llm_rag.py -s misalignment
+uv run python scripts/test_llm_rag.py -q "What bearing and grease does MG160MA use?"
+
+# 8. (Optional) Start FastAPI endpoint for agent / frontend integration
 uv run uvicorn rag.api:app --reload --port 8000
 ```

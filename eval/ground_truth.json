@@ -1,0 +1,216 @@
+{
+  "version": "1.1",
+  "description": "30-query ground-truth IR evaluation benchmark for the OCP Predictive Vibration Monitoring BM25F RAG system (OEM datasheets, spare parts, ISO 20816-3 / IEC 60034-14 standards, fault diagnostic playbooks, OCP architecture, vibration datasets, and conversational engineer queries).",
+  "queries": [
+    {
+      "id": "Q01",
+      "category": "oem_specs",
+      "query": "What DE and NDE bearing designation and lubricant does motor MG160MA use?",
+      "relevant_chunk_ids": ["mg160ma_sec_13"],
+      "relevant_source_files": ["Motor_MG160MA_datasheet.pdf"]
+    },
+    {
+      "id": "Q02",
+      "category": "oem_specs",
+      "query": "What is the relubrication interval and grease quantity for motor MG180MB?",
+      "relevant_chunk_ids": ["mg180mb_sec_13"],
+      "relevant_source_files": ["Motor_MG180MB_datasheet.pdf"]
+    },
+    {
+      "id": "Q03",
+      "category": "oem_specs",
+      "query": "MG160MA rated power speed full load current and PTC protection",
+      "relevant_chunk_ids": ["mg160ma_sec_09", "mg160ma_sec_12"],
+      "relevant_source_files": ["Motor_MG160MA_datasheet.pdf"]
+    },
+    {
+      "id": "Q04",
+      "category": "oem_specs",
+      "query": "What shaft seal materials and rubber bellows design does pump NK80-250 have?",
+      "relevant_chunk_ids": ["nk80-250_sec_02"],
+      "relevant_source_files": ["Pump_NK80-250_datasheet.pdf"]
+    },
+    {
+      "id": "Q05",
+      "category": "oem_specs",
+      "query": "Pump NK80-250 rated flow rated head impeller diameter and shaft seal code BQQE",
+      "relevant_chunk_ids": ["nk80-250_sec_08"],
+      "relevant_source_files": ["Pump_NK80-250_datasheet.pdf"]
+    },
+    {
+      "id": "Q06",
+      "category": "oem_specs",
+      "query": "Pump NK80-160 inlet outlet flange size DN 100 DN 80 coupling type and maximum operating pressure",
+      "relevant_chunk_ids": ["nk80-160_sec_11"],
+      "relevant_source_files": ["Pump_NK80-160_datasheet.pdf"]
+    },
+    {
+      "id": "Q07",
+      "category": "oem_specs",
+      "query": "How does the NK80-250 back pull-out design allow pump servicing without disturbing pipework?",
+      "relevant_chunk_ids": ["nk80-250_sec_01"],
+      "relevant_source_files": ["Pump_NK80-250_datasheet.pdf"]
+    },
+    {
+      "id": "Q08",
+      "category": "spare_parts",
+      "query": "NK80-250 coupling spare part kit number and rubber blocks kit",
+      "relevant_chunk_ids": ["nk80-250_spares_01", "nk80-250_spares_03"],
+      "relevant_source_files": ["Pump_NK80-250_datasheet.pdf"]
+    },
+    {
+      "id": "Q09",
+      "category": "spare_parts",
+      "query": "NK80-160 pump bearing kit and coupling kit part numbers",
+      "relevant_chunk_ids": ["nk80-160_spares_01"],
+      "relevant_source_files": ["Pump_NK80-160_datasheet.pdf"]
+    },
+    {
+      "id": "Q10",
+      "category": "spare_parts",
+      "query": "Spare bearing kit part number for MG180MB motor 6310.Z.C4",
+      "relevant_chunk_ids": ["mg180mb_spares_01"],
+      "relevant_source_files": ["Motor_MG180MB_datasheet.pdf"]
+    },
+    {
+      "id": "Q11",
+      "category": "spare_parts",
+      "query": "Replacement impeller part number for pump NK80-250",
+      "relevant_chunk_ids": ["nk80-250_spares_06"],
+      "relevant_source_files": ["Pump_NK80-250_datasheet.pdf"]
+    },
+    {
+      "id": "Q12",
+      "category": "spare_parts",
+      "query": "MG160MA motor foot kit gaskets and lubrication nipple spare parts",
+      "relevant_chunk_ids": ["mg160ma_spares_03"],
+      "relevant_source_files": ["Motor_MG160MA_datasheet.pdf"]
+    },
+    {
+      "id": "Q13",
+      "category": "vibration_standards",
+      "query": "IEC 60034-14 factory no-load vibration measurement report and limits for MG160MA",
+      "relevant_chunk_ids": ["mg160ma_vibration_report", "iso_20816_fault_diagnostics_05"],
+      "relevant_source_files": ["Motor_MG160MA_datasheet.pdf", "iso_20816_fault_diagnostics.md"]
+    },
+    {
+      "id": "Q14",
+      "category": "vibration_standards",
+      "query": "IEC 60034-14 vibration measurement values for 22 kW motor MG180MB",
+      "relevant_chunk_ids": ["mg180mb_vibration_report", "iso_20816_fault_diagnostics_05"],
+      "relevant_source_files": ["Motor_MG180MB_datasheet.pdf", "iso_20816_fault_diagnostics.md"]
+    },
+    {
+      "id": "Q15",
+      "category": "vibration_standards",
+      "query": "ISO 20816-3 Zone A B C D vibration velocity RMS thresholds for centrifugal pumps Group 4",
+      "relevant_chunk_ids": ["iso_20816_fault_diagnostics_04"],
+      "relevant_source_files": ["iso_20816_fault_diagnostics.md"]
+    },
+    {
+      "id": "Q16",
+      "category": "vibration_standards",
+      "query": "How do ML severity levels 0 to 6 map to Health Index and maintenance urgency?",
+      "relevant_chunk_ids": ["iso_20816_fault_diagnostics_06"],
+      "relevant_source_files": ["iso_20816_fault_diagnostics.md"]
+    },
+    {
+      "id": "Q17",
+      "category": "fault_diagnostics",
+      "query": "Shaft coupling misalignment vibration signature 2X exceeding 1X high axial vibration action",
+      "relevant_chunk_ids": ["iso_20816_fault_diagnostics_08"],
+      "relevant_source_files": ["iso_20816_fault_diagnostics.md"]
+    },
+    {
+      "id": "Q18",
+      "category": "fault_diagnostics",
+      "query": "Bearing outer race BPFO inner race BPFI envelope demodulation and grease contamination actions",
+      "relevant_chunk_ids": ["iso_20816_fault_diagnostics_10"],
+      "relevant_source_files": ["iso_20816_fault_diagnostics.md"]
+    },
+    {
+      "id": "Q19",
+      "category": "fault_diagnostics",
+      "query": "Centrifugal pump cavitation broadband noise NPSH suction strainer and seal check",
+      "relevant_chunk_ids": ["iso_20816_fault_diagnostics_13"],
+      "relevant_source_files": ["iso_20816_fault_diagnostics.md"]
+    },
+    {
+      "id": "Q20",
+      "category": "fault_diagnostics",
+      "query": "Broken rotor bar MCSA current sidebands slip frequency and stator winding short 100 Hz",
+      "relevant_chunk_ids": ["iso_20816_fault_diagnostics_16", "iso_20816_fault_diagnostics_17"],
+      "relevant_source_files": ["iso_20816_fault_diagnostics.md"]
+    },
+    {
+      "id": "Q21",
+      "category": "fault_diagnostics",
+      "query": "Loose foot and soft foot mechanical looseness multiple harmonics bolt torque shim",
+      "relevant_chunk_ids": ["iso_20816_fault_diagnostics_11"],
+      "relevant_source_files": ["iso_20816_fault_diagnostics.md"]
+    },
+    {
+      "id": "Q22",
+      "category": "system_architecture",
+      "query": "Bandwidth and detectable faults of ADXL345 ADXL1005 and IEPE OCP vibration sensors",
+      "relevant_chunk_ids": ["ocp_system_architecture_03"],
+      "relevant_source_files": ["ocp_system_architecture.md"]
+    },
+    {
+      "id": "Q23",
+      "category": "system_architecture",
+      "query": "How does OCP behaviour analytics compute Mahalanobis distance CUSUM and Health Index?",
+      "relevant_chunk_ids": ["ocp_system_architecture_05"],
+      "relevant_source_files": ["ocp_system_architecture.md"]
+    },
+    {
+      "id": "Q24",
+      "category": "system_architecture",
+      "query": "Role of specialist ML models orchestrator and LLM agent governance rule",
+      "relevant_chunk_ids": ["ocp_system_architecture_06"],
+      "relevant_source_files": ["ocp_system_architecture.md"]
+    },
+    {
+      "id": "Q25",
+      "category": "datasets",
+      "query": "Which public pump dataset has real centrifugal pumps cavitation and 1 to 6 severity levels and how to avoid train test leakage?",
+      "relevant_chunk_ids": ["vibration_datasets_catalog_02", "vibration_datasets_catalog_03_p01", "vibration_datasets_catalog_06"],
+      "relevant_source_files": ["vibration_datasets_catalog.md"]
+    },
+    {
+      "id": "Q26",
+      "category": "engineer_natural",
+      "query": "Why is my centrifugal pump making a crackling gravel noise with fluctuating discharge pressure?",
+      "relevant_chunk_ids": ["iso_20816_fault_diagnostics_13"],
+      "relevant_source_files": ["iso_20816_fault_diagnostics.md"]
+    },
+    {
+      "id": "Q27",
+      "category": "engineer_natural",
+      "query": "What action is required if vibration velocity exceeds 7.1 mm/s on a base-frame centrifugal pump?",
+      "relevant_chunk_ids": ["iso_20816_fault_diagnostics_04", "iso_20816_fault_diagnostics_06"],
+      "relevant_source_files": ["iso_20816_fault_diagnostics.md"]
+    },
+    {
+      "id": "Q28",
+      "category": "engineer_natural",
+      "query": "How often should we regrease the 11 kW motor bearings and what grease do we use?",
+      "relevant_chunk_ids": ["mg160ma_sec_09", "mg160ma_sec_13"],
+      "relevant_source_files": ["Motor_MG160MA_datasheet.pdf"]
+    },
+    {
+      "id": "Q29",
+      "category": "engineer_natural",
+      "query": "Which spare kit should we order when the elastomeric coupling blocks wear out on the 1475 rpm pump?",
+      "relevant_chunk_ids": ["nk80-250_spares_01", "nk80-250_spares_03"],
+      "relevant_source_files": ["Pump_NK80-250_datasheet.pdf"]
+    },
+    {
+      "id": "Q30",
+      "category": "engineer_natural",
+      "query": "Can the LLM agent diagnose a fault directly without the specialist ML model?",
+      "relevant_chunk_ids": ["ocp_system_architecture_06"],
+      "relevant_source_files": ["ocp_system_architecture.md"]
+    }
+  ]
+}

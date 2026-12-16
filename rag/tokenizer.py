@@ -96,6 +96,24 @@ QUERY_SYNONYMS: dict[str, list[str]] = {
     "spares": ["spare", "kit", "part"],
     "parts": ["spare", "kit", "part"],
     "vibration": ["rms", "velocity", "severity"],
+    # French <-> English industrial vibration terms (supports E19 and bilingual OCP queries)
+    "désalignement": ["misalignment", "2x", "1x", "coupling"],
+    "desalignement": ["misalignment", "2x", "1x", "coupling"],
+    "balourd": ["unbalance", "imbalance", "1x"],
+    "roulement": ["bearing", "ball", "race"],
+    "roulements": ["bearing", "ball", "race"],
+    "vitesse": ["speed", "rpm", "1x", "2x"],
+    "pic": ["peak", "amplitude", "2x", "1x"],
+    "deux": ["2x", "twice"],
+    "graissage": ["relubrication", "lubrication", "grease"],
+    "lubrification": ["relubrication", "lubrication", "grease"],
+    "accouplement": ["coupling", "spacer"],
+    "pompe": ["pump", "centrifugal"],
+    "moteur": ["motor"],
+    "ultrasonic": ["see", "150", "500", "nyquist"],
+    "npsh3": ["npsh", "cavitation", "inception", "head"],
+    "licence": ["license", "commercial", "rights"],
+    "license": ["licence", "commercial", "rights"],
 }
 
 # Patterns that should be normalized into unified compound tokens
@@ -106,6 +124,11 @@ _MODEL_PATTERNS: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"\bmg\s*160\s*ma\w*\b", re.IGNORECASE), "mg160ma"),
     (re.compile(r"\bmg\s*180\s*mb\w*\b", re.IGNORECASE), "mg180mb"),
     (re.compile(r"\biso[\s\-]*20816(?:[\s\-]*3)?\b", re.IGNORECASE), "iso20816-3"),
+    (re.compile(r"\biso[\s\-]*13373(?:[\s\-]*9)?\b", re.IGNORECASE), "iso13373-9"),
+    (re.compile(r"\biso[\s\-]*20958\b", re.IGNORECASE), "iso20958"),
+    (re.compile(r"\biso[\s\-]*10816(?:[\s\-]*7)?\b", re.IGNORECASE), "iso10816-7"),
+    (re.compile(r"\biso[\s\-]*15243\b", re.IGNORECASE), "iso15243"),
+    (re.compile(r"\biso[\s\-]*13379(?:[\s\-]*1)?\b", re.IGNORECASE), "iso13379-1"),
     (re.compile(r"\biec[\s\-]*60034(?:[\s\-]*14)?\b", re.IGNORECASE), "iec60034-14"),
     (re.compile(r"\bnln[\s\-]*emp\b", re.IGNORECASE), "nln-emp"),
     (re.compile(r"\bmcc5[\s\-]*thu\b", re.IGNORECASE), "mcc5-thu"),
@@ -113,8 +136,8 @@ _MODEL_PATTERNS: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"\bvbl[\s\-]*va001\b", re.IGNORECASE), "vbl-va001"),
 ]
 
-# Matches technical tokens including hyphenated/dotted codes like 6309.Z.C4, 87420033, 2X, 1470
-_TOKEN_RE = re.compile(r"[a-zA-Z0-9]+(?:[.\-_/][a-zA-Z0-9]+)*")
+# Matches technical tokens including hyphenated/dotted codes and accented French letters
+_TOKEN_RE = re.compile(r"[a-zA-ZÀ-ÿ0-9]+(?:[.\-_/][a-zA-ZÀ-ÿ0-9]+)*")
 
 
 def _light_stem(token: str) -> str:

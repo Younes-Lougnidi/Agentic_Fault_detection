@@ -16,6 +16,9 @@ import pymupdf
 
 from rag.models import DocumentChunk
 
+DEFAULT_MAX_CHUNK_SIZE: int = 2000
+DEFAULT_CHUNK_OVERLAP: int = 200
+
 # Known equipment registry matching the datasheets in Datasheets/Datasheets/
 EQUIPMENT_PROFILES: dict[str, dict[str, object]] = {
     "Motor_MG160MA_datasheet.pdf": {
@@ -549,6 +552,8 @@ def _infer_md_doc_type(filename: str) -> str:
     low = filename.lower()
     if "architecture" in low or "ocp" in low:
         return "system_architecture"
+    if "catalogue" in low or "sources" in low:
+        return "standards_catalogue"
     if "dataset" in low:
         return "dataset_catalog"
     return "standard_reference"
@@ -635,9 +640,129 @@ def ingest_markdown_file(md_path: Path) -> list[DocumentChunk]:
     return chunks
 
 
+def _split_long_text(
+    text: str,
+    *,
+    header: str,
+    max_chunk_size: int = DEFAULT_MAX_CHUNK_SIZE,
+    chunk_overlap: int = DEFAULT_CHUNK_OVERLAP,
+) -> list[str]:
+    """Split text into pieces <= max_chunk_size along line/word boundaries, preserving header."""
+    if len(text) <= max_chunk_size:
+        return [text]
+
+    prefix = f"{header}\n" if header else ""
+    body = text[len(prefix) :] if prefix and text.startswith(prefix) else text
+    max_body = max(200, max_chunk_size - len(prefix))
+    overlap = min(max(0, chunk_overlap), max_body // 4)
+
+    # Break body into lines; hard-wrap any single line that itself exceeds max_body
+    units: list[str] = []
+    for raw_line in body.splitlines():
+        line = raw_line.rstrip()
+        if len(line) <= max_body:
+            units.append(line)
+        else:
+            words = line.split()
+            cur = ""
+            for w in words:
+                cand = f"{cur} {w}".strip() if cur else w
+                if len(cand) <= max_body:
+                    cur = cand
+                else:
+                    if cur:
+                        units.append(cur)
+                    # Fallback for a single massive token
+                    while len(w) > max_body:
+                        units.append(w[:max_body])
+                        w = w[max_body:]
+                    cur = w
+            if cur:
+                units.append(cur)
+
+    parts: list[str] = []
+    buf: list[str] = []
+    buf_len = 0
+
+    for unit in units:
+        add_len = len(unit) + (1 if buf else 0)
+        if buf and buf_len + add_len > max_body:
+            parts.append(prefix + "\n".join(buf))
+            # Build overlap tail from the end of buf
+            tail: list[str] = []
+            tail_len = 0
+            if overlap > 0:
+                for prev in reversed(buf):
+                    prev_add = len(prev) + (1 if tail else 0)
+                    if tail_len + prev_add > overlap:
+                        break
+                    tail.insert(0, prev)
+                    tail_len += prev_add
+            buf = tail + [unit]
+            buf_len = sum(len(x) for x in buf) + max(0, len(buf) - 1)
+            # Guard in case overlap + unit slightly exceeds max_body
+            while len(buf) > 1 and buf_len > max_body:
+                removed = buf.pop(0)
+                buf_len -= len(removed) + 1
+        else:
+            buf.append(unit)
+            buf_len += add_len
+
+    if buf:
+        parts.append(prefix + "\n".join(buf))
+
+    return parts
+
+
+def enforce_max_chunk_size(
+    chunks: list[DocumentChunk],
+    *,
+    max_chunk_size: int = DEFAULT_MAX_CHUNK_SIZE,
+    chunk_overlap: int = DEFAULT_CHUNK_OVERLAP,
+) -> list[DocumentChunk]:
+    """Ensure every chunk's content length is <= max_chunk_size, splitting oversized chunks cleanly."""
+    if max_chunk_size <= 0:
+        return chunks
+
+    bounded: list[DocumentChunk] = []
+    for chunk in chunks:
+        if len(chunk.content) <= max_chunk_size:
+            bounded.append(chunk)
+            continue
+
+        first_line = chunk.content.splitlines()[0] if chunk.content else chunk.section
+        header = first_line if len(first_line) <= max_chunk_size // 4 else chunk.section[: max_chunk_size // 4]
+        parts = _split_long_text(
+            chunk.content,
+            header=header,
+            max_chunk_size=max_chunk_size,
+            chunk_overlap=chunk_overlap,
+        )
+        total = len(parts)
+        for idx, part in enumerate(parts, start=1):
+            extra_kws = [chunk.section]
+            if chunk.equipment_id != "general":
+                extra_kws.append(chunk.equipment_id)
+            bounded.append(
+                chunk.model_copy(
+                    update={
+                        "chunk_id": f"{chunk.chunk_id}_p{idx:02d}",
+                        "section": f"{chunk.section} (part {idx}/{total})",
+                        "content": part,
+                        "keywords": _extract_keywords(part, extra_kws),
+                        "metadata": {**chunk.metadata, "parent_chunk_id": chunk.chunk_id, "part": idx, "total_parts": total},
+                    }
+                )
+            )
+    return bounded
+
+
 def build_corpus(
     datasheets_dir: Path,
     knowledge_base_dir: Path,
+    *,
+    max_chunk_size: int = DEFAULT_MAX_CHUNK_SIZE,
+    chunk_overlap: int = DEFAULT_CHUNK_OVERLAP,
 ) -> list[DocumentChunk]:
     """Ingest all OEM PDF datasheets and curated Markdown knowledge files."""
     chunks: list[DocumentChunk] = []
@@ -650,4 +775,8 @@ def build_corpus(
         for md_path in sorted(knowledge_base_dir.rglob("*.md")):
             chunks.extend(ingest_markdown_file(md_path))
 
-    return chunks
+    return enforce_max_chunk_size(
+        chunks,
+        max_chunk_size=max_chunk_size,
+        chunk_overlap=chunk_overlap,
+    )

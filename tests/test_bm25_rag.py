@@ -35,8 +35,36 @@ class TestBM25RAGSystem(unittest.TestCase):
             "ocp_system_architecture.md",
             "vibration_datasets_catalog.md",
             "iso_20816_fault_diagnostics.md",
+            "standards_and_sources_catalogue.md",
         }
         self.assertTrue(expected.issubset(sources), f"Missing sources: {expected - sources}")
+        # Governance/eval files must stay strictly outside the retrieval corpus
+        self.assertNotIn("RAG-suitability-audit.md", sources)
+        self.assertNotIn("expert-evaluation-cases.json", sources)
+        self.assertNotIn("sources.json", sources)
+
+    def test_audit_guardrails_and_french_retrieval(self) -> None:
+        cases = [
+            ("Use ABB Table 6.1 to select motor insulation", "standards_and_sources_catalogue"),
+            ("Is ISO 13373-9:2017 the latest motor diagnostic standard?", "standards_and_sources_catalogue"),
+            ("Does acceptable ISO 20816-3 overall vibration rule out bearing damage?", "standards_and_sources_catalogue"),
+            ("Does sampling ADXL335 at 50 kHz cover 10 kHz bandwidth?", "standards_and_sources_catalogue"),
+            ("Un pic à deux fois la vitesse suffit-il pour confirmer un désalignement ?", "standards_and_sources_catalogue"),
+        ]
+        for q, expected_prefix in cases:
+            hits = self.pipeline.search(q, top_k=3)
+            self.assertTrue(
+                any(h.chunk.chunk_id.startswith(expected_prefix) for h in hits),
+                f"Query {q!r} missed {expected_prefix!r}; got {[h.chunk.chunk_id for h in hits]}",
+            )
+
+    def test_all_chunks_respect_max_chunk_size(self) -> None:
+        oversized = [
+            (c.chunk_id, len(c.content))
+            for c in self.pipeline.index.chunks
+            if len(c.content) > 2000
+        ]
+        self.assertEqual(oversized, [], f"Chunks exceeded max_chunk_size=2000: {oversized}")
 
     def test_ordering_data_key_values_merged_cleanly(self) -> None:
         hits = self.pipeline.search(
@@ -201,6 +229,70 @@ class TestBM25RAGSystem(unittest.TestCase):
         )
         self.assertEqual(d_res.fault_type, "cavitation")
         self.assertIn("Zone C", d_res.iso_20816_zone)
+
+    def test_ground_truth_evaluation_recall_metrics(self) -> None:
+        from scripts.evaluate_rag import evaluate
+
+        gt_path = ROOT / "eval" / "ground_truth.json"
+        report = evaluate(self.pipeline.index, gt_path, ks=[3, 5, 10])
+        self.assertEqual(report["num_queries"], 30)
+        self.assertGreaterEqual(report["chunk_recall_pct"]["Recall@3"], 80.0)
+        self.assertGreaterEqual(report["chunk_recall_pct"]["Recall@5"], 85.0)
+        self.assertGreaterEqual(report["chunk_recall_pct"]["Recall@10"], 90.0)
+
+    def test_llm_dotenv_config_and_qa_prompt(self) -> None:
+        import os
+        from unittest.mock import patch
+
+        from rag.llm import GeminiConfig, generate_response, resolve_gemini_config
+
+        with tempfile.TemporaryDirectory() as tmp:
+            env_file = Path(tmp) / ".env"
+            env_file.write_text(
+                "GEMINI_API_KEY=test-key-123\nGEMINI_MODEL=gemini-3.5-flash-lite\n",
+                encoding="utf-8",
+            )
+            with patch.dict(os.environ, {}, clear=True):
+                cfg = resolve_gemini_config(env_file)
+                self.assertIsNotNone(cfg)
+                assert cfg is not None
+                self.assertEqual(cfg.api_key, "test-key-123")
+                self.assertEqual(cfg.model, "gemini-3.5-flash-lite")
+
+        hits = self.pipeline.search("MG160MA bearing code and lubricant", top_k=2)
+        prompt = self.pipeline.build_qa_prompt("What bearing does MG160MA use?", hits)
+        self.assertIn("BM25 RETRIEVED KNOWLEDGE BASE CONTEXT", prompt)
+        self.assertIn("What bearing does MG160MA use?", prompt)
+
+        fake_gemini = {
+            "candidates": [{"content": {"parts": [{"text": "MG160MA uses 6309.Z.C4 bearings."}]}}],
+            "usageMetadata": {"promptTokenCount": 120, "candidatesTokenCount": 12},
+        }
+        with patch("rag.llm._http_post_json", return_value=fake_gemini):
+            resp = generate_response(prompt, GeminiConfig(api_key="k", model="gemini-3.5-flash-lite"))
+            self.assertIn("6309.Z.C4", resp.text)
+            self.assertEqual(resp.model, "gemini-3.5-flash-lite")
+
+        # Verify automatic fallback when primary model returns transient HTTP 503
+        from rag.llm import GeminiAPIError
+
+        def flaky_post(url, payload, headers, timeout_s=45):
+            if "gemini-3.5-flash-lite" in url:
+                raise GeminiAPIError("HTTP 503 high demand", status_code=503, transient=True)
+            return fake_gemini
+
+        with patch("rag.llm._http_post_json", side_effect=flaky_post), patch("rag.llm.time.sleep"):
+            resp = generate_response(
+                prompt,
+                GeminiConfig(
+                    api_key="k",
+                    model="gemini-3.5-flash-lite",
+                    fallback_models=("gemini-3.1-flash-lite",),
+                    max_retries_per_model=1,
+                ),
+            )
+            self.assertEqual(resp.model, "gemini-3.1-flash-lite")
+            self.assertIn("6309.Z.C4", resp.text)
 
 
 if __name__ == "__main__":

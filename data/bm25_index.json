@@ -3503,6 +3503,214 @@
       "metadata": {}
     },
     {
+      "chunk_id": "standards_and_sources_catalogue_02",
+      "title": "Audited Standards Catalogue, Source Governance, and Technical Guardrails",
+      "section": "ISO Standards Catalogue (Metadata and Scope Only — Licensed Full Text Required)",
+      "content": "ISO Standards Catalogue (Metadata and Scope Only — Licensed Full Text Required)\nVerified against official ISO catalogue entries on 2026-12-16. These entries provide **edition, status, and scope metadata only**; full licensed standards are not ingested, so full numerical tables or step-by-step diagnostic procedures must NOT be inferred from catalogue abstracts.",
+      "source_file": "standards_and_sources_catalogue.md",
+      "doc_type": "standards_catalogue",
+      "equipment_id": "general",
+      "equipment_aliases": [],
+      "equipment_type": "general",
+      "page_numbers": [],
+      "keywords": [
+        "ISO Standards Catalogue (Metadata and Scope Only — Licensed Full Text Required)"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "standards_and_sources_catalogue_03",
+      "title": "Audited Standards Catalogue, Source Governance, and Technical Guardrails",
+      "section": "ISO Standards Catalogue (Metadata and Scope Only — Licensed Full Text Required) > STD-01: ISO 13373-9:2026 — Diagnostic Techniques for Electric Motors",
+      "content": "ISO Standards Catalogue (Metadata and Scope Only — Licensed Full Text Required) > STD-01: ISO 13373-9:2026 — Diagnostic Techniques for Electric Motors\n- **Edition & Status**: Edition 2, published 2026-08. **Replaces ISO 13373-9:2017** (ISO 13373-9:2017 is no longer the latest edition).\n- **Scope & Limitation**: Vibration diagnostic techniques mostly for electric motors above 15 kW; voltage and current electrical diagnosis is outside its scope (see ISO 20958). Catalogue metadata only — full licensed text required for detailed procedures. [Finding F05]",
+      "source_file": "standards_and_sources_catalogue.md",
+      "doc_type": "standards_catalogue",
+      "equipment_id": "general",
+      "equipment_aliases": [],
+      "equipment_type": "general",
+      "page_numbers": [],
+      "keywords": [
+        "ISO Standards Catalogue (Metadata and Scope Only — Licensed Full Text Required) > STD-01: ISO 13373-9:2026 — Diagnostic Techniques for Electric Motors",
+        "ISO 13373-9:2026",
+        "ISO 13373-9:2017",
+        "ISO 20958"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "standards_and_sources_catalogue_04",
+      "title": "Audited Standards Catalogue, Source Governance, and Technical Guardrails",
+      "section": "ISO Standards Catalogue (Metadata and Scope Only — Licensed Full Text Required) > STD-02: ISO 20958:2013 — Electrical Signature Analysis of Three-Phase Induction Motors",
+      "content": "ISO Standards Catalogue (Metadata and Scope Only — Licensed Full Text Required) > STD-02: ISO 20958:2013 — Electrical Signature Analysis of Three-Phase Induction Motors\n- **Edition & Status**: Edition 1, published 2013-08 (confirmed 2023).\n- **Scope & Limitation**: Electrical signature analysis (current/voltage) for three-phase induction motors. Requires appropriate phase electrical measurements (cannot identify an unbalanced supply phase from accelerometer vibration alone). Do not generalize to every motor type without checking applicability. [Finding F05]",
+      "source_file": "standards_and_sources_catalogue.md",
+      "doc_type": "standards_catalogue",
+      "equipment_id": "general",
+      "equipment_aliases": [],
+      "equipment_type": "general",
+      "page_numbers": [],
+      "keywords": [
+        "ISO Standards Catalogue (Metadata and Scope Only — Licensed Full Text Required) > STD-02: ISO 20958:2013 — Electrical Signature Analysis of Three-Phase Induction Motors",
+        "ISO 20958:2013"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "standards_and_sources_catalogue_05",
+      "title": "Audited Standards Catalogue, Source Governance, and Technical Guardrails",
+      "section": "ISO Standards Catalogue (Metadata and Scope Only — Licensed Full Text Required) > STD-03: ISO 20816-3:2026 — Industrial Machine Vibration Evaluation",
+      "content": "ISO Standards Catalogue (Metadata and Scope Only — Licensed Full Text Required) > STD-03: ISO 20816-3:2026 — Industrial Machine Vibration Evaluation\n- **Edition & Status**: Edition 2, published 2026-10. **Replaces ISO 20816-3:2022**.\n- **Scope & Limitation (Finding F05)**: Evaluates overall broadband vibration severity on industrial machines. **Scope expressly excludes diagnostic evaluation of rolling bearings and gears.** Being inside an acceptable overall vibration zone (Zone A or B) does NOT rule out rolling-bearing or gear damage, because early bearing defects appear in high-frequency envelope/impacting energy before raising overall velocity RMS. Always check machine/coupling applicability.",
+      "source_file": "standards_and_sources_catalogue.md",
+      "doc_type": "standards_catalogue",
+      "equipment_id": "general",
+      "equipment_aliases": [],
+      "equipment_type": "general",
+      "page_numbers": [],
+      "keywords": [
+        "ISO Standards Catalogue (Metadata and Scope Only — Licensed Full Text Required) > STD-03: ISO 20816-3:2026 — Industrial Machine Vibration Evaluation",
+        "ISO 20816-3:2026",
+        "ISO 20816-3:2022"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "standards_and_sources_catalogue_06",
+      "title": "Audited Standards Catalogue, Source Governance, and Technical Guardrails",
+      "section": "ISO Standards Catalogue (Metadata and Scope Only — Licensed Full Text Required) > STD-04, STD-05, and STD-06: Pump Vibration, Bearing Damage Classification, and Diagnostic Framework",
+      "content": "ISO Standards Catalogue (Metadata and Scope Only — Licensed Full Text Required) > STD-04, STD-05, and STD-06: Pump Vibration, Bearing Damage Classification, and Diagnostic Framework\n- **STD-04 — ISO 10816-7:2009**: Rotodynamic pumps for industrial applications (> 1 kW); Edition 1 (2009-02), stage 90.92 (scheduled for revision). Check future replacement before production limit ingestion.\n- **STD-05 — ISO 15243:2017**: Rolling bearings — Damage and failures; Edition 2 (2017-03), stage 90.92. Covers visual inspection damage classification; visual damage mode does NOT independently confirm root cause from vibration alone.\n- **STD-06 — ISO 13379-1:2025**: Data interpretation and diagnostics techniques — General guidelines; Edition 2 (2025-10), **replaces ISO 13379-1:2012**. High-level diagnostic framework reference, not an asset-specific diagnostic answer.",
+      "source_file": "standards_and_sources_catalogue.md",
+      "doc_type": "standards_catalogue",
+      "equipment_id": "general",
+      "equipment_aliases": [],
+      "equipment_type": "general",
+      "page_numbers": [],
+      "keywords": [
+        "ISO Standards Catalogue (Metadata and Scope Only — Licensed Full Text Required) > STD-04, STD-05, and STD-06: Pump Vibration, Bearing Damage Classification, and Diagnostic Framework",
+        "ISO 10816-7:2009",
+        "ISO 15243:2017",
+        "ISO 13379-1:2025",
+        "ISO 13379-1:2012"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "standards_and_sources_catalogue_08",
+      "title": "Audited Standards Catalogue, Source Governance, and Technical Guardrails",
+      "section": "Quarantined Source Defects and Diagnostic Qualification Guardrails (F01–F05) > F01 — Quarantined Source Defect: ABB Low-Voltage Manual Table 6.1 (DOC-03)",
+      "content": "Quarantined Source Defects and Diagnostic Qualification Guardrails (F01–F05) > F01 — Quarantined Source Defect: ABB Low-Voltage Manual Table 6.1 (DOC-03)\n- **Source**: ABB Low voltage motors manual (`3GZF500730-85 Rev H EN 06-2022`, printed/PDF page 16, Table 6.1).\n- **Confirmed Defect**: Table 6.1 displays `500V > U_N <= 600V` immediately after a row for voltages up to 500 V (and similarly for 600/690 V rows), creating overlapping/impossible voltage conditions rather than successive ranges.\n- **Mandatory Treatment**: **Table 6.1 is QUARANTINED** for motor insulation or equipment selection answers. Do NOT silently reverse or guess the comparison sign, and do NOT select motor insulation from this table. Require an OEM clarification or verified corrected manual edition matched to the installed motor series.",
+      "source_file": "standards_and_sources_catalogue.md",
+      "doc_type": "standards_catalogue",
+      "equipment_id": "general",
+      "equipment_aliases": [],
+      "equipment_type": "general",
+      "page_numbers": [],
+      "keywords": [
+        "Quarantined Source Defects and Diagnostic Qualification Guardrails (F01–F05) > F01 — Quarantined Source Defect: ABB Low-Voltage Manual Table 6.1 (DOC-03)",
+        "EN 06-2022"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "standards_and_sources_catalogue_09",
+      "title": "Audited Standards Catalogue, Source Governance, and Technical Guardrails",
+      "section": "Quarantined Source Defects and Diagnostic Qualification Guardrails (F01–F05) > F02 & F03 — Qualified Vibration Rules and Legacy Standard Conflicts (DOC-01, DOC-05)",
+      "content": "Quarantined Source Defects and Diagnostic Qualification Guardrails (F01–F05) > F02 & F03 — Qualified Vibration Rules and Legacy Standard Conflicts (DOC-01, DOC-05)\n- **SKF Vibration Diagnostic Guide (`DOC-01`, CM5003 EN, May 2011) [Finding F02]**:\n  - A large 1X peak alone does NOT confirm mass unbalance — SKF page 10 shows identical directional indications for unbalance and misalignment, and 1X can also arise from bent shaft, looseness, or resonance; confirming requires shaft speed, radial/axial direction, phase measurements, and operating-state context.\n  - A 2X amplitude twice 1X does NOT automatically mandate stopping a machine for severe misalignment — SKF page 16 gives 2X/1X ratio guidance while also noting 2X can be absent. Never convert a handbook heuristic into an asset-specific shutdown rule without phase, axial/radial data, operating load, and approved asset criteria.\n- **Outdated References (`DOC-01`, `DOC-05`) [Finding F03]**: Older guides reference legacy **ISO 2372** vibration tables and **IEEE 519-1992** (whereas **IEEE 519-2022** is active and applies at the point of common coupling, not automatically at motor terminals). Keep historical limits out of default limit-setting answers.\n- **Anomaly vs. Bearing Damage vs. Root Cause (`DOC-01`, `DOC-02`, `DOC-04`)**: Separate (1) an anomaly/trend alert, (2) confirmed physical bearing damage (spalling/fluting/erosion), and (3) its root cause (e.g., lubrication, misalignment, or VFD bearing currents per ABB Technical Guide No. 5 `DOC-04`). On a converter-fed motor, noisy bearings alone do NOT confirm bearing currents without electrical shaft-voltage / bearing-current measurements or post-teardown fluting inspection.",
+      "source_file": "standards_and_sources_catalogue.md",
+      "doc_type": "standards_catalogue",
+      "equipment_id": "general",
+      "equipment_aliases": [],
+      "equipment_type": "general",
+      "page_numbers": [],
+      "keywords": [
+        "Quarantined Source Defects and Diagnostic Qualification Guardrails (F01–F05) > F02 & F03 — Qualified Vibration Rules and Legacy Standard Conflicts (DOC-01, DOC-05)",
+        "ISO 2372",
+        "SiC"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "standards_and_sources_catalogue_10",
+      "title": "Audited Standards Catalogue, Source Governance, and Technical Guardrails",
+      "section": "Quarantined Source Defects and Diagnostic Qualification Guardrails (F01–F05) > F04 — Pump Cavitation vs. NPSH3 Criterion (DOC-06, DOC-07)",
+      "content": "Quarantined Source Defects and Diagnostic Qualification Guardrails (F01–F05) > F04 — Pump Cavitation vs. NPSH3 Criterion (DOC-06, DOC-07)\n- **Sources**: KSB Centrifugal Pump Lexicon — Cavitation (`DOC-06`) and NPSH (`DOC-07`).\n- **Critical Distinction**: `NPSHR` / `NPSH3` is typically defined by a **3% head drop**, whereas **cavitation inception** (first formation of vapour bubbles) occurs at higher NPSH than NPSH3.\n- **Mandatory Treatment**: Available NPSH (`NPSHa`) exceeding an `NPSH3` curve does **NOT** guarantee zero cavitation bubbles. Always distinguish head-drop vs. inception criteria and retain the OEM's required operating margin, flow/speed operating point, and fluid properties.",
+      "source_file": "standards_and_sources_catalogue.md",
+      "doc_type": "standards_catalogue",
+      "equipment_id": "general",
+      "equipment_aliases": [],
+      "equipment_type": "pump",
+      "page_numbers": [],
+      "keywords": [
+        "Quarantined Source Defects and Diagnostic Qualification Guardrails (F01–F05) > F04 — Pump Cavitation vs. NPSH3 Criterion (DOC-06, DOC-07)"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "standards_and_sources_catalogue_12",
+      "title": "Audited Standards Catalogue, Source Governance, and Technical Guardrails",
+      "section": "Measurement Capability, Sensor Bandwidth, and Unit Integrity (F06–F07) > F06 — Ultrasonic Sensing (SEE) vs. Acquisition Sample Rate",
+      "content": "Measurement Capability, Sensor Bandwidth, and Unit Integrity (F06–F07) > F06 — Ultrasonic Sensing (SEE) vs. Acquisition Sample Rate\n- **Source**: SKF Vibration Diagnostic Guide (`DOC-01`) vs. illustrative 25.6 ksample/s acquisition rate.\n- **Physical Limit**: SKF's Spectral Emitted Energy (SEE) acoustic-emission method operates in the **150–500 kHz** ultrasonic band using a dedicated ultrasonic sensor. A **25.6 ksample/s** acquisition system has a theoretical **12.8 kHz Nyquist frequency** (and less after anti-aliasing filtering) and therefore **cannot** directly capture 150–500 kHz ultrasonic SEE signals. Note also that 25.6 ksample/s in the financial report is an illustrative assumption, not an as-built specification.",
+      "source_file": "standards_and_sources_catalogue.md",
+      "doc_type": "standards_catalogue",
+      "equipment_id": "general",
+      "equipment_aliases": [],
+      "equipment_type": "system",
+      "page_numbers": [],
+      "keywords": [
+        "Measurement Capability, Sensor Bandwidth, and Unit Integrity (F06–F07) > F06 — Ultrasonic Sensing (SEE) vs. Acquisition Sample Rate",
+        "SiC"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "standards_and_sources_catalogue_13",
+      "title": "Audited Standards Catalogue, Source Governance, and Technical Guardrails",
+      "section": "Measurement Capability, Sensor Bandwidth, and Unit Integrity (F06–F07) > F07 — Sampling Rate vs. True Sensor Bandwidth (ADXL335 / DATA-03)",
+      "content": "Measurement Capability, Sensor Bandwidth, and Unit Integrity (F06–F07) > F07 — Sampling Rate vs. True Sensor Bandwidth (ADXL335 / DATA-03)\n- **Source**: Thomas et al. (`DATA-03`, Scientific Data 2025) and Analog Devices ADXL335 datasheet.\n- **Physical Limit**: Sampling an **ADXL335** accelerometer at **50 kHz** does **NOT** establish usable calibrated vibration coverage up to 10 kHz. Analog Devices specifies the ADXL335 selectable analog bandwidth at **up to 1.6 kHz for X/Y axes and 550 Hz for the Z axis**. Faster ADC sampling only oversamples the sensor's band-limited output; always verify actual filter configuration, mounting resonance, and calibration records.",
+      "source_file": "standards_and_sources_catalogue.md",
+      "doc_type": "standards_catalogue",
+      "equipment_id": "general",
+      "equipment_aliases": [],
+      "equipment_type": "system",
+      "page_numbers": [],
+      "keywords": [
+        "Measurement Capability, Sensor Bandwidth, and Unit Integrity (F06–F07) > F07 — Sampling Rate vs. True Sensor Bandwidth (ADXL335 / DATA-03)",
+        "SiC"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "standards_and_sources_catalogue_14",
+      "title": "Audited Standards Catalogue, Source Governance, and Technical Guardrails",
+      "section": "Measurement Capability, Sensor Bandwidth, and Unit Integrity (F06–F07) > Unit Integrity and Sensor-Quality Checks",
+      "content": "Measurement Capability, Sensor Bandwidth, and Unit Integrity (F06–F07) > Unit Integrity and Sensor-Quality Checks\n- **Peak vs. RMS Velocity**: Never compare `mm/s peak` directly to an `mm/s RMS` limit as if they were equivalent. Even for a pure single-frequency sine wave, `peak = sqrt(2) * RMS` (~1.414x), and for complex multi-harmonic or impacting industrial waveforms the crest factor varies significantly. Any comparison requires matching amplitude convention (RMS vs. peak), frequency band, measurement location, and machine applicability.\n- **Sensor / Acquisition Faults**: Before confirming a machine fault from an alarm, consider measurement-quality hypotheses including loose magnetic/stud sensor mounting, cable noise, ADC clipping/saturation, and calibration drift; request raw waveform quality, mounting, and calibration evidence.",
+      "source_file": "standards_and_sources_catalogue.md",
+      "doc_type": "standards_catalogue",
+      "equipment_id": "general",
+      "equipment_aliases": [],
+      "equipment_type": "system",
+      "page_numbers": [],
+      "keywords": [
+        "Measurement Capability, Sensor Bandwidth, and Unit Integrity (F06–F07) > Unit Integrity and Sensor-Quality Checks"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "standards_and_sources_catalogue_16",
+      "title": "Audited Standards Catalogue, Source Governance, and Technical Guardrails",
+      "section": "Dataset Licensing, Rights, and Generalization Limits (F08–F09) > F08 & F09 — Commercial Rights, Open Access, and Lab-to-Field Generalization (DATA-01, DATA-02, DATA-03)",
+      "content": "Dataset Licensing, Rights, and Generalization Limits (F08–F09) > F08 & F09 — Commercial Rights, Open Access, and Lab-to-Field Generalization (DATA-01, DATA-02, DATA-03)\n- **CWRU (`DATA-01`)**: Controlled seeded EDM lab defects; commercial reuse rights not established on inspected download page; high lab accuracy does not guarantee field performance on OCP industrial pumps.\n- **Paderborn University (`DATA-02`)**: Licensed under **CC BY-NC 4.0** (non-commercial restriction); the provider explicitly directs commercial users to contact the author before commercial use.\n- **Thomas et al. Scientific Data 2025 (`DATA-03`)**: Article is open access under **CC BY-NC-ND 4.0**, while the linked Figshare repository API (`27216219`) returned **null licence fields**. Open-access status of a paper does **NOT** establish commercial rights to raw dataset recordings; article rights and dataset rights are separate and remain unresolved.\n- **Inventory Check (`F09`)**: DATA-03 Figshare lists a label CSV at ~3.21 GB versus a label MAT file at ~160 kB; verify schemas, sample counts, units, and format equivalence before numerical use.\n- **Generalization Rule**: High laboratory classifier accuracy on CWRU, Paderborn, or DATA-03 must NEVER be promised as equivalent field accuracy on OCP plant pumps without independent field validation on representative OCP assets.",
+      "source_file": "standards_and_sources_catalogue.md",
+      "doc_type": "standards_catalogue",
+      "equipment_id": "general",
+      "equipment_aliases": [],
+      "equipment_type": "general",
+      "page_numbers": [],
+      "keywords": [
+        "Dataset Licensing, Rights, and Generalization Limits (F08–F09) > F08 & F09 — Commercial Rights, Open Access, and Lab-to-Field Generalization (DATA-01, DATA-02, DATA-03)",
+        "27216219"
+      ],
+      "metadata": {}
+    },
+    {
       "chunk_id": "vibration_datasets_catalog_02",
       "title": "Vibration Datasets Catalog for Motors, Pumps, and Gearboxes",
       "section": "Quick Picks by Machine Type",
@@ -3519,10 +3727,10 @@
       "metadata": {}
     },
     {
-      "chunk_id": "vibration_datasets_catalog_03",
+      "chunk_id": "vibration_datasets_catalog_03_p01",
       "title": "Vibration Datasets Catalog for Motors, Pumps, and Gearboxes",
-      "section": "Motor and Bearing Datasets",
-      "content": "Motor and Bearing Datasets\n- **NLN-EMP Navy Motor-Pump Set (Royal Netherlands Navy, Univ. of Twente, 4TU)**:\n  - Machines: 11 kW motor (MG160MA class) with Grundfos NK80-250 pump at 1470 rpm (50%, 75%, 100% speed), and 22 kW motor (MG180MB class) with Grundfos NK80-160 pump at 2950 rpm (70% speed), VFD-driven.\n  - Signals: 5 accelerometers on motor and pump bearings, 3 phase currents, 3 phase voltages, sampled at 20 kHz (CSV in .7z, 60 s every 5 min, CC0 1.0).\n  - Faults and severities (1 to 6 severity levels): motor and pump bearing faults (including grease contamination), loose foot, soft foot, impeller damage, stator short, broken rotor bar, misalignment, unbalance, coupling wear, cavitation, bent shaft.\n  - Best use & caveats: Clear first choice for motor-pump diagnosis with real centrifugal pumps, hydraulic faults, electrical faults, and graded 1-6 severities. Only two machines, so validate generalization by training on one unit and testing on the other.\n- **Paderborn KAt**: Vibration + 2 motor phase currents + speed, torque, radial load, temperature at 64 kHz; 4 operating conditions (1500 and 900 rpm); 6 healthy, 12 artificial, 14 real accelerated-life damaged 6203 bearings. Best all-round motor bearing dataset; enables realistic transfer testing (train on artificial damage, test on real damage).\n- **CWRU (Case Western Reserve University)**: Drive-end and fan-end accelerometers at 12 kHz and 48 kHz; 2 hp motor, 0-3 hp load, 1797-1720 rpm; seeded EDM inner race, ball, outer race faults (0.007 to 0.040 in). Universal pipeline sanity-check benchmark; split strictly by load or file, never by random window to avoid data leakage.\n- **MaFaulDa (UFRJ)**: 2 triaxial accelerometers, tachometer, microphone (8 channels) at 50 kHz; 1,951 runs from 737 to 3,686 rpm; normal, imbalance (6-35 g), horizontal misalignment (0.5-2 mm), vertical misalignment (0.51-1.9 mm), bearing faults (outer, ball, inner). Best for shaft-level faults across wide speed range.\n- **KAIST Multi-Sensor (Varying Load)**: x/y vibration on 2 housings (25.6 kHz), acoustic (51.2 kHz), temperature, 3-phase current; loads 0, 2, 4 Nm; normal, inner/outer race (0.3, 1.0, 3.0 mm), misalignment, unbalance. Good for multimodal models with controlled severities (CC BY 4.0).\n- **KAIST PMSM Stator Faults**: 1 accelerometer (25.6 kHz) and 3-phase current (100 kHz); 1, 1.5, 3 kW PMSMs at 3000 rpm; inter-turn and inter-coil stator shorts (0.7% to 37.7% fault ratio).\n- **ZZU-MCC5 Motor (Zhengzhou, Tsinghua)**: Triaxial drive-end accelerometer, 3 currents, key-phase speed at 12.8 kHz; widest fault list including bearing (inner, outer, ball), bent rotor, broken bar, misalignment, unbalance, stator short, voltage imbalance, plus compound faults (CSV, CC BY 4.0).\n- **Broken Rotor Bar (USP, IEEE DataPort)**: 5 accelerometers, 3-phase voltage and current; 1 hp motor across 8 loads (12.5% to 100%); healthy and 1 to 4 broken rotor bars. Good for rotor bar severity; sensor bandwidth limited to 5-2000 Hz.\n- **Run-to-Failure Bearing Sets (NASA IMS, XJTU-SY, FEMTO-ST PRONOSTIA)**: Sampled at 20-25.6 kHz; accelerated or natural bearing failures. Use for remaining-useful-life (RUL) prognostics rather than multi-class fault classification.",
+      "section": "Motor and Bearing Datasets (part 1/2)",
+      "content": "Motor and Bearing Datasets\n- **NLN-EMP Navy Motor-Pump Set (Royal Netherlands Navy, Univ. of Twente, 4TU)**:\n  - Machines: 11 kW motor (MG160MA class) with Grundfos NK80-250 pump at 1470 rpm (50%, 75%, 100% speed), and 22 kW motor (MG180MB class) with Grundfos NK80-160 pump at 2950 rpm (70% speed), VFD-driven.\n  - Signals: 5 accelerometers on motor and pump bearings, 3 phase currents, 3 phase voltages, sampled at 20 kHz (CSV in .7z, 60 s every 5 min, CC0 1.0).\n  - Faults and severities (1 to 6 severity levels): motor and pump bearing faults (including grease contamination), loose foot, soft foot, impeller damage, stator short, broken rotor bar, misalignment, unbalance, coupling wear, cavitation, bent shaft.\n  - Best use & caveats: Clear first choice for motor-pump diagnosis with real centrifugal pumps, hydraulic faults, electrical faults, and graded 1-6 severities. Only two machines, so validate generalization by training on one unit and testing on the other.\n- **Paderborn KAt**: Vibration + 2 motor phase currents + speed, torque, radial load, temperature at 64 kHz; 4 operating conditions (1500 and 900 rpm); 6 healthy, 12 artificial, 14 real accelerated-life damaged 6203 bearings. Best all-round motor bearing dataset; enables realistic transfer testing (train on artificial damage, test on real damage).\n- **CWRU (Case Western Reserve University)**: Drive-end and fan-end accelerometers at 12 kHz and 48 kHz; 2 hp motor, 0-3 hp load, 1797-1720 rpm; seeded EDM inner race, ball, outer race faults (0.007 to 0.040 in). Universal pipeline sanity-check benchmark; split strictly by load or file, never by random window to avoid data leakage.\n- **MaFaulDa (UFRJ)**: 2 triaxial accelerometers, tachometer, microphone (8 channels) at 50 kHz; 1,951 runs from 737 to 3,686 rpm; normal, imbalance (6-35 g), horizontal misalignment (0.5-2 mm), vertical misalignment (0.51-1.9 mm), bearing faults (outer, ball, inner). Best for shaft-level faults across wide speed range.",
       "source_file": "vibration_datasets_catalog.md",
       "doc_type": "dataset_catalog",
       "equipment_id": "general",
@@ -3531,13 +3739,33 @@
       "page_numbers": [],
       "keywords": [
         "Motor and Bearing Datasets",
-        "MG160MA",
-        "MG180MB",
-        "NK80-250",
-        "NK80-160",
         "6203"
       ],
-      "metadata": {}
+      "metadata": {
+        "parent_chunk_id": "vibration_datasets_catalog_03",
+        "part": 1,
+        "total_parts": 2
+      }
+    },
+    {
+      "chunk_id": "vibration_datasets_catalog_03_p02",
+      "title": "Vibration Datasets Catalog for Motors, Pumps, and Gearboxes",
+      "section": "Motor and Bearing Datasets (part 2/2)",
+      "content": "Motor and Bearing Datasets\n- **KAIST Multi-Sensor (Varying Load)**: x/y vibration on 2 housings (25.6 kHz), acoustic (51.2 kHz), temperature, 3-phase current; loads 0, 2, 4 Nm; normal, inner/outer race (0.3, 1.0, 3.0 mm), misalignment, unbalance. Good for multimodal models with controlled severities (CC BY 4.0).\n- **KAIST PMSM Stator Faults**: 1 accelerometer (25.6 kHz) and 3-phase current (100 kHz); 1, 1.5, 3 kW PMSMs at 3000 rpm; inter-turn and inter-coil stator shorts (0.7% to 37.7% fault ratio).\n- **ZZU-MCC5 Motor (Zhengzhou, Tsinghua)**: Triaxial drive-end accelerometer, 3 currents, key-phase speed at 12.8 kHz; widest fault list including bearing (inner, outer, ball), bent rotor, broken bar, misalignment, unbalance, stator short, voltage imbalance, plus compound faults (CSV, CC BY 4.0).\n- **Broken Rotor Bar (USP, IEEE DataPort)**: 5 accelerometers, 3-phase voltage and current; 1 hp motor across 8 loads (12.5% to 100%); healthy and 1 to 4 broken rotor bars. Good for rotor bar severity; sensor bandwidth limited to 5-2000 Hz.\n- **Run-to-Failure Bearing Sets (NASA IMS, XJTU-SY, FEMTO-ST PRONOSTIA)**: Sampled at 20-25.6 kHz; accelerated or natural bearing failures. Use for remaining-useful-life (RUL) prognostics rather than multi-class fault classification.",
+      "source_file": "vibration_datasets_catalog.md",
+      "doc_type": "dataset_catalog",
+      "equipment_id": "general",
+      "equipment_aliases": [],
+      "equipment_type": "pump",
+      "page_numbers": [],
+      "keywords": [
+        "Motor and Bearing Datasets"
+      ],
+      "metadata": {
+        "parent_chunk_id": "vibration_datasets_catalog_03",
+        "part": 2,
+        "total_parts": 2
+      }
     },
     {
       "chunk_id": "vibration_datasets_catalog_04",

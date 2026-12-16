@@ -18,6 +18,7 @@ class DocumentChunk(BaseModel):
     doc_type: Literal[
         "oem_datasheet",
         "standard_reference",
+        "standards_catalogue",
         "system_architecture",
         "dataset_catalog",
     ]
