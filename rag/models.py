@@ -40,12 +40,19 @@ class SearchFilter(BaseModel):
 
 
 class SearchResult(BaseModel):
-    """Single ranked hit returned by the BM25 index."""
+    """Single ranked hit returned by BM25F or Hybrid (BM25F + Dense RRF + Rerank) retrieval."""
 
     chunk: DocumentChunk
     score: float
     matched_terms: list[str] = Field(default_factory=list)
     field_scores: dict[str, float] = Field(default_factory=dict)
+    lexical_rank: int | None = None
+    vector_rank: int | None = None
+    vector_score: float | None = None
+    fused_score: float | None = None
+    rerank_score: float | None = None
+    dup_group: int | None = None
+    also_in: list[str] = Field(default_factory=list)
 
 
 class MLPrediction(BaseModel):
@@ -126,3 +133,85 @@ class DiagnosticReport(BaseModel):
     citations: list[Citation]
     retrieved_by_aspect: dict[str, list[SearchResult]]
     llm_prompt: str
+    ai_explanation: str | None = None
+    llm_model: str | None = None
+    llm_latency_s: float | None = None
+    llm_usage: dict[str, Any] | None = None
+
+
+class ChatMessage(BaseModel):
+    """Single message turn in an engineer <-> copilot conversation."""
+
+    role: Literal["user", "assistant"]
+    content: str = Field(..., min_length=1)
+
+
+class ChatRequest(BaseModel):
+    """Payload for multi-turn grounded engineering chat with optional active ML context."""
+
+    session_id: str | None = Field(
+        None,
+        description="Conversation session ID for retaining history and active asset context.",
+    )
+    message: str = Field(
+        ...,
+        min_length=1,
+        description="Engineer question or follow-up field measurements (English or French).",
+    )
+    active_prediction: MLPrediction | None = Field(
+        None,
+        description="Optional active asset ML prediction shown in the dashboard.",
+    )
+    history: list[ChatMessage] | None = Field(
+        None,
+        description="Optional client-managed conversation history (overrides server history for this turn).",
+    )
+    top_k: int = Field(5, ge=1, le=15)
+    search_filter: SearchFilter | None = None
+    profile: Literal["fast", "balanced", "accurate"] = Field(
+        "balanced",
+        description="Hybrid search latency/recall profile: fast (no rerank), balanced, or accurate.",
+    )
+    include_llm: bool = Field(
+        True,
+        description="Call the configured LLM (Gemini or Ollama) to generate `answer`. Set False for offline retrieval.",
+    )
+
+
+class ChatResponse(BaseModel):
+    """Grounded multi-turn chat reply returned to the OCP dashboard chatbot."""
+
+    session_id: str
+    answer: str
+    citations: list[Citation]
+    retrieved_chunks: list[SearchResult]
+    active_asset_id: str | None = None
+    active_equipment: list[str] = Field(default_factory=list)
+    history_length: int
+    model: str | None = None
+    latency_s: float | None = None
+    usage: dict[str, Any] | None = None
+    llm_prompt: str
+
+
+class FeedbackRequest(BaseModel):
+    """Expert Confirm / Reject / Modify feedback submitted from the OCP dashboard."""
+
+    asset_id: str = Field(..., min_length=1)
+    predicted_fault: str = Field(..., min_length=1)
+    verdict: Literal["confirmed", "rejected", "modified"]
+    actual_fault: str | None = None
+    severity_level: int | None = Field(None, ge=0, le=6)
+    motor_model: str | None = None
+    pump_model: str | None = None
+    gearbox_model: str | None = None
+    engineer_name: str | None = None
+    engineer_notes: str | None = None
+    session_id: str | None = None
+
+
+class FeedbackRecord(FeedbackRequest):
+    """Persisted expert feedback / work-order verification entry."""
+
+    feedback_id: str
+    timestamp_utc: str

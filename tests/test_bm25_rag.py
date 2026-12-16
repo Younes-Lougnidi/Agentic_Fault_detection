@@ -294,6 +294,273 @@ class TestBM25RAGSystem(unittest.TestCase):
             self.assertEqual(resp.model, "gemini-3.1-flash-lite")
             self.assertIn("6309.Z.C4", resp.text)
 
+    def test_api_diagnose_include_llm_chat_sessions_feedback_and_cors(self) -> None:
+        from unittest.mock import patch
+
+        from fastapi.middleware.cors import CORSMiddleware
+
+        import rag.api as api_mod
+        from rag.llm import GeminiConfig
+        from rag.models import ChatRequest, FeedbackRequest
+
+        # 1. Verify CORSMiddleware is registered on the FastAPI app
+        middleware_classes = [m.cls for m in api_mod.app.user_middleware]
+        self.assertIn(CORSMiddleware, middleware_classes)
+
+        fake_cfg = GeminiConfig(api_key="test-key", model="gemini-3.5-flash-lite")
+        fake_gemini = {
+            "candidates": [
+                {
+                    "content": {
+                        "parts": [
+                            {
+                                "text": (
+                                    "Coupling Kit 96579802 [nk80-250_spares_01] is recommended; "
+                                    "back pull-out design avoids disturbing suction/discharge pipes."
+                                )
+                            }
+                        ]
+                    }
+                }
+            ],
+            "usageMetadata": {"promptTokenCount": 250, "candidatesTokenCount": 35},
+        }
+
+        pred = MLPrediction(
+            asset_id="P-102",
+            motor_model="MG160MA",
+            pump_model="NK80-250",
+            fault_detected=True,
+            fault_type="misalignment",
+            confidence=0.82,
+            severity_level=3,
+            behaviour_state="Abnormal",
+            health_index=74.0,
+            velocity_rms_mm_s=3.9,
+            operating_speed_rpm=1470,
+            sensor_evidence=["2X exceeds 1X at motor DE", "High axial vibration"],
+        )
+
+        # 2. POST /diagnose with include_llm=True populates ai_explanation
+        with patch.object(api_mod, "get_gemini_config", return_value=fake_cfg), patch(
+            "rag.llm._http_post_json", return_value=fake_gemini
+        ):
+            diag = api_mod.diagnose(api_mod.DiagnoseRequest(prediction=pred, include_llm=True))
+            self.assertIsNotNone(diag.ai_explanation)
+            assert diag.ai_explanation is not None
+            self.assertIn("96579802", diag.ai_explanation)
+            self.assertEqual(diag.llm_model, "gemini-3.5-flash-lite")
+
+        # 3. Multi-turn POST /chat preserves session_id, active_prediction, and history
+        sid = "test-session-p102"
+        api_mod._chat_sessions.pop(sid, None)
+        try:
+            with patch.object(api_mod, "get_gemini_config", return_value=fake_cfg), patch(
+                "rag.llm._http_post_json", return_value=fake_gemini
+            ):
+                turn1 = api_mod.chat(
+                    ChatRequest(
+                        session_id=sid,
+                        message="Do we need to remove the pipes to replace the coupling?",
+                        active_prediction=pred,
+                        top_k=4,
+                    )
+                )
+                self.assertEqual(turn1.session_id, sid)
+                self.assertEqual(turn1.active_asset_id, "P-102")
+                self.assertEqual(turn1.active_equipment, ["MG160MA", "NK80-250"])
+                self.assertEqual(turn1.history_length, 2)
+                self.assertTrue(turn1.citations)
+                self.assertIn("96579802", turn1.answer)
+
+                # Turn 2 omits active_prediction and history -> server session memory fills both
+                turn2 = api_mod.chat(
+                    ChatRequest(
+                        session_id=sid,
+                        message="We measured 180 deg axial phase shift across the coupling at 1470 rpm and 85% load.",
+                        top_k=4,
+                    )
+                )
+                self.assertEqual(turn2.active_asset_id, "P-102")
+                self.assertEqual(turn2.history_length, 4)
+                self.assertIn("CONVERSATION HISTORY", turn2.llm_prompt)
+                self.assertIn("Do we need to remove the pipes", turn2.llm_prompt)
+                self.assertIn("ACTIVE ASSET & ML PREDICTION CONTEXT", turn2.llm_prompt)
+
+            session_info = api_mod.get_chat_session(sid)
+            self.assertEqual(session_info["active_asset_id"], "P-102")
+            self.assertEqual(len(session_info["history"]), 4)
+
+            deleted = api_mod.delete_chat_session(sid)
+            self.assertEqual(deleted["status"], "deleted")
+        finally:
+            api_mod._chat_sessions.pop(sid, None)
+
+        # 4. POST /feedback & GET /feedback persist cleanly and support asset_id filtering
+        with tempfile.TemporaryDirectory() as tmp:
+            temp_log = Path(tmp) / "feedback_log.jsonl"
+            with patch.object(api_mod, "FEEDBACK_LOG_PATH", temp_log):
+                r1 = api_mod.submit_feedback(
+                    FeedbackRequest(
+                        asset_id="P-102",
+                        predicted_fault="misalignment",
+                        verdict="confirmed",
+                        actual_fault="misalignment",
+                        severity_level=3,
+                        motor_model="MG160MA",
+                        pump_model="NK80-250",
+                        engineer_notes="Laser alignment showed 0.45 mm parallel offset.",
+                        session_id=sid,
+                    )
+                )
+                r2 = api_mod.submit_feedback(
+                    FeedbackRequest(
+                        asset_id="P-204",
+                        predicted_fault="bearing_outer_race",
+                        verdict="rejected",
+                        actual_fault="sensor_loose_mount",
+                        engineer_notes="Magnet sensor was loose on housing.",
+                    )
+                )
+                self.assertTrue(r1.feedback_id)
+                self.assertTrue(r2.timestamp_utc)
+
+                all_fb = api_mod.list_feedback(asset_id=None, limit=50)
+                self.assertEqual(len(all_fb), 2)
+                self.assertEqual(all_fb[0].asset_id, "P-204")  # newest first
+
+                p102_fb = api_mod.list_feedback(asset_id="P-102", limit=50)
+                self.assertEqual(len(p102_fb), 1)
+                self.assertEqual(p102_fb[0].verdict, "confirmed")
+
+    def test_hybrid_dense_rrf_simhash_reranker_cache_and_ollama(self) -> None:
+        import hashlib
+        import re
+        from unittest.mock import patch
+
+        import numpy as np
+
+        from rag.embedder import OllamaEmbedder, normalize_vectors
+        from rag.hybrid import DenseVectorIndex, HybridRetriever, query_signature
+        from rag.llm import OllamaConfig, generate_response
+
+        # Deterministic offline stand-in for Ollama bge-m3 (used in unit tests only)
+        class _FakeOllamaEmbedder:
+            provider = "ollama"
+            model = "bge-m3"
+            dim = 128
+
+            def embed_documents(self, texts: list[str]) -> np.ndarray:
+                out = np.zeros((len(texts), self.dim), dtype=np.float32)
+                for i, text in enumerate(texts):
+                    for word in re.findall(r"\w+", text.lower()):
+                        digest = hashlib.blake2b(word.encode("utf-8"), digest_size=8).digest()
+                        bucket = int.from_bytes(digest[:4], "little") % self.dim
+                        out[i, bucket] += 1.0 if (digest[4] & 1) else -1.0
+                    if not out[i].any():
+                        out[i, 0] = 1.0
+                return normalize_vectors(out)
+
+            def embed_query(self, text: str) -> np.ndarray:
+                return self.embed_documents([text])[0]
+
+        # 1. Build, save, and reload DenseVectorIndex
+        embedder = _FakeOllamaEmbedder()
+        vec_idx = DenseVectorIndex.build(self.pipeline.index.chunks, embedder)
+        self.assertTrue(vec_idx.is_ready)
+        self.assertEqual(len(vec_idx.chunk_ids), self.pipeline.index.num_docs)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            npz_path = Path(tmp) / "vector_index.npz"
+            vec_idx.save(npz_path)
+            reloaded = DenseVectorIndex.load(npz_path)
+            self.assertEqual(reloaded.dim, 128)
+            self.assertEqual(reloaded.chunk_ids, vec_idx.chunk_ids)
+
+        # 2. Dummy cross-encoder reranker that boosts chunks mentioning "96579802"
+        class _FakeReranker:
+            provider = "http"
+            model = "BAAI/bge-reranker-v2-m3"
+
+            def score(self, query: str, documents: list[str]) -> list[float]:
+                return [0.99 if "96579802" in d else 0.15 for d in documents]
+
+        hybrid = HybridRetriever(
+            self.pipeline.index,
+            vector_index=vec_idx,
+            embedder=embedder,
+            reranker=_FakeReranker(),
+            cache_enabled=True,
+        )
+        self.assertTrue(hybrid.dense_active)
+
+        hits = hybrid.search("NK80-250 coupling spare part", top_k=3, profile="balanced")
+        self.assertTrue(hits)
+        self.assertEqual(hits[0].chunk.chunk_id, "nk80-250_spares_01")
+        self.assertIsNotNone(hits[0].rerank_score)
+        self.assertIsNotNone(hits[0].vector_rank)
+        self.assertIsNotNone(hits[0].fused_score)
+        assert hybrid.last_meta is not None
+        self.assertEqual(hybrid.last_meta.mode, "hybrid+rerank")
+
+        # 3. Semantic cache hit on identical query, and NO collision when asset digits differ
+        self.assertNotEqual(
+            query_signature("NK80-160 bearing spare kit"),
+            query_signature("NK80-250 bearing spare kit"),
+        )
+        hits_cached = hybrid.search("NK80-250 coupling spare part", top_k=3, profile="balanced")
+        assert hybrid.last_meta is not None
+        self.assertTrue(hybrid.last_meta.cached)
+        self.assertEqual(hits_cached[0].chunk.chunk_id, hits[0].chunk.chunk_id)
+
+        # Fast profile skips reranker by design
+        fast_hits = hybrid.search("MG160MA bearing code", top_k=3, profile="fast")
+        self.assertTrue(fast_hits)
+        assert hybrid.last_meta is not None
+        self.assertEqual(hybrid.last_meta.reranked, 0)
+        self.assertEqual(hybrid.last_meta.mode, "hybrid")
+
+        # 4. Graceful degradation when Ollama embedder fails -> falls back to BM25F
+        offline_ollama = OllamaEmbedder(url="http://127.0.0.1:19999", model="bge-m3", dim=128, retries=1)
+        degraded_hybrid = HybridRetriever(
+            self.pipeline.index,
+            vector_index=vec_idx,
+            embedder=offline_ollama,
+            reranker=None,
+        )
+        with patch.object(offline_ollama, "embed_query", side_effect=RuntimeError("connection refused")):
+            fb_hits = degraded_hybrid.search("NK80-250 coupling kit 96579802", top_k=3)
+            self.assertTrue(fb_hits)
+            self.assertEqual(fb_hits[0].chunk.chunk_id, "nk80-250_spares_01")
+            assert degraded_hybrid.last_meta is not None
+            self.assertEqual(degraded_hybrid.last_meta.mode, "bm25_only")
+            self.assertIn("vector search unavailable", degraded_hybrid.last_meta.degraded)
+
+        # 5. Ollama native /api/chat adapter passes num_ctx and keep_alive cleanly
+        fake_ollama_reply = {
+            "message": {"role": "assistant", "content": "MG160MA uses 6309.Z.C4 bearings."},
+            "prompt_eval_count": 320,
+            "eval_count": 18,
+        }
+        captured: dict[str, object] = {}
+
+        def _fake_post(url, payload, headers, timeout_s=45):
+            captured["url"] = url
+            captured["payload"] = payload
+            return fake_ollama_reply
+
+        with patch("rag.llm._http_post_json", side_effect=_fake_post):
+            ol_resp = generate_response(
+                "What bearing does MG160MA use?",
+                OllamaConfig(url="http://127.0.0.1:11434", model="gemma4:26b", num_ctx=32768),
+            )
+            self.assertEqual(ol_resp.provider, "ollama")
+            self.assertEqual(ol_resp.model, "gemma4:26b")
+            self.assertIn("6309.Z.C4", ol_resp.text)
+            self.assertEqual(captured["url"], "http://127.0.0.1:11434/api/chat")
+            assert isinstance(captured["payload"], dict)
+            self.assertEqual(captured["payload"]["options"]["num_ctx"], 32768)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

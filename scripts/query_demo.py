@@ -33,7 +33,7 @@ DEMO_SCENARIOS: dict[str, MLPrediction] = {
         sensor_evidence=[
             "2X (49.0 Hz) exceeds 1X (24.5 Hz) at motor DE",
             "High axial vibration on both motor DE and pump DE",
-            "Envelope acceleration normal (0.8 gE) — bearings not involved",
+            "Envelope acceleration within normal baseline (0.8 gE; no elevated BPFO/BPFI impacting observed)",
         ],
     ),
     "bearing_severe": MLPrediction(

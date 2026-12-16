@@ -23,9 +23,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from rag.llm import generate_response, resolve_gemini_config
+from rag.embedder import resolve_embedder
+from rag.llm import generate_response, load_dotenv, resolve_llm_config
 from rag.models import SearchResult
 from rag.pipeline import DiagnosticRAGPipeline
+from rag.reranker import resolve_reranker
 from scripts.query_demo import DEMO_SCENARIOS
 
 
@@ -91,13 +93,23 @@ def main() -> None:
         help="Print retrieved chunks and prompt without calling the external AI API",
     )
     args = parser.parse_args()
+    load_dotenv(args.env_file)
 
     index_path = ROOT / "data" / "bm25_index.json"
+    embedder = resolve_embedder()
+    reranker = resolve_reranker()
     if index_path.exists():
-        pipeline = DiagnosticRAGPipeline.from_index_file(index_path)
+        pipeline = DiagnosticRAGPipeline.from_index_file(
+            index_path,
+            embedder=embedder,
+            reranker=reranker,
+        )
     else:
         pipeline = DiagnosticRAGPipeline.from_directories(
-            ROOT / "Datasheets", ROOT / "knowledge_base", save_index_to=index_path
+            ROOT / "Datasheets",
+            ROOT / "knowledge_base",
+            save_index_to=index_path,
+            reranker=reranker,
         )
 
     # Build retrieved chunks + prompt
@@ -125,17 +137,20 @@ def main() -> None:
         print("[Dry run enabled — skipping API call.]")
         return
 
-    config = resolve_gemini_config(args.env_file)
+    config = resolve_llm_config(args.env_file)
     if config is None:
         print(
-            f"No GEMINI_API_KEY found in {args.env_file}.\n"
-            f"Open {args.env_file} and set GEMINI_API_KEY=..., then re-run this command."
+            f"No LLM configured in {args.env_file}.\n"
+            f"Set GEMINI_API_KEY=... (for Gemini) or LLM_PROVIDER=ollama & OLLAMA_LLM_MODEL=gemma4:26b (for Ollama)."
         )
         return
 
-    print(f"Calling Gemini model={config.model} (with automatic 503 retry/fallback) ...")
+    print(
+        f"Calling provider={config.provider} model={config.model} "
+        f"(retrieval_mode={pipeline.retrieval_mode}) ..."
+    )
     response = generate_response(prompt, config)
-    print(f"Completed with model={response.model} in {response.latency_s:.2f}s | usage={response.usage}\n")
+    print(f"Completed with {response.provider}:{response.model} in {response.latency_s:.2f}s | usage={response.usage}\n")
     print(response.text)
     print("=" * 90)
 

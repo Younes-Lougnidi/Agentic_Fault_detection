@@ -16,6 +16,12 @@ env/
 .env
 .env.*
 !.env.example
+data/feedback_log.jsonl
+
+# Reference archives (never track)
+PdM-Digital-Twin-develop/
+PdM-Digital-Twin-develop.zip
+var/models/
 
 # OS / IDE
 .DS_Store

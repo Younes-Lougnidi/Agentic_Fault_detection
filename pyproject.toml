@@ -11,6 +11,14 @@ dependencies = [
     "uvicorn>=0.30.0",
 ]
 
+[project.optional-dependencies]
+reranker = [
+    "fastembed>=0.6.0",
+]
+reranker-gpu = [
+    "fastembed-gpu>=0.6.0",
+]
+
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"

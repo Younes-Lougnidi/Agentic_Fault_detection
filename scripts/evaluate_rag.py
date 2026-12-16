@@ -19,14 +19,20 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from rag.bm25 import BM25FIndex
+from rag.embedder import resolve_embedder
+from rag.llm import load_dotenv
 from rag.pipeline import DiagnosticRAGPipeline
+from rag.reranker import resolve_reranker
 
 
 def evaluate(
-    index: BM25FIndex,
+    retriever: BM25FIndex | DiagnosticRAGPipeline,
     ground_truth_path: Path,
     ks: list[int] = [3, 5, 10],
+    *,
+    profile: str = "balanced",
 ) -> dict[str, Any]:
+    index = retriever.index if isinstance(retriever, DiagnosticRAGPipeline) else retriever
     gt_payload = json.loads(ground_truth_path.read_text(encoding="utf-8"))
     queries: list[dict[str, Any]] = gt_payload["queries"]
     max_k = max(ks)
@@ -56,7 +62,10 @@ def evaluate(
         rel_chunks = set(item["relevant_chunk_ids"])
         rel_files = set(item.get("relevant_source_files", []))
 
-        results = index.search(query_text, top_k=max_k)
+        if isinstance(retriever, DiagnosticRAGPipeline):
+            results = retriever.search(query_text, top_k=max_k, profile=profile, use_cache=False)  # type: ignore[arg-type]
+        else:
+            results = retriever.search(query_text, top_k=max_k)
         retrieved_chunk_ids = [r.chunk.chunk_id for r in results]
         retrieved_files = [r.chunk.source_file for r in results]
 
@@ -181,21 +190,39 @@ def main() -> None:
     )
     parser.add_argument("--verbose", "-v", action="store_true", help="Print every query result")
     parser.add_argument(
+        "--profile",
+        choices=["fast", "balanced", "accurate"],
+        default="balanced",
+        help="Digital Twin retrieval profile (default: balanced)",
+    )
+    parser.add_argument(
         "--save-report",
         type=Path,
         default=None,
         help="Optional path to save JSON evaluation output (e.g., eval/eval_results.json)",
     )
     args = parser.parse_args()
+    load_dotenv(ROOT / ".env")
+
+    embedder = resolve_embedder()
+    reranker = resolve_reranker()
 
     if args.index.exists():
-        pipeline = DiagnosticRAGPipeline.from_index_file(args.index)
+        pipeline = DiagnosticRAGPipeline.from_index_file(
+            args.index,
+            embedder=embedder,
+            reranker=reranker,
+        )
     else:
         pipeline = DiagnosticRAGPipeline.from_directories(
-            ROOT / "Datasheets", ROOT / "knowledge_base", save_index_to=args.index
+            ROOT / "Datasheets",
+            ROOT / "knowledge_base",
+            save_index_to=args.index,
+            reranker=reranker,
         )
 
-    report = evaluate(pipeline.index, args.ground_truth, ks=sorted(set(args.ks)))
+    print(f"Evaluating Digital Twin retrieval (mode={pipeline.retrieval_mode}, profile={args.profile})")
+    report = evaluate(pipeline, args.ground_truth, ks=sorted(set(args.ks)), profile=args.profile)
     print_summary(report, verbose=args.verbose)
 
     if args.save_report is not None:

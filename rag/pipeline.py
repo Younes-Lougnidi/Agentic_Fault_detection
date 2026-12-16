@@ -14,14 +14,18 @@ import re
 from pathlib import Path
 
 from rag.bm25 import BM25FIndex
+from rag.embedder import Embedder
+from rag.hybrid import DenseVectorIndex, HybridRetriever, SearchProfile
 from rag.ingestion import DEFAULT_CHUNK_OVERLAP, DEFAULT_MAX_CHUNK_SIZE, build_corpus
 from rag.models import (
+    ChatMessage,
     Citation,
     DiagnosticReport,
     MLPrediction,
     SearchFilter,
     SearchResult,
 )
+from rag.reranker import Reranker
 
 SEVERITY_SCALE: dict[int, tuple[str, str]] = {
     0: ("Healthy / Normal", "Routine automated monitoring; no maintenance action required."),
@@ -130,8 +134,14 @@ AUDIT_GOVERNANCE_RULES: str = (
     "6. RIGHTS, GENERALIZATION & CONFLICTS (F08): Distinguish paper open-access from commercial dataset rights\n"
     "   (Paderborn CC BY-NC 4.0; DATA-03 Figshare null licence). Never promise lab classifier accuracy on OCP\n"
     "   field pumps. If an OEM manual and site procedure conflict, expose both revisions and defer to the expert.\n"
-    "7. LANGUAGE & CITATIONS: Answer in the same language as the user (English or French), preserve exact\n"
-    "   units/editions, and cite sources inline as [chunk_id | source]. Distinguish catalogue metadata from full standards.\n"
+    "7. LANGUAGE, FORMAT & CITATIONS: Reply strictly in the same language as the final USER REQUEST or\n"
+    "   ENGINEER QUESTION (English for English prompts; natural, idiomatic technical French with no\n"
+    "   English loanwords for French prompts) and avoid repeating bullet items. Write units in plain text\n"
+    "   (e.g., mm/s RMS, gE, °C, 1X, 2X) with NO raw LaTeX dollar-sign math. Use bracket citations ONLY\n"
+    "   for retrieved knowledge chunks in the exact format [chunk_id | source] — never cite prompt headers\n"
+    "   like [Executive ML Summary] or [Structured ML Model Output]. Prefer primary OEM datasheet chunks\n"
+    "   when they contain the same spec or kit number as a summary chunk. Distinguish catalogue metadata\n"
+    "   from full standards.\n"
 )
 
 
@@ -142,10 +152,38 @@ def _format_citation_tag(res: SearchResult) -> str:
 
 
 class DiagnosticRAGPipeline:
-    """High-level BM25 RAG orchestrator for industrial predictive vibration monitoring."""
+    """High-level Hybrid (BM25F + Dense RRF + SimHash Dedup + Cross-Encoder Rerank) RAG orchestrator."""
 
-    def __init__(self, index: BM25FIndex) -> None:
+    def __init__(
+        self,
+        index: BM25FIndex,
+        *,
+        vector_index: DenseVectorIndex | None = None,
+        embedder: Embedder | None = None,
+        reranker: Reranker | None = None,
+        cache_enabled: bool = True,
+    ) -> None:
         self.index = index
+        self.vector_index = vector_index
+        self.embedder = embedder
+        self.reranker = reranker
+        self.hybrid = HybridRetriever(
+            index,
+            vector_index=vector_index,
+            embedder=embedder,
+            reranker=reranker,
+            cache_enabled=cache_enabled,
+        )
+
+    @property
+    def retrieval_mode(self) -> str:
+        if self.hybrid.dense_active and self.reranker is not None:
+            return "hybrid+rerank"
+        if self.hybrid.dense_active:
+            return "hybrid"
+        if self.reranker is not None:
+            return "bm25+rerank"
+        return "bm25_only"
 
     @classmethod
     def from_directories(
@@ -156,6 +194,9 @@ class DiagnosticRAGPipeline:
         *,
         max_chunk_size: int = DEFAULT_MAX_CHUNK_SIZE,
         chunk_overlap: int = DEFAULT_CHUNK_OVERLAP,
+        embedder: Embedder | None = None,
+        save_vector_index_to: Path | None = None,
+        reranker: Reranker | None = None,
     ) -> "DiagnosticRAGPipeline":
         chunks = build_corpus(
             datasheets_dir,
@@ -166,11 +207,30 @@ class DiagnosticRAGPipeline:
         index = BM25FIndex().build(chunks)
         if save_index_to is not None:
             index.save(save_index_to)
-        return cls(index)
+
+        vector_index: DenseVectorIndex | None = None
+        if embedder is not None:
+            vector_index = DenseVectorIndex.build(chunks, embedder)
+            if save_vector_index_to is not None:
+                vector_index.save(save_vector_index_to)
+
+        return cls(index, vector_index=vector_index, embedder=embedder, reranker=reranker)
 
     @classmethod
-    def from_index_file(cls, index_path: Path) -> "DiagnosticRAGPipeline":
-        return cls(BM25FIndex.load(index_path))
+    def from_index_file(
+        cls,
+        index_path: Path,
+        *,
+        vector_index_path: Path | None = None,
+        embedder: Embedder | None = None,
+        reranker: Reranker | None = None,
+    ) -> "DiagnosticRAGPipeline":
+        index = BM25FIndex.load(index_path)
+        vec_path = vector_index_path or (index_path.parent / "vector_index.npz")
+        vector_index: DenseVectorIndex | None = None
+        if vec_path.exists() and vec_path.with_suffix(".meta.json").exists():
+            vector_index = DenseVectorIndex.load(vec_path)
+        return cls(index, vector_index=vector_index, embedder=embedder, reranker=reranker)
 
     def search(
         self,
@@ -179,13 +239,21 @@ class DiagnosticRAGPipeline:
         top_k: int = 5,
         search_filter: SearchFilter | None = None,
         equipment_boost: list[str] | None = None,
+        profile: SearchProfile = "balanced",
+        use_vector: bool = True,
+        use_rerank: bool = True,
+        use_cache: bool = True,
     ) -> list[SearchResult]:
-        """Direct BM25F search over all OEM datasheets and domain knowledge chunks."""
-        return self.index.search(
+        """Hybrid (BM25F + Dense RRF + SimHash Dedup + Cross-Encoder Rerank) search."""
+        return self.hybrid.search(
             query,
             top_k=top_k,
             search_filter=search_filter,
             equipment_boost=equipment_boost,
+            profile=profile,
+            use_vector=use_vector,
+            use_rerank=use_rerank,
+            use_cache=use_cache,
         )
 
     def build_qa_prompt(
@@ -204,20 +272,158 @@ class DiagnosticRAGPipeline:
             "SYSTEM ROLE:\n"
             "You are the OCP Predictive Maintenance Engineering Assistant.\n"
             "Answer the engineer's question strictly using the BM25 retrieved context below.\n"
-            "If the required asset dossier, measurement, or licensed standard text is missing, explicitly\n"
-            "state that evidence is insufficient and specify what inputs are required.\n\n"
+            "- For symptom-based questions (e.g., 1X or 2X peaks), explicitly list competing hypotheses\n"
+            "  supported by the retrieved chunks (e.g., coupling wear, looseness, misalignment) alongside\n"
+            "  the missing measurements required to confirm.\n"
+            "- If the required asset dossier, measurement, or licensed standard text is missing, explicitly\n"
+            "  state that evidence is insufficient and specify what inputs are required.\n\n"
             f"{AUDIT_GOVERNANCE_RULES}\n"
             f"BM25 RETRIEVED KNOWLEDGE BASE CONTEXT:\n{context_str}\n"
             f"ENGINEER QUESTION:\n{query}\n"
         )
+
+    def chat_retrieve(
+        self,
+        message: str,
+        *,
+        active_prediction: MLPrediction | None = None,
+        history: list[ChatMessage] | None = None,
+        top_k: int = 5,
+        search_filter: SearchFilter | None = None,
+        profile: SearchProfile = "balanced",
+    ) -> list[SearchResult]:
+        """Asset-aware Hybrid (BM25F + Dense RRF + Rerank) retrieval tailored for multi-turn engineer chat."""
+        active_equipment = (
+            [
+                eq
+                for eq in (
+                    active_prediction.motor_model,
+                    active_prediction.pump_model,
+                    active_prediction.gearbox_model,
+                )
+                if eq
+            ]
+            if active_prediction is not None
+            else []
+        )
+
+        hits = self.search(
+            message,
+            top_k=top_k,
+            search_filter=search_filter,
+            equipment_boost=active_equipment or None,
+            profile=profile,
+        )
+
+        # If a follow-up turn is terse (e.g., supplying measurements or referencing "it"/"the fault")
+        # and produced weak/few hits, supplement using active asset + recent user turn context.
+        is_bm25_low = bool(hits and hits[0].fused_score is None and hits[0].rerank_score is None and hits[0].score < 3.0)
+        needs_supplement = (len(hits) < min(2, top_k)) or is_bm25_low
+        if needs_supplement and (active_prediction is not None or history):
+            extra_terms: list[str] = []
+            if active_prediction is not None:
+                extra_terms.extend(active_equipment)
+                if active_prediction.fault_detected and active_prediction.fault_type:
+                    extra_terms.append(_normalize_fault_key(active_prediction.fault_type).replace("_", " "))
+            if history:
+                last_user = next((m.content for m in reversed(history) if m.role == "user"), "")
+                if last_user:
+                    extra_terms.append(last_user[:240])
+
+            augmented_query = " ".join([message, *extra_terms]).strip()
+            if augmented_query != message.strip():
+                sup_hits = self.search(
+                    augmented_query,
+                    top_k=top_k,
+                    search_filter=search_filter,
+                    equipment_boost=active_equipment or None,
+                    profile=profile,
+                )
+                seen = {h.chunk.chunk_id for h in hits}
+                merged = list(hits)
+                for sh in sup_hits:
+                    if sh.chunk.chunk_id not in seen:
+                        merged.append(sh)
+                        seen.add(sh.chunk.chunk_id)
+                    if len(merged) >= top_k:
+                        break
+                hits = merged
+
+        return hits
+
+    def build_chat_prompt(
+        self,
+        message: str,
+        hits: list[SearchResult],
+        *,
+        active_prediction: MLPrediction | None = None,
+        history: list[ChatMessage] | None = None,
+        max_history_messages: int = 12,
+    ) -> str:
+        """Build a multi-turn, asset-aware grounded prompt for the OCP dashboard chatbot."""
+        context_blocks: list[str] = []
+        for rank, h in enumerate(hits, start=1):
+            tag = _format_citation_tag(h)
+            context_blocks.append(f"### Chunk {rank} {tag} (BM25 score={h.score})\n{h.chunk.content}\n")
+        context_str = "\n".join(context_blocks) if context_blocks else "(No chunks retrieved)"
+
+        sections: list[str] = [
+            (
+                "SYSTEM ROLE:\n"
+                "You are the OCP Predictive Maintenance Engineering Copilot in an interactive dashboard.\n"
+                "Answer the engineer strictly using the active ML context (if provided), conversation history,\n"
+                "and BM25 retrieved knowledge base chunks below.\n"
+                "- STRICT ML GOVERNANCE: If an active ML prediction is present, never contradict or fabricate\n"
+                "  the specialist ML model's fault output; explain and cross-check it against OEM/ISO evidence.\n"
+                "- MULTI-TURN RECOVERY: Preserve the active asset and prior turns. When the engineer provides\n"
+                "  follow-up measurements (e.g., speed, sensor position, phase, load), incorporate them explicitly\n"
+                "  into your updated assessment AND clearly state what uncertainty or missing evidence remains.\n"
+                "- COMPETING HYPOTHESES: For symptom-based questions (e.g., 1X/2X peaks), explicitly mention\n"
+                "  competing hypotheses supported by the retrieved chunks alongside missing confirming evidence.\n"
+                "- CITATIONS: Cite retrieved facts inline as [chunk_id | source] (preferring primary OEM datasheets).\n"
+                "  If required evidence is absent, explicitly state what is missing and request it.\n"
+            ),
+            AUDIT_GOVERNANCE_RULES,
+        ]
+
+        if active_prediction is not None:
+            effective_sev = 0 if not active_prediction.fault_detected else max(active_prediction.severity_level, 1)
+            sev_label, urgency = SEVERITY_SCALE.get(
+                effective_sev,
+                (f"Level {effective_sev}/6", "Review with vibration specialist."),
+            )
+            iso_zone = evaluate_iso_20816_3(
+                active_prediction.velocity_rms_mm_s,
+                is_pump_train=bool(active_prediction.pump_model),
+                foundation_type=active_prediction.foundation_type,
+            )
+            sections.append(
+                "ACTIVE ASSET & ML PREDICTION CONTEXT:\n"
+                f"Asset: {active_prediction.asset_id} | Severity: {sev_label} | Urgency: {urgency}\n"
+                f"ISO 20816-3 Classification: {iso_zone}\n"
+                f"ML Prediction JSON:\n{active_prediction.model_dump_json(indent=2)}\n"
+            )
+
+        if history:
+            recent = history[-max_history_messages:]
+            hist_lines: list[str] = []
+            for turn in recent:
+                speaker = "Engineer" if turn.role == "user" else "Assistant"
+                hist_lines.append(f"{speaker}: {turn.content}")
+            sections.append("CONVERSATION HISTORY (oldest to newest):\n" + "\n\n".join(hist_lines) + "\n")
+
+        sections.append(f"BM25 RETRIEVED KNOWLEDGE BASE CONTEXT:\n{context_str}")
+        sections.append(f"CURRENT ENGINEER MESSAGE:\n{message}\n")
+        return "\n".join(sections)
 
     def explain_ml_prediction(
         self,
         prediction: MLPrediction,
         *,
         top_k_per_aspect: int = 3,
+        profile: SearchProfile = "balanced",
     ) -> DiagnosticReport:
-        """Retrieve grounded OEM, ISO 20816, and spare-parts context for an ML fault prediction."""
+        """Retrieve grounded OEM, ISO 20816, and spare-parts context using the Digital Twin hybrid retriever."""
         active_equipment = [
             eq
             for eq in (prediction.motor_model, prediction.pump_model, prediction.gearbox_model)
@@ -236,25 +442,34 @@ class DiagnosticRAGPipeline:
             foundation_type=prediction.foundation_type,
         )
 
-        # Aspect 1: Equipment OEM Specs & Baseline Vibration Limits (balanced per machine)
+        # Aspect 1: Equipment OEM Specs & Baseline Vibration Limits (balanced per machine, excluding spares)
         equipment_hits: list[SearchResult] = []
         seen_eq_ids: set[str] = set()
         if active_equipment:
             per_eq_k = max(2, (top_k_per_aspect + len(active_equipment) - 1) // len(active_equipment))
             for eq in active_equipment:
-                eq_query = (
-                    f"{eq} bearing DE NDE lubricant relubrication rated power speed flow head "
-                    f"shaft seal coupling vibration measurement report IEC 60034-14"
-                )
-                hits = self.index.search(
+                is_pump = bool(prediction.pump_model and eq.lower() == prediction.pump_model.lower())
+                if is_pump:
+                    eq_query = (
+                        f"{eq} rated flow rated head impeller diameter shaft seal BQQE "
+                        f"back pull-out spacer coupling DN 100 DN 80"
+                    )
+                else:
+                    eq_query = (
+                        f"{eq} bearing DE NDE lubricant UNIREX relubrication rated power speed "
+                        f"vibration measurement report IEC 60034-14"
+                    )
+                hits = self.search(
                     eq_query,
-                    top_k=per_eq_k + 1,
+                    top_k=per_eq_k + 4,
                     search_filter=SearchFilter(equipment_ids=[eq], doc_types=["oem_datasheet"]),
                     equipment_boost=[eq],
+                    profile=profile,
                 )
                 added = 0
                 for h in hits:
-                    if "sound measurement" in h.chunk.section.lower():
+                    sec_low = h.chunk.section.lower()
+                    if "sound measurement" in sec_low or "spare parts" in sec_low:
                         continue
                     if h.chunk.chunk_id not in seen_eq_ids:
                         equipment_hits.append(h)
@@ -263,10 +478,11 @@ class DiagnosticRAGPipeline:
                     if added >= per_eq_k:
                         break
         else:
-            equipment_hits = self.index.search(
+            equipment_hits = self.search(
                 "rated speed power bearing vibration measurement report IEC 60034-14",
                 top_k=top_k_per_aspect,
                 search_filter=SearchFilter(doc_types=["oem_datasheet"]),
+                profile=profile,
             )
         eq_filter = (
             SearchFilter(equipment_ids=active_equipment, doc_types=["oem_datasheet"])
@@ -274,36 +490,63 @@ class DiagnosticRAGPipeline:
             else SearchFilter(doc_types=["oem_datasheet"])
         )
 
-        # Aspect 2: Fault Signature, ISO 20816-3 Severity Rules & Physics Verification
-        # Focus query on the primary ML fault + severity tier (avoid negative sensor phrases
-        # like "bearings not involved" pulling unrelated fault playbooks to rank #1)
-        if not prediction.fault_detected:
-            fault_query = (
-                f"Severity 0 Healthy Normal ISO 20816-3 Zone A Zone B IEC 60034-14 "
-                f"{' '.join(active_equipment)}"
-            ).strip()
-        else:
-            fault_query = (
-                f"{fault_phrase} {fault_phrase} vibration signature recommended engineering action "
-                f"ISO 20816-3 severity {effective_severity} {' '.join(active_equipment)}"
-            ).strip()
-        fault_hits = self.index.search(
-            fault_query,
-            top_k=top_k_per_aspect,
-            search_filter=SearchFilter(
-                doc_types=["standard_reference", "standards_catalogue", "system_architecture"]
-            ),
-            equipment_boost=active_equipment,
+        # Aspect 2: Fault Signature, ISO 20816-3 Zone Table & Severity Policy
+        std_filter = SearchFilter(
+            doc_types=["standard_reference", "standards_catalogue", "system_architecture"]
         )
+        if not prediction.fault_detected:
+            fault_hits = self.search(
+                (
+                    f"Severity 0 Healthy Normal ISO 20816-3 Zone A Zone B IEC 60034-14 "
+                    f"{' '.join(active_equipment)}"
+                ).strip(),
+                top_k=top_k_per_aspect,
+                search_filter=std_filter,
+                equipment_boost=active_equipment,
+                profile=profile,
+            )
+        else:
+            # 2a. Dedicated fault-playbook retrieval so the matching fault playbook always leads
+            playbook_hits = self.search(
+                (
+                    f"{fault_phrase} {fault_phrase} vibration signature physics check "
+                    f"recommended engineering action {' '.join(active_equipment)}"
+                ).strip(),
+                top_k=max(2, top_k_per_aspect - 1),
+                search_filter=std_filter,
+                equipment_boost=active_equipment,
+                profile=profile,
+            )
+            # 2b. Dedicated ISO 20816-3 zone table & severity-tier retrieval
+            group_hint = "Group 4 centrifugal pump" if prediction.pump_model else "Group 2 medium machine"
+            iso_hits = self.search(
+                f"ISO 20816-3 Zone A B C D {group_hint} Severity {effective_severity} Health Index",
+                top_k=max(2, top_k_per_aspect),
+                search_filter=std_filter,
+                profile=profile,
+            )
+            # Merge: top playbook hit(s) + ISO zone table + severity mapping up to top_k_per_aspect
+            fault_hits = []
+            seen_fault_ids: set[str] = set()
+            for bucket in (playbook_hits[:1], iso_hits[:2], playbook_hits[1:], iso_hits[2:]):
+                for h in bucket:
+                    if h.chunk.chunk_id not in seen_fault_ids:
+                        fault_hits.append(h)
+                        seen_fault_ids.add(h.chunk.chunk_id)
+                    if len(fault_hits) >= top_k_per_aspect:
+                        break
+                if len(fault_hits) >= top_k_per_aspect:
+                    break
 
         # Aspect 3: Maintenance Action & OEM Spare Parts Kits
         spare_terms = FAULT_TO_SPARE_TERMS.get(fault_key, f"{fault_phrase} spare parts kit maintenance")
         spares_query = f"{' '.join(active_equipment)} {spare_terms}".strip()
-        spares_hits = self.index.search(
+        spares_hits = self.search(
             spares_query,
             top_k=top_k_per_aspect,
             search_filter=eq_filter if active_equipment else None,
             equipment_boost=active_equipment,
+            profile=profile,
         )
 
         retrieved_by_aspect: dict[str, list[SearchResult]] = {
@@ -497,13 +740,18 @@ class DiagnosticRAGPipeline:
             "You are the OCP Predictive Maintenance Engineering Assistant.\n"
             "STRICT ML GOVERNANCE RULE: The specialist ML model and behaviour analytics engine perform\n"
             "the diagnosis. You NEVER invent or contradict the ML fault diagnosis. Your job is to:\n"
-            "1. Clearly tell the maintenance engineer whether a fault is present, the fault type, and severity.\n"
-            "2. Cross-check the ML prediction against ISO 20816-3 / IEC 60034-14 limits and physical signatures,\n"
-            "   keeping scope boundaries clear (e.g., ISO 20816-3 excludes rolling-bearing diagnosis).\n"
-            "3. Cite exact OEM specifications, bearing/seal codes, relubrication rules, and Grundfos spare part\n"
-            "   kit numbers ONLY from the retrieved context below, using inline [chunk_id | source] citations.\n"
-            "4. Give a clear, prioritized maintenance action plan with timeframe and note any missing evidence\n"
-            "   or sensor-quality verification steps before major intervention.\n\n"
+            "1. Clearly state whether a fault is present, the ML fault type/confidence, secondary hypotheses,\n"
+            "   and the severity level (0–6) + Health Index.\n"
+            "2. Cross-check the ML evidence against BOTH the ISO 20816-3 operating zone AND any retrieved\n"
+            "   IEC 60034-14 factory no-load motor limits, keeping scope boundaries explicit (ISO 20816-3\n"
+            "   excludes rolling-bearing/gear diagnosis; normal envelope acceleration indicates no current\n"
+            "   envelope evidence of bearing wear rather than proving zero bearing damage).\n"
+            "3. Cite exact OEM specifications, bearing/seal codes, relubrication rules, back pull-out service\n"
+            "   notes, and Grundfos spare part kit numbers ONLY from the retrieved context below, using\n"
+            "   inline [chunk_id | source] citations (preferring primary OEM datasheet chunks).\n"
+            "4. Provide a concise, prioritized maintenance action plan with timeframe PLUS a short\n"
+            "   'Pre-Intervention Verification' check (sensor mounting/DAQ quality and any unmeasured\n"
+            "   confirming checks such as 180-degree axial phase across the coupling).\n\n"
             f"{AUDIT_GOVERNANCE_RULES}\n"
             f"EXECUTIVE ML SUMMARY:\n{summary}\n"
             f"ISO 20816-3 CLASSIFICATION: {iso_zone}\n"
@@ -511,7 +759,7 @@ class DiagnosticRAGPipeline:
             f"STRUCTURED ML MODEL OUTPUT:\n{ml_json}\n\n"
             f"BM25 RETRIEVED KNOWLEDGE BASE CONTEXT:\n{context_str}\n"
             "USER REQUEST:\n"
-            "Generate a concise, engineer-ready diagnostic brief answering: (1) Is there a fault?, "
-            "(2) What is the fault type and physical evidence?, (3) What is the severity & ISO 20816-3 status?, "
-            "and (4) What exact maintenance steps and OEM spare part kits are recommended?"
+            "Generate a concise, engineer-ready diagnostic brief answering: (1) Fault status & ML diagnosis,\n"
+            "(2) Physical evidence & OEM/IEC/ISO cross-check, (3) Severity & ISO 20816-3 status,\n"
+            "(4) Pre-intervention verification checks, and (5) Prioritized maintenance steps & OEM spare part kits."
         )

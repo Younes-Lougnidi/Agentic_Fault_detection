@@ -7,9 +7,9 @@
     10
   ],
   "chunk_recall_pct": {
-    "Recall@3": 95.0,
+    "Recall@3": 93.33,
     "Recall@5": 96.67,
-    "Recall@10": 100.0
+    "Recall@10": 98.33
   },
   "chunk_hit_rate_pct": {
     "Hit@3": 100.0,
@@ -17,11 +17,11 @@
     "Hit@10": 100.0
   },
   "document_recall_pct": {
-    "DocRecall@3": 100.0,
+    "DocRecall@3": 98.33,
     "DocRecall@5": 100.0,
     "DocRecall@10": 100.0
   },
-  "MRR@10_pct": 92.22,
+  "MRR@10_pct": 96.67,
   "by_category_recall_pct": {
     "datasets": {
       "Recall@3": 100.0,
@@ -31,7 +31,7 @@
     "engineer_natural": {
       "Recall@3": 70.0,
       "Recall@5": 80.0,
-      "Recall@10": 100.0
+      "Recall@10": 90.0
     },
     "fault_diagnostics": {
       "Recall@3": 100.0,
@@ -54,7 +54,7 @@
       "Recall@10": 100.0
     },
     "vibration_standards": {
-      "Recall@3": 100.0,
+      "Recall@3": 87.5,
       "Recall@5": 100.0,
       "Recall@10": 100.0
     }
@@ -68,18 +68,18 @@
         "mg160ma_sec_13"
       ],
       "top_retrieved": [
-        "iso_20816_fault_diagnostics_10",
-        "mg160ma_spares_01",
         "mg160ma_sec_13",
-        "mg160ma_spares_03",
-        "mg180mb_spares_01",
+        "mg160ma_spares_01",
         "mg160ma_sec_04",
-        "mg180mb_sec_13",
-        "vibration_datasets_catalog_03_p01",
         "mg160ma_sec_09",
-        "vibration_datasets_catalog_03_p02"
+        "mg160ma_spares_03",
+        "iso_20816_fault_diagnostics_10",
+        "mg160ma_sec_11",
+        "mg160ma_sec_06",
+        "mg160ma_spares_04",
+        "mg160ma_sec_08"
       ],
-      "mrr": 0.3333,
+      "mrr": 1.0,
       "recall_at_k": {
         "@3": 100.0,
         "@5": 100.0,
@@ -102,14 +102,14 @@
       "top_retrieved": [
         "mg180mb_sec_13",
         "mg180mb_sec_04",
-        "iso_20816_fault_diagnostics_10",
-        "mg160ma_sec_13",
-        "mg180mb_spares_03",
         "mg180mb_sec_09",
-        "mg160ma_sec_04",
-        "mg180mb_vibration_report",
-        "mg180mb_spares_01",
-        "mg180mb_sec_03"
+        "mg180mb_spares_03",
+        "mg180mb_sec_08",
+        "mg180mb_sec_01",
+        "mg180mb_sec_11",
+        "mg180mb_sec_03",
+        "mg180mb_sec_06",
+        "mg180mb_spares_01"
       ],
       "mrr": 1.0,
       "recall_at_k": {
@@ -134,15 +134,15 @@
       ],
       "top_retrieved": [
         "mg160ma_sec_09",
-        "nk80-250_sec_19",
-        "mg160ma_sec_12",
         "mg160ma_sec_04",
-        "nk80-160_sec_19",
-        "mg180mb_sec_09",
+        "mg160ma_sec_12",
         "mg160ma_sec_07",
-        "nk80-250_sec_12",
         "mg160ma_sec_15",
-        "mg160ma_sec_13"
+        "mg160ma_sec_13",
+        "mg160ma_vibration_report",
+        "mg160ma_sec_02",
+        "mg160ma_sec_08",
+        "mg160ma_sound_report"
       ],
       "mrr": 1.0,
       "recall_at_k": {
@@ -165,18 +165,18 @@
         "nk80-250_sec_02"
       ],
       "top_retrieved": [
+        "nk80-250_sec_02",
         "nk80-250_sec_16",
         "nk80-250_sec_09",
-        "nk80-250_sec_02",
-        "nk80-160_sec_16",
-        "nk80-160_sec_09",
-        "nk80-250_sec_01",
-        "nk80-160_sec_02",
-        "nk80-250_sec_15",
         "nk80-250_sec_08",
-        "nk80-250_spares_06"
+        "nk80-250_sec_01",
+        "nk80-250_sec_15",
+        "nk80-250_spares_01",
+        "nk80-250_sec_10",
+        "nk80-250_sec_14",
+        "nk80-250_spares_03"
       ],
-      "mrr": 0.3333,
+      "mrr": 1.0,
       "recall_at_k": {
         "@3": 100.0,
         "@5": 100.0,
@@ -199,14 +199,14 @@
       "top_retrieved": [
         "nk80-250_sec_15",
         "nk80-250_sec_08",
-        "nk80-250_sec_02",
-        "nk80-250_spares_06",
-        "nk80-160_sec_15",
-        "nk80-160_sec_08",
-        "iso_20816_fault_diagnostics_13",
         "nk80-250_sec_16",
+        "nk80-250_spares_06",
+        "nk80-250_sec_10",
         "nk80-250_sec_01",
-        "nk80-250_spares_01"
+        "nk80-250_sec_02",
+        "nk80-250_sec_14",
+        "nk80-250_sec_17",
+        "nk80-250_sec_18"
       ],
       "mrr": 0.5,
       "recall_at_k": {
@@ -229,18 +229,18 @@
         "nk80-160_sec_11"
       ],
       "top_retrieved": [
-        "nk80-160_sec_11",
         "nk80-160_sec_17",
-        "nk80-250_sec_11",
-        "nk80-250_sec_17",
-        "nk80-160_spares_03",
-        "iso_20816_fault_diagnostics_08",
-        "nk80-160_spares_02",
-        "nk80-160_spares_01",
+        "nk80-160_sec_11",
+        "nk80-160_sec_08",
+        "nk80-160_sec_18",
+        "nk80-160_sec_15",
+        "nk80-160_sec_14",
         "nk80-160_sec_01",
-        "nk80-160_sec_02"
+        "nk80-160_spares_01",
+        "nk80-250_sec_11",
+        "nk80-250_sec_17"
       ],
-      "mrr": 1.0,
+      "mrr": 0.5,
       "recall_at_k": {
         "@3": 100.0,
         "@5": 100.0,
@@ -262,15 +262,15 @@
       ],
       "top_retrieved": [
         "nk80-250_sec_01",
-        "nk80-160_sec_01",
+        "nk80-250_sec_02",
         "nk80-250_sec_08",
         "nk80-250_sec_15",
-        "iso_20816_fault_diagnostics_14",
-        "iso_20816_fault_diagnostics_10",
-        "nk80-250_sec_02",
         "nk80-250_sec_11",
         "nk80-250_sec_17",
-        "nk80-250_sec_07"
+        "nk80-250_sec_04",
+        "nk80-250_sec_14",
+        "nk80-250_sec_10",
+        "nk80-250_sec_19"
       ],
       "mrr": 1.0,
       "recall_at_k": {
@@ -295,15 +295,15 @@
       ],
       "top_retrieved": [
         "nk80-250_spares_03",
-        "nk80-160_spares_03",
         "nk80-250_spares_01",
-        "nk80-250_spares_02",
-        "nk80-160_spares_01",
         "nk80-250_spares_04",
-        "iso_20816_fault_diagnostics_12",
+        "nk80-250_spares_02",
         "nk80-250_spares_05",
-        "nk80-160_spares_02",
-        "nk80-250_spares_06"
+        "nk80-250_spares_06",
+        "nk80-250_sec_02",
+        "iso_20816_fault_diagnostics_12",
+        "nk80-160_spares_03",
+        "nk80-250_sec_01"
       ],
       "mrr": 1.0,
       "recall_at_k": {
@@ -328,14 +328,14 @@
       "top_retrieved": [
         "nk80-160_spares_01",
         "nk80-160_spares_02",
-        "nk80-160_spares_03",
         "nk80-160_spares_05",
-        "nk80-250_spares_01",
-        "nk80-250_spares_02",
-        "nk80-160_spares_06",
-        "nk80-160_spares_07",
+        "nk80-160_spares_03",
         "nk80-160_spares_04",
-        "nk80-250_spares_03"
+        "nk80-160_spares_07",
+        "nk80-160_spares_06",
+        "nk80-160_spares_08",
+        "nk80-160_spares_09",
+        "nk80-160_sec_02"
       ],
       "mrr": 1.0,
       "recall_at_k": {
@@ -359,15 +359,15 @@
       ],
       "top_retrieved": [
         "mg180mb_spares_01",
-        "nk80-160_spares_05",
-        "mg180mb_sec_13",
-        "iso_20816_fault_diagnostics_10",
-        "mg160ma_spares_01",
-        "nk80-160_spares_01",
         "mg180mb_spares_04",
+        "mg180mb_sec_13",
         "mg180mb_spares_02",
         "mg180mb_spares_03",
-        "nk80-250_spares_01"
+        "mg160ma_spares_01",
+        "mg160ma_spares_04",
+        "nk80-160_spares_05",
+        "mg180mb_sec_07",
+        "mg180mb_sec_08"
       ],
       "mrr": 1.0,
       "recall_at_k": {
@@ -391,15 +391,15 @@
       ],
       "top_retrieved": [
         "nk80-250_spares_06",
-        "nk80-250_spares_01",
         "nk80-250_spares_04",
-        "nk80-250_spares_03",
-        "nk80-250_spares_02",
-        "nk80-250_spares_05",
-        "nk80-250_sec_16",
         "nk80-250_sec_08",
+        "nk80-250_sec_16",
+        "nk80-250_sec_10",
+        "nk80-250_spares_01",
+        "nk80-250_spares_05",
         "nk80-250_sec_15",
-        "nk80-250_sec_10"
+        "nk80-250_spares_03",
+        "nk80-250_sec_19"
       ],
       "mrr": 1.0,
       "recall_at_k": {
@@ -423,15 +423,15 @@
       ],
       "top_retrieved": [
         "mg160ma_spares_03",
-        "mg180mb_spares_03",
-        "nk80-160_spares_07",
         "mg160ma_spares_01",
         "mg160ma_spares_02",
         "mg160ma_spares_04",
-        "mg180mb_spares_01",
+        "mg180mb_spares_03",
+        "nk80-160_spares_07",
         "nk80-160_spares_06",
-        "nk80-250_spares_03",
-        "nk80-250_spares_02"
+        "mg160ma_sec_13",
+        "nk80-160_spares_03",
+        "mg160ma_sec_02"
       ],
       "mrr": 1.0,
       "recall_at_k": {
@@ -455,16 +455,16 @@
         "mg160ma_vibration_report"
       ],
       "top_retrieved": [
-        "iso_20816_fault_diagnostics_05",
         "mg160ma_vibration_report",
-        "mg180mb_vibration_report",
-        "mg160ma_sec_14",
+        "iso_20816_fault_diagnostics_05",
         "mg160ma_sound_report",
-        "nk80-250_sec_04",
-        "nk80-160_sec_04",
-        "mg180mb_sec_14",
-        "standards_and_sources_catalogue_16",
-        "mg160ma_sec_09"
+        "mg160ma_sec_14",
+        "mg160ma_sec_09",
+        "mg160ma_sec_13",
+        "mg160ma_sec_04",
+        "mg160ma_sec_15",
+        "mg180mb_vibration_report",
+        "mg160ma_sec_07"
       ],
       "mrr": 1.0,
       "recall_at_k": {
@@ -489,24 +489,24 @@
       ],
       "top_retrieved": [
         "mg180mb_vibration_report",
-        "mg160ma_vibration_report",
-        "iso_20816_fault_diagnostics_05",
+        "mg180mb_sec_09",
         "mg180mb_sec_14",
-        "nk80-160_sec_04",
-        "mg180mb_sound_report",
-        "mg160ma_sec_14",
-        "nk80-250_sec_04",
         "mg180mb_sec_04",
-        "mg180mb_sec_09"
+        "iso_20816_fault_diagnostics_05",
+        "mg180mb_sound_report",
+        "mg180mb_sec_13",
+        "mg180mb_sec_07",
+        "mg180mb_sec_12",
+        "mg160ma_vibration_report"
       ],
       "mrr": 1.0,
       "recall_at_k": {
-        "@3": 100.0,
+        "@3": 50.0,
         "@5": 100.0,
         "@10": 100.0
       },
       "doc_recall_at_k": {
-        "@3": 100.0,
+        "@3": 50.0,
         "@5": 100.0,
         "@10": 100.0
       },
@@ -521,15 +521,15 @@
       ],
       "top_retrieved": [
         "iso_20816_fault_diagnostics_04",
-        "iso_20816_fault_diagnostics_02",
         "iso_20816_fault_diagnostics_03",
+        "iso_20816_fault_diagnostics_02",
         "iso_20816_fault_diagnostics_05",
         "standards_and_sources_catalogue_05",
-        "ocp_system_architecture_07",
-        "iso_20816_fault_diagnostics_06",
-        "iso_20816_fault_diagnostics_17",
+        "iso_20816_fault_diagnostics_09",
         "iso_20816_fault_diagnostics_10",
-        "iso_20816_fault_diagnostics_14"
+        "mg160ma_vibration_report",
+        "iso_20816_fault_diagnostics_14",
+        "iso_20816_fault_diagnostics_08"
       ],
       "mrr": 1.0,
       "recall_at_k": {
@@ -553,15 +553,15 @@
       ],
       "top_retrieved": [
         "iso_20816_fault_diagnostics_06",
-        "vibration_datasets_catalog_06",
-        "ocp_system_architecture_05",
         "ocp_system_architecture_06",
-        "vibration_datasets_catalog_02",
-        "vibration_datasets_catalog_03_p01",
         "iso_20816_fault_diagnostics_04",
+        "ocp_system_architecture_05",
+        "iso_20816_fault_diagnostics_05",
         "iso_20816_fault_diagnostics_03",
+        "vibration_datasets_catalog_03_p01",
         "iso_20816_fault_diagnostics_02",
-        "mg160ma_vibration_report"
+        "iso_20816_fault_diagnostics_16",
+        "ocp_system_architecture_07"
       ],
       "mrr": 1.0,
       "recall_at_k": {
@@ -585,15 +585,15 @@
       ],
       "top_retrieved": [
         "iso_20816_fault_diagnostics_08",
-        "iso_20816_fault_diagnostics_12",
         "iso_20816_fault_diagnostics_15",
-        "ocp_system_architecture_07",
         "iso_20816_fault_diagnostics_11",
-        "iso_20816_fault_diagnostics_04",
-        "standards_and_sources_catalogue_09",
         "iso_20816_fault_diagnostics_09",
+        "standards_and_sources_catalogue_09",
+        "iso_20816_fault_diagnostics_12",
+        "ocp_system_architecture_07",
         "iso_20816_fault_diagnostics_16",
-        "iso_20816_fault_diagnostics_10"
+        "iso_20816_fault_diagnostics_04",
+        "iso_20816_fault_diagnostics_13"
       ],
       "mrr": 1.0,
       "recall_at_k": {
@@ -617,15 +617,15 @@
       ],
       "top_retrieved": [
         "iso_20816_fault_diagnostics_10",
-        "ocp_system_architecture_06",
-        "vibration_datasets_catalog_03_p01",
-        "vibration_datasets_catalog_03_p02",
-        "ocp_system_architecture_07",
-        "mg160ma_sec_13",
         "mg180mb_sec_13",
-        "nk80-160_spares_05",
+        "mg160ma_sec_13",
+        "vibration_datasets_catalog_03_p01",
+        "ocp_system_architecture_06",
+        "mg180mb_spares_01",
         "mg160ma_spares_01",
-        "mg180mb_spares_01"
+        "ocp_system_architecture_07",
+        "iso_20816_fault_diagnostics_14",
+        "nk80-160_spares_05"
       ],
       "mrr": 1.0,
       "recall_at_k": {
@@ -650,14 +650,14 @@
       "top_retrieved": [
         "iso_20816_fault_diagnostics_13",
         "standards_and_sources_catalogue_10",
-        "nk80-160_sec_02",
         "nk80-250_sec_02",
-        "nk80-160_sec_01",
-        "nk80-250_sec_01",
+        "nk80-160_sec_02",
         "nk80-250_spares_06",
-        "nk80-160_spares_09",
-        "nk80-160_sec_08",
-        "nk80-250_sec_08"
+        "nk80-250_sec_01",
+        "nk80-250_sec_08",
+        "nk80-250_sec_14",
+        "nk80-250_sec_15",
+        "nk80-250_spares_01"
       ],
       "mrr": 1.0,
       "recall_at_k": {
@@ -684,13 +684,13 @@
         "iso_20816_fault_diagnostics_16",
         "iso_20816_fault_diagnostics_17",
         "vibration_datasets_catalog_03_p02",
-        "ocp_system_architecture_06",
-        "mg180mb_sec_09",
-        "mg160ma_sec_09",
+        "iso_20816_fault_diagnostics_13",
         "iso_20816_fault_diagnostics_09",
         "vibration_datasets_catalog_03_p01",
-        "iso_20816_fault_diagnostics_13",
-        "mg180mb_sec_04"
+        "iso_20816_fault_diagnostics_08",
+        "mg160ma_sec_09",
+        "mg180mb_sec_09",
+        "ocp_system_architecture_06"
       ],
       "mrr": 1.0,
       "recall_at_k": {
@@ -714,15 +714,15 @@
       ],
       "top_retrieved": [
         "iso_20816_fault_diagnostics_11",
-        "iso_20816_fault_diagnostics_14",
-        "iso_20816_fault_diagnostics_08",
-        "iso_20816_fault_diagnostics_10",
-        "iso_20816_fault_diagnostics_12",
         "iso_20816_fault_diagnostics_16",
-        "nk80-250_spares_02",
-        "nk80-160_spares_02",
-        "vibration_datasets_catalog_03_p01",
-        "mg160ma_sec_13"
+        "iso_20816_fault_diagnostics_08",
+        "iso_20816_fault_diagnostics_12",
+        "iso_20816_fault_diagnostics_10",
+        "mg180mb_spares_03",
+        "iso_20816_fault_diagnostics_15",
+        "iso_20816_fault_diagnostics_14",
+        "iso_20816_fault_diagnostics_09",
+        "mg180mb_sec_13"
       ],
       "mrr": 1.0,
       "recall_at_k": {
@@ -746,15 +746,15 @@
       ],
       "top_retrieved": [
         "ocp_system_architecture_03",
-        "standards_and_sources_catalogue_14",
         "standards_and_sources_catalogue_13",
-        "standards_and_sources_catalogue_12",
         "ocp_system_architecture_02",
-        "iso_20816_fault_diagnostics_10",
         "iso_20816_fault_diagnostics_09",
+        "ocp_system_architecture_06",
+        "iso_20816_fault_diagnostics_17",
         "ocp_system_architecture_04",
-        "iso_20816_fault_diagnostics_16",
-        "iso_20816_fault_diagnostics_02"
+        "vibration_datasets_catalog_03_p02",
+        "iso_20816_fault_diagnostics_13",
+        "iso_20816_fault_diagnostics_15"
       ],
       "mrr": 1.0,
       "recall_at_k": {
@@ -779,14 +779,14 @@
       "top_retrieved": [
         "ocp_system_architecture_05",
         "ocp_system_architecture_02",
+        "ocp_system_architecture_07",
         "ocp_system_architecture_06",
         "iso_20816_fault_diagnostics_06",
-        "ocp_system_architecture_07",
-        "ocp_system_architecture_04",
         "ocp_system_architecture_03",
-        "nk80-160_sec_13",
-        "nk80-250_sec_13",
-        "standards_and_sources_catalogue_16"
+        "ocp_system_architecture_04",
+        "standards_and_sources_catalogue_16",
+        "vibration_datasets_catalog_06",
+        "iso_20816_fault_diagnostics_04"
       ],
       "mrr": 1.0,
       "recall_at_k": {
@@ -810,15 +810,15 @@
       ],
       "top_retrieved": [
         "ocp_system_architecture_06",
-        "iso_20816_fault_diagnostics_06",
         "vibration_datasets_catalog_06",
+        "iso_20816_fault_diagnostics_06",
         "standards_and_sources_catalogue_09",
-        "ocp_system_architecture_02",
-        "standards_and_sources_catalogue_05",
         "standards_and_sources_catalogue_16",
-        "vibration_datasets_catalog_03_p02",
+        "ocp_system_architecture_02",
+        "ocp_system_architecture_05",
         "standards_and_sources_catalogue_02",
-        "standards_and_sources_catalogue_14"
+        "standards_and_sources_catalogue_04",
+        "standards_and_sources_catalogue_05"
       ],
       "mrr": 1.0,
       "recall_at_k": {
@@ -843,16 +843,16 @@
         "vibration_datasets_catalog_06"
       ],
       "top_retrieved": [
+        "vibration_datasets_catalog_02",
         "vibration_datasets_catalog_03_p01",
         "vibration_datasets_catalog_06",
-        "vibration_datasets_catalog_02",
-        "iso_20816_fault_diagnostics_06",
         "vibration_datasets_catalog_04",
-        "vibration_datasets_catalog_05",
-        "iso_20816_fault_diagnostics_13",
-        "vibration_datasets_catalog_03_p02",
+        "standards_and_sources_catalogue_10",
+        "iso_20816_fault_diagnostics_06",
         "iso_20816_fault_diagnostics_04",
-        "standards_and_sources_catalogue_10"
+        "vibration_datasets_catalog_05",
+        "standards_and_sources_catalogue_16",
+        "iso_20816_fault_diagnostics_13"
       ],
       "mrr": 1.0,
       "recall_at_k": {
@@ -876,14 +876,14 @@
       ],
       "top_retrieved": [
         "iso_20816_fault_diagnostics_13",
-        "mg160ma_sound_report",
-        "mg180mb_sound_report",
         "nk80-160_sec_01",
-        "nk80-250_sec_01",
+        "nk80-250_sec_02",
+        "nk80-160_sec_02",
+        "nk80-160_spares_03",
+        "nk80-160_spares_09",
+        "nk80-250_spares_06",
         "nk80-160_sec_11",
-        "nk80-250_sec_11",
         "nk80-160_sec_17",
-        "nk80-250_sec_17",
         "iso_20816_fault_diagnostics_12"
       ],
       "mrr": 1.0,
@@ -909,28 +909,30 @@
       ],
       "top_retrieved": [
         "iso_20816_fault_diagnostics_04",
-        "standards_and_sources_catalogue_05",
         "iso_20816_fault_diagnostics_03",
-        "mg180mb_vibration_report",
-        "mg160ma_vibration_report",
-        "standards_and_sources_catalogue_06",
-        "standards_and_sources_catalogue_02",
-        "iso_20816_fault_diagnostics_05",
         "iso_20816_fault_diagnostics_02",
-        "iso_20816_fault_diagnostics_06"
+        "mg180mb_vibration_report",
+        "iso_20816_fault_diagnostics_13",
+        "iso_20816_fault_diagnostics_09",
+        "iso_20816_fault_diagnostics_08",
+        "mg160ma_vibration_report",
+        "iso_20816_fault_diagnostics_15",
+        "standards_and_sources_catalogue_06"
       ],
       "mrr": 1.0,
       "recall_at_k": {
         "@3": 50.0,
         "@5": 50.0,
-        "@10": 100.0
+        "@10": 50.0
       },
       "doc_recall_at_k": {
         "@3": 100.0,
         "@5": 100.0,
         "@10": 100.0
       },
-      "missed_at_max_k": []
+      "missed_at_max_k": [
+        "iso_20816_fault_diagnostics_06"
+      ]
     },
     {
       "id": "Q28",
@@ -941,18 +943,18 @@
         "mg160ma_sec_13"
       ],
       "top_retrieved": [
-        "iso_20816_fault_diagnostics_10",
         "mg160ma_sec_13",
+        "iso_20816_fault_diagnostics_10",
         "mg160ma_spares_01",
-        "vibration_datasets_catalog_03_p01",
         "mg160ma_sec_04",
+        "mg180mb_sec_13",
+        "vibration_datasets_catalog_03_p01",
         "mg160ma_spares_03",
         "mg160ma_sec_09",
-        "mg180mb_sec_13",
-        "vibration_datasets_catalog_03_p02",
+        "mg160ma_spares_02",
         "mg180mb_spares_01"
       ],
-      "mrr": 0.5,
+      "mrr": 1.0,
       "recall_at_k": {
         "@3": 50.0,
         "@5": 50.0,
@@ -975,15 +977,15 @@
       ],
       "top_retrieved": [
         "nk80-250_spares_03",
-        "nk80-160_spares_03",
         "iso_20816_fault_diagnostics_12",
+        "nk80-160_spares_03",
         "nk80-250_spares_01",
+        "nk80-250_spares_04",
         "nk80-160_spares_01",
         "nk80-250_spares_02",
-        "nk80-250_spares_04",
-        "nk80-160_spares_02",
         "nk80-160_spares_04",
-        "iso_20816_fault_diagnostics_08"
+        "nk80-160_spares_02",
+        "nk80-160_spares_05"
       ],
       "mrr": 1.0,
       "recall_at_k": {
@@ -1010,12 +1012,12 @@
         "iso_20816_fault_diagnostics_06",
         "vibration_datasets_catalog_06",
         "ocp_system_architecture_02",
+        "standards_and_sources_catalogue_14",
+        "ocp_system_architecture_05",
         "iso_20816_fault_diagnostics_16",
-        "iso_20816_fault_diagnostics_10",
-        "iso_20816_fault_diagnostics_17",
-        "iso_20816_fault_diagnostics_14",
-        "iso_20816_fault_diagnostics_13",
-        "iso_20816_fault_diagnostics_15"
+        "iso_20816_fault_diagnostics_09",
+        "iso_20816_fault_diagnostics_11",
+        "vibration_datasets_catalog_03_p02"
       ],
       "mrr": 1.0,
       "recall_at_k": {

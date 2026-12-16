@@ -47,6 +47,22 @@ uv run python scripts/evaluate_rag.py
 uv run python scripts/test_llm_rag.py -s misalignment
 uv run python scripts/test_llm_rag.py -q "What bearing and grease does MG160MA use?"
 
-# 8. (Optional) Start FastAPI endpoint for agent / frontend integration
+# 8. Start FastAPI backend for agent / frontend dashboard integration (Swagger UI at /docs)
 uv run uvicorn rag.api:app --reload --port 8000
 ```
+
+## FastAPI Endpoints (`rag/api.py`)
+
+CORS is enabled by default (`CORS_ALLOW_ORIGINS=*`, configurable in `.env`).
+
+| Method & Path | Purpose |
+|---|---|
+| `GET /health` | Index chunk count, Gemini config status, active chat sessions, and feedback count |
+| `POST /search` | Direct BM25F search over OEM datasheets, ISO rules, and playbooks |
+| `POST /diagnose` | Ground an `MLPrediction` deterministically (set `"include_llm": true` to also generate `ai_explanation` via Gemini) |
+| `POST /chat` | Multi-turn asset-aware Gemini copilot with `session_id`, `active_prediction`, conversation `history`, and inline citations |
+| `GET /chat/{session_id}` | Inspect stored conversation history and active asset context |
+| `DELETE /chat/{session_id}` | Reset / clear a chat session |
+| `POST /feedback` | Record OCP expert `confirmed` / `rejected` / `modified` verdicts and work-order notes (`data/feedback_log.jsonl`) |
+| `GET /feedback` | List recorded expert feedback (supports `?asset_id=P-102&limit=50`) |
+| `POST /rebuild-index` | Rebuild `data/bm25_index.json` from `Datasheets/` and `knowledge_base/` |

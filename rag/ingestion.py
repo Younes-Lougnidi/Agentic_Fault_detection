@@ -219,6 +219,52 @@ def _merge_key_value_lines(lines: list[str], *, is_ordering_page: bool = False) 
     return merged
 
 
+def _format_vibration_report_lines(lines: list[str]) -> list[str]:
+    """Reconstruct flattened PyMuPDF tables in Grundfos IEC 60034-14 Vibration Reports."""
+    out: list[str] = []
+    i = 0
+    n = len(lines)
+    while i < n:
+        line = lines[i]
+        low = line.lower()
+
+        # Reconstruct 'Measuring point / [mm/s] RMS / 1 / 0,20 ...' table
+        if low == "measuring point" and i + 1 < n and "mm/s" in lines[i + 1].lower():
+            out.append("Factory No-Load Measuring Points ([mm/s] RMS):")
+            i += 2
+            while i + 1 < n and re.fullmatch(r"\d+", lines[i]) and re.fullmatch(r"\d+[.,]\d+", lines[i + 1]):
+                val = lines[i + 1].replace(",", ".")
+                out.append(f"  - Measuring point {lines[i]}: {val} mm/s RMS")
+                i += 2
+            continue
+
+        # Reconstruct IEC 60034-14 limits table ('Vibration grade / A / B / Free / Free / Rigid / Rigid ...')
+        if low == "vibration grade":
+            # Advance to 'Frame size H in [mm]'
+            j = i + 1
+            while j < n and "frame size" not in lines[j].lower():
+                j += 1
+            if j < n:
+                out.append(
+                    "IEC 60034-14 Maximum Vibration Velocity Limits (mm/s RMS) by Frame Size H:"
+                )
+                i = j + 1
+                while i + 4 < n and ("h" in lines[i].lower() and ("<=" in lines[i] or "<" in lines[i])):
+                    frame_range = lines[i]
+                    vals = [lines[i + k].replace(",", ".") for k in (1, 2, 3, 4)]
+                    out.append(
+                        f"  - Frame size {frame_range} mm: "
+                        f"Free suspension Grade A = {vals[0]} mm/s, Grade B = {vals[1]} mm/s | "
+                        f"Rigid mounting Grade A = {vals[2]} mm/s, Grade B = {vals[3]} mm/s"
+                    )
+                    i += 5
+                continue
+
+        out.append(line)
+        i += 1
+    return out
+
+
 def _extract_keywords(text: str, extra: list[str] | None = None) -> list[str]:
     """Extract high-value technical identifiers for BM25 keyword field boosting."""
     kws: list[str] = []
@@ -437,7 +483,8 @@ def ingest_grundfos_pdf(pdf_path: Path) -> list[DocumentChunk]:
 
         # Special high-value pages: Vibration Measurement Report & Sound Measurement Report
         if "vibration measurement report" in joined_low:
-            content = f"{equipment_id} Vibration Measurement Report (IEC 60034-14):\n" + "\n".join(lines)
+            formatted = _format_vibration_report_lines(lines)
+            content = f"{equipment_id} Vibration Measurement Report (IEC 60034-14):\n" + "\n".join(formatted)
             chunks.append(
                 DocumentChunk(
                     chunk_id=f"{equipment_id.lower()}_vibration_report",
