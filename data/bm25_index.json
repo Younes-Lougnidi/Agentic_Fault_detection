@@ -1,0 +1,3591 @@
+{
+  "version": "1.0",
+  "params": {
+    "k1": 1.5,
+    "b": 0.75,
+    "delta": 0.5,
+    "weights": {
+      "content": 1.0,
+      "title_section": 2.0,
+      "equipment": 2.8,
+      "keywords": 1.6
+    }
+  },
+  "chunks": [
+    {
+      "chunk_id": "mg160ma_vibration_report",
+      "title": "Grundfos MG160MA 11 kW 4-Pole 1470 rpm Motor Datasheet",
+      "section": "Vibration Measurement Report (IEC 60034-14)",
+      "content": "MG160MA Vibration Measurement Report (IEC 60034-14):\n87420033 MG160MA 50 Hz\nVibration Measurement Report\nMechanical vibration measurement according to IEC 60034-14\nMotor type: MG160MA\nProduct number: 87420033\nFan diameter: D215 [mm]\nP2: 11 [kW]\nU: 400 [V]\nPole: 4\nFrequency: 50 [Hz]\nRemark: According to IEC 60034-14 the motor is tested at no load with all supply quantities at their rated value\nMeasuring equipment: SVANTEK, SVAN 958\nMeasuring method: Mounting: Free suspension\nMeasuring point\n[mm/s] RMS\n1\n0,20\n2\n0,50\n3\n0,50\n4\n0,45\n5\n0,60\nMeasuring points as indicated on the drawing\nLimits of vibration severity\nLimits of maximum vibratio velocity from IEC 60034-14\nVibration grade\nA\nB\nMounting\nFree suspension\nFree suspension\nRigid mounting\nRigid mounting\nFrame size H in [mm]\n56 <= H <= 132\n1,6\n1,3\n0,7\n--\n132 < H <= 280\n2,2\n1,8\n1,1\n0,9\n280 < H\n2,8\n2,3\n1,8\n1,5\nGrade 'A' applies to machines with no special vibration requirements\nGrade 'B' applies to machines with special vibration requirements\nInitials: BAO\nFile no.: 04.03.2013",
+      "source_file": "Motor_MG160MA_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "MG160MA",
+      "equipment_aliases": [
+        "MG160MA",
+        "MG160MA4-42-H3",
+        "160MA",
+        "87420033",
+        "11 kW motor",
+        "1470 rpm motor",
+        "NK80-250 motor"
+      ],
+      "equipment_type": "motor",
+      "page_numbers": [
+        9
+      ],
+      "keywords": [
+        "vibration",
+        "IEC 60034-14",
+        "severity",
+        "RMS",
+        "mm/s",
+        "baseline",
+        "MG160MA",
+        "87420033"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "mg160ma_sound_report",
+      "title": "Grundfos MG160MA 11 kW 4-Pole 1470 rpm Motor Datasheet",
+      "section": "Sound Measurement Report",
+      "content": "MG160MA Sound Measurement Report:\n87420033 MG160MA 50 Hz\nSound Measurement Report\nSound Power measurement according to DS/ISO-3743\nMotor type: MG160MA\nProduct number: 87420033\nFan diameter: D215 [mm]\nP2: 11 [kW]\nU: 400 [V]\nPole: 4\nFrequency: 50 [Hz]\nRemarks: The declared noise emission value, does not take production variations and measurement uncertainties into account.\nThe declared value may therefore be up-to 3 dB higher, than the value for the average production unit.\nTested at: Octave Band Level [db]\nCenter Frequency\nSound Power\nLevel re: 1 pW\nSound Pressure Average\nat 1m. re: 20 UPa\n125\n250\n500\n1000\n2000\n4000\n8000\ndB(A)\ndB(lin)\n55,3\n57,3\n63,2\n67,3\n64,4\n61,7\n53,7\n70,8\n71,1\n42,5\n44,4\n50,4\n54,5\n51,5\n48,9\n40,8\n58,0\n58,3\nSound Pressure calculated according to ISO/DIS 11203 method Q2\nSound Pressure Level [dB]\n0\n20\n40\n60\n80\n100\n32\n63\n125\n250\n500\n1,000\n2,000\n4,000\n8,000\nFrequency [Hz]\n42.5\n44.4\n50.4\n54.5\n51.5\n48.9\n40.8\n58.0\n58.3\ndB(lin)\ndB(A)\nInitials: KIR\nFile no.: 02.05.2013",
+      "source_file": "Motor_MG160MA_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "MG160MA",
+      "equipment_aliases": [
+        "MG160MA",
+        "MG160MA4-42-H3",
+        "160MA",
+        "87420033",
+        "11 kW motor",
+        "1470 rpm motor",
+        "NK80-250 motor"
+      ],
+      "equipment_type": "motor",
+      "page_numbers": [
+        10
+      ],
+      "keywords": [
+        "sound",
+        "noise",
+        "dB(A)",
+        "MG160MA",
+        "87420033"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "mg160ma_sec_01",
+      "title": "Grundfos MG160MA 11 kW 4-Pole 1470 rpm Motor Datasheet",
+      "section": "Overview & Product Description",
+      "content": "MG160MA — Overview & Product Description:\n1\nMG160MA\nProduct No.: 87420033\nThe motor is a 3-phase AC standard motor.\nGrundfos motor technology represents the best from Grundfos within energy efficient motors. Grundfos motor either\nmeet or exceed legislative requirements such as the EuP IE3 grade.",
+      "source_file": "Motor_MG160MA_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "MG160MA",
+      "equipment_aliases": [
+        "MG160MA",
+        "MG160MA4-42-H3",
+        "160MA",
+        "87420033",
+        "11 kW motor",
+        "1470 rpm motor",
+        "NK80-250 motor"
+      ],
+      "equipment_type": "motor",
+      "page_numbers": [
+        1
+      ],
+      "keywords": [
+        "MG160MA",
+        "Overview & Product Description",
+        "87420033",
+        "IE3"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "mg160ma_sec_02",
+      "title": "Grundfos MG160MA 11 kW 4-Pole 1470 rpm Motor Datasheet",
+      "section": "Technical",
+      "content": "MG160MA — Technical:\nApprovals for motor: CE,EAC,UKCA,SEPRO,RCMMorocco\nEnergy approvals for motor: CE\nMeasuring Equip: SVANTEK, SVAN 958\nCable gland entry: 2xM20 + 4xM40 knock out\nDrain holes: Yes (closed)",
+      "source_file": "Motor_MG160MA_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "MG160MA",
+      "equipment_aliases": [
+        "MG160MA",
+        "MG160MA4-42-H3",
+        "160MA",
+        "87420033",
+        "11 kW motor",
+        "1470 rpm motor",
+        "NK80-250 motor"
+      ],
+      "equipment_type": "motor",
+      "page_numbers": [
+        1
+      ],
+      "keywords": [
+        "MG160MA",
+        "Technical"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "mg160ma_sec_03",
+      "title": "Grundfos MG160MA 11 kW 4-Pole 1470 rpm Motor Datasheet",
+      "section": "Installation",
+      "content": "MG160MA — Installation:\nRange of ambient temperature: -30 .. 60 °C\nFlange size for motor: SP.FM",
+      "source_file": "Motor_MG160MA_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "MG160MA",
+      "equipment_aliases": [
+        "MG160MA",
+        "MG160MA4-42-H3",
+        "160MA",
+        "87420033",
+        "11 kW motor",
+        "1470 rpm motor",
+        "NK80-250 motor"
+      ],
+      "equipment_type": "motor",
+      "page_numbers": [
+        1
+      ],
+      "keywords": [
+        "MG160MA",
+        "Installation"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "mg160ma_sec_04",
+      "title": "Grundfos MG160MA 11 kW 4-Pole 1470 rpm Motor Datasheet",
+      "section": "Electrical data",
+      "content": "MG160MA — Electrical data:\nMotor standard: IEC\nMotor type: 160MA\nRated power - P2: 11 kW\nMains frequency: 50 Hz\nRated voltage: 3 x 380-415D/660-690Y V\nRated current: 21,2-20,4/12,2-12,0 A\nMaximum current consumption: 23,4-22,4/13,4-13,2 A\nStarting current: 710-810 %\nCos phi - power factor: 0.86-0.81\nRated speed: 1470-1475 rpm\nRated full-load torque: 71.5 Nm\nLocked-rotor torque: 180-210 %\nBreakdown torque: 310-370 %\nMoment of inertia: 0.058 kg m²\nIE Efficiency class: IE3\nMotor efficiency at full load: 91.4-91.4 %\nMotor efficiency at 3/4 load: 92.1-91.9 %\nMotor efficiency at 1/2 load: 91.6-91.4 %\nNumber of poles: 4\nEnclosure class (IEC 34-5): 55 Dust/Jetting\nInsulation class (IEC 85): F\nLubricant type: UNIREX N3\nLubricant quan.: 13 g\nRelubrication interval 1: 14000 h / 40 °C\nRelubrication interval 2: 3500 h / 60 °C\nBearing insulation type N-end: STEEL BEARING",
+      "source_file": "Motor_MG160MA_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "MG160MA",
+      "equipment_aliases": [
+        "MG160MA",
+        "MG160MA4-42-H3",
+        "160MA",
+        "87420033",
+        "11 kW motor",
+        "1470 rpm motor",
+        "NK80-250 motor"
+      ],
+      "equipment_type": "motor",
+      "page_numbers": [
+        1
+      ],
+      "keywords": [
+        "MG160MA",
+        "Electrical data",
+        "IEC 34-5",
+        "IEC 85",
+        "UNIREX N3",
+        "IE3"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "mg160ma_sec_06",
+      "title": "Grundfos MG160MA 11 kW 4-Pole 1470 rpm Motor Datasheet",
+      "section": "Others",
+      "content": "MG160MA — Others:\nNet weight: 106 kg\nColour/Type: NCS 9000 gloss 40+-10 /E-coat\nEnvironmental approvals for motor: WEEE",
+      "source_file": "Motor_MG160MA_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "MG160MA",
+      "equipment_aliases": [
+        "MG160MA",
+        "MG160MA4-42-H3",
+        "160MA",
+        "87420033",
+        "11 kW motor",
+        "1470 rpm motor",
+        "NK80-250 motor"
+      ],
+      "equipment_type": "motor",
+      "page_numbers": [
+        2
+      ],
+      "keywords": [
+        "MG160MA",
+        "Others"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "mg160ma_sec_07",
+      "title": "Grundfos MG160MA 11 kW 4-Pole 1470 rpm Motor Datasheet",
+      "section": "Overview & Product Description",
+      "content": "MG160MA — Overview & Product Description:\n42\n82\n110\n318\n317\n283\n254\n15\n108\n2XM20, 4XM40\n636\n213\n243\n204\n320\n160\n8\n287\n254\n49\n12\n45\n37\nM16\n42\nL3\nL2\nL1\n+T\n+T\n+T\nTO AMPLIFIER\nRELAY\nIEC TP211 THERMALLY PROTECTED WHEN THE THERMISTORS ARE\nCONNECTED TO AMPLIFIER RELAY FOR CONTROL OF MAIN SUPPLY\nTHERMISTORS PTC ACCORDING TO DIN 44082\nTO AMPLIFIER\nRELAY\n+T\n+T\n+T\nL1\nL2\nL3\nGeneral information:\nProduct name: MG160MA\nProduct No: 87420033\nEAN number: 5710622822434",
+      "source_file": "Motor_MG160MA_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "MG160MA",
+      "equipment_aliases": [
+        "MG160MA",
+        "MG160MA4-42-H3",
+        "160MA",
+        "87420033",
+        "11 kW motor",
+        "1470 rpm motor",
+        "NK80-250 motor"
+      ],
+      "equipment_type": "motor",
+      "page_numbers": [
+        3
+      ],
+      "keywords": [
+        "MG160MA",
+        "Overview & Product Description",
+        "87420033",
+        "DIN 44082",
+        "PTC"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "mg160ma_sec_08",
+      "title": "Grundfos MG160MA 11 kW 4-Pole 1470 rpm Motor Datasheet",
+      "section": "Technical",
+      "content": "MG160MA — Technical:\nShaft diameter: 42 mm\nLength of shaft end: 110 mm\nApprovals for motor: CE,EAC,UKCA,SEPRO,RCMMor\nocco\nEnergy approvals for motor: CE\nModel: H3\nCooling: IC 411\nMeasuring Equip: SVANTEK, SVAN 958\nCable gland entry: 2xM20 + 4xM40 knock out\nDrain holes: Yes (closed)",
+      "source_file": "Motor_MG160MA_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "MG160MA",
+      "equipment_aliases": [
+        "MG160MA",
+        "MG160MA4-42-H3",
+        "160MA",
+        "87420033",
+        "11 kW motor",
+        "1470 rpm motor",
+        "NK80-250 motor"
+      ],
+      "equipment_type": "motor",
+      "page_numbers": [
+        3
+      ],
+      "keywords": [
+        "MG160MA",
+        "Technical"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "mg160ma_sec_09",
+      "title": "Grundfos MG160MA 11 kW 4-Pole 1470 rpm Motor Datasheet",
+      "section": "Electrical data",
+      "content": "MG160MA — Electrical data:\nMotor standard: IEC\nMotor type: 160MA\nRated power - P2: 11 kW\nMains frequency: 50 Hz\nRated voltage: 3 x 380-415D/660-690Y V\nRated current: 21,2-20,4/12,2-12,0 A\nMaximum current consumption: 23,4-22,4/13,4-13,2 A\nStarting current: 710-810 %\nCos phi - power factor: 0.86-0.81\nRated speed: 1470-1475 rpm\nRated full-load torque: 71.5 Nm\nLocked-rotor torque: 180-210 %\nBreakdown torque: 310-370 %\nMoment of inertia: 0.058 kg m²\nIE Efficiency class: IE3\nMotor efficiency at full load: 91.4-91.4 %\nMotor efficiency at 3/4 load: 92.1-91.9 %\nMotor efficiency at 1/2 load: 91.6-91.4 %\nNumber of poles: 4\nEnclosure class (IEC 34-5): 55 Dust/Jetting\nInsulation class (IEC 85): F\nBuilt-in motor protection: PTC\nTropic protec: no\nThermal protec: external\nR1: 0.72 ohm\nR2: 0.72 ohm\nR3: 0.72 ohm\nWinding 1: PHASE 1\nWinding 2: PHASE 2\nWinding 3: PHASE 3\nMount. design. acc. IEC 34-7: IM B3\nLubricant type: UNIREX N3\nLubricant quan.: 13 g\nTemperature 1: 14000 h / 40 °C\nTemperature 2: 3500 h / 60 °C\nBearing insulation type N-end: STEEL BEARING\nCable gland entry: 2xM20 + 4xM40 knock out",
+      "source_file": "Motor_MG160MA_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "MG160MA",
+      "equipment_aliases": [
+        "MG160MA",
+        "MG160MA4-42-H3",
+        "160MA",
+        "87420033",
+        "11 kW motor",
+        "1470 rpm motor",
+        "NK80-250 motor"
+      ],
+      "equipment_type": "motor",
+      "page_numbers": [
+        3
+      ],
+      "keywords": [
+        "MG160MA",
+        "Electrical data",
+        "IEC 34-5",
+        "IEC 85",
+        "IEC 34-7",
+        "UNIREX N3",
+        "PTC",
+        "IE3"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "mg160ma_sec_10",
+      "title": "Grundfos MG160MA 11 kW 4-Pole 1470 rpm Motor Datasheet",
+      "section": "Others",
+      "content": "MG160MA — Others:\nNet weight: 106 kg\n42\n82\n110\n318\n317\n283\n254\n15\n108\n2XM20, 4XM40\n636\n213\n243\n204\n320\n160\n8\n287\n254\n49\n12\n45\n37\nM16\n42",
+      "source_file": "Motor_MG160MA_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "MG160MA",
+      "equipment_aliases": [
+        "MG160MA",
+        "MG160MA4-42-H3",
+        "160MA",
+        "87420033",
+        "11 kW motor",
+        "1470 rpm motor",
+        "NK80-250 motor"
+      ],
+      "equipment_type": "motor",
+      "page_numbers": [
+        3
+      ],
+      "keywords": [
+        "MG160MA",
+        "Others"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "mg160ma_sec_11",
+      "title": "Grundfos MG160MA 11 kW 4-Pole 1470 rpm Motor Datasheet",
+      "section": "Overview & Product Description",
+      "content": "MG160MA — Overview & Product Description:\nColour/Type: NCS 9000 gloss 40+-10 /E-coat\nEnvironmental approvals for\nmotor: WEEE\nOrdering data:\nMG160MA4-42-H3\nProduct No.: 87420033",
+      "source_file": "Motor_MG160MA_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "MG160MA",
+      "equipment_aliases": [
+        "MG160MA",
+        "MG160MA4-42-H3",
+        "160MA",
+        "87420033",
+        "11 kW motor",
+        "1470 rpm motor",
+        "NK80-250 motor"
+      ],
+      "equipment_type": "motor",
+      "page_numbers": [
+        4,
+        8
+      ],
+      "keywords": [
+        "MG160MA",
+        "Overview & Product Description",
+        "87420033"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "mg160ma_sec_12",
+      "title": "Grundfos MG160MA 11 kW 4-Pole 1470 rpm Motor Datasheet",
+      "section": "Ordering Data - Electrical data",
+      "content": "MG160MA — Ordering Data - Electrical data:\nFrequency: 50 Hz\nRated motor voltage: 380-415D/660-690Y V\nRated motor power: 11 kW\nRated motor speed: 1470-1475 rpm\nRated motor torque: 71.5 Nm\nWiring connection: D/Y\nRated motor current: 21,2-20,4/12,2-12,0 A\nMax motor current: 23,4-22,4/13,4-13,2 A\nEfficiency class: IE3\nFull load Efficiency %: 91.4-91.4 %\nPower factor: 0,86-0,81\nStarting- / Rated motor current\n(50/60 Hz)\n710 - 810 /\nBreakdown- / Rated motor torque\n(50/60 Hz)\n310-370 / %\nStarting- / Rated motor torque\n(50/60 Hz)\n180 - 210 /",
+      "source_file": "Motor_MG160MA_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "MG160MA",
+      "equipment_aliases": [
+        "MG160MA",
+        "MG160MA4-42-H3",
+        "160MA",
+        "87420033",
+        "11 kW motor",
+        "1470 rpm motor",
+        "NK80-250 motor"
+      ],
+      "equipment_type": "motor",
+      "page_numbers": [
+        8
+      ],
+      "keywords": [
+        "MG160MA",
+        "Ordering Data - Electrical data",
+        "IE3"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "mg160ma_sec_13",
+      "title": "Grundfos MG160MA 11 kW 4-Pole 1470 rpm Motor Datasheet",
+      "section": "Ordering Data - Mechanical data",
+      "content": "MG160MA — Ordering Data - Mechanical data:\nNoise measurements\n(50/60 Hz)\n58,0 dB(A)\nMoment of inertia: 0.058 kg m²\nDrain holes: Yes (open)\nBearing DE: 6309.Z.C4\nBearing NDE: 6309.Z.C4\nBearing arrangement: DE-locked\nType of bearing DE: Steel ball\nBearing seal DE\n-\nCharacteristic of grease DE\n-\nType of bearing NDE: Steel ball\nBearing seal NDE\n-\nCharacteristic of grease NDE\n-\nRegreasing device: Yes\nType of lubrication: UNIREX N3\nRelubrication interval: 14000\nQuantity of grease for relubrication: 13 g\nExternal earthing\nNO\nColour/type\nNCS 9000 gloss 40+-10 /E-coat\nOrdering Data - Explosion protection:\nType of protection\nWITHOUT (STANDARD)",
+      "source_file": "Motor_MG160MA_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "MG160MA",
+      "equipment_aliases": [
+        "MG160MA",
+        "MG160MA4-42-H3",
+        "160MA",
+        "87420033",
+        "11 kW motor",
+        "1470 rpm motor",
+        "NK80-250 motor"
+      ],
+      "equipment_type": "motor",
+      "page_numbers": [
+        8
+      ],
+      "keywords": [
+        "MG160MA",
+        "Ordering Data - Mechanical data",
+        "6309.Z.C4",
+        "UNIREX N3"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "mg160ma_sec_14",
+      "title": "Grundfos MG160MA 11 kW 4-Pole 1470 rpm Motor Datasheet",
+      "section": "Ordering Data - Ambient conditions",
+      "content": "MG160MA — Ordering Data - Ambient conditions:\nAmbient temperature: -30°C to 60°C\nAltitude above sea level\n1000 m\nApprovals and specifications\nIEC 60034",
+      "source_file": "Motor_MG160MA_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "MG160MA",
+      "equipment_aliases": [
+        "MG160MA",
+        "MG160MA4-42-H3",
+        "160MA",
+        "87420033",
+        "11 kW motor",
+        "1470 rpm motor",
+        "NK80-250 motor"
+      ],
+      "equipment_type": "motor",
+      "page_numbers": [
+        8
+      ],
+      "keywords": [
+        "MG160MA",
+        "Ordering Data - Ambient conditions",
+        "IEC 60034"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "mg160ma_sec_15",
+      "title": "Grundfos MG160MA 11 kW 4-Pole 1470 rpm Motor Datasheet",
+      "section": "Ordering Data - General data",
+      "content": "MG160MA — Ordering Data - General data:\nFrame size: 160MA\nType of construction\nIM B3\nFlange size SP.FM\nWeight, without optional accessories: 106 kg\nFrame material: Aluminium\nDegree of protection: IP 55 Dust/Jetting\nMethod of cooling, TEFC\nIC 411\nVibration class: A (Standard)\nInsulation class: 155(F) to 130(B)\nDuty type: S1 = Continuous operation\nDirection of rotation\nCCW / UNI-DIRECTIONAL",
+      "source_file": "Motor_MG160MA_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "MG160MA",
+      "equipment_aliases": [
+        "MG160MA",
+        "MG160MA4-42-H3",
+        "160MA",
+        "87420033",
+        "11 kW motor",
+        "1470 rpm motor",
+        "NK80-250 motor"
+      ],
+      "equipment_type": "motor",
+      "page_numbers": [
+        8
+      ],
+      "keywords": [
+        "MG160MA",
+        "Ordering Data - General data"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "mg160ma_sec_18",
+      "title": "Grundfos MG160MA 11 kW 4-Pole 1470 rpm Motor Datasheet",
+      "section": "Overview & Product Description",
+      "content": "MG160MA — Overview & Product Description:\nOrder Data: Position\nYour pos.\nProduct name\nAmount\nProduct No\nTotal\nMG160MA\n1\n87420033\nPrice on\nrequest",
+      "source_file": "Motor_MG160MA_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "MG160MA",
+      "equipment_aliases": [
+        "MG160MA",
+        "MG160MA4-42-H3",
+        "160MA",
+        "87420033",
+        "11 kW motor",
+        "1470 rpm motor",
+        "NK80-250 motor"
+      ],
+      "equipment_type": "motor",
+      "page_numbers": [
+        11
+      ],
+      "keywords": [
+        "MG160MA",
+        "Overview & Product Description",
+        "87420033"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "mg160ma_spares_01",
+      "title": "Grundfos MG160MA 11 kW 4-Pole 1470 rpm Motor Datasheet",
+      "section": "Spare Parts: Spare Parts Summary; Kit, Bearing cpl.; Kit, Bearing plate; Kit, End shield",
+      "content": "Spare Parts for MG160MA (Grundfos MG160MA 11 kW 4-Pole 1470 rpm Motor Datasheet):\n- Spare Parts Summary: Spare parts MG160MA, Product No. 87420033\n- Kit, Bearing cpl.: 96796674 | 1 | pcs | 32b | Waved washer | 1 | pcs | 153 | Ball bearing | 1 | pcs | 154 | Ball bearing | 1 | pcs | 157 | O-ring | 1 | pcs\n- Kit, Bearing plate: 96796664 | 1 | pcs | 155.a | Bearing cover | 1 | pcs | 208a | Gasket | 3 | pcs | 208 | Hex socket head cap screw | Designation: DIN912 | 3 | pcs | Length (mm): 40 | Thread: M5\n- Kit, End shield: 96796660 | 1 | pcs | 156.b | End shield DE | 1 | pcs | 159.b | Seal ring | 1 | pcs | 185b | Nut | 4 | pcs | 185 | Hex socket head cap screw | 4 | pcs | 186 | Drain plug | 3 | pcs | 195a | Grease nipple | 1 | pcs",
+      "source_file": "Motor_MG160MA_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "MG160MA",
+      "equipment_aliases": [
+        "MG160MA",
+        "MG160MA4-42-H3",
+        "160MA",
+        "87420033",
+        "11 kW motor",
+        "1470 rpm motor",
+        "NK80-250 motor"
+      ],
+      "equipment_type": "motor",
+      "page_numbers": [
+        14
+      ],
+      "keywords": [
+        "spare parts",
+        "kit",
+        "MG160MA",
+        "87420033",
+        "96796674",
+        "96796664",
+        "96796660",
+        "DIN912"
+      ],
+      "metadata": {
+        "kit_names": [
+          "Spare Parts Summary",
+          "Kit, Bearing cpl.",
+          "Kit, Bearing plate",
+          "Kit, End shield"
+        ]
+      }
+    },
+    {
+      "chunk_id": "mg160ma_spares_02",
+      "title": "Grundfos MG160MA 11 kW 4-Pole 1470 rpm Motor Datasheet",
+      "section": "Spare Parts: Kit, Eyebolt; Kit, Fan; Kit, fan cover, black; Kit, fan cover, black/red",
+      "content": "Spare Parts for MG160MA (Grundfos MG160MA 11 kW 4-Pole 1470 rpm Motor Datasheet):\n- Kit, Eyebolt: 96796712 | 1 | pcs | 189 | Eyebolt | 2 | pcs\n- Kit, Fan: 96796652 | 1 | pcs | 156.c | Retaining ring | 1 | pcs | 156 | Fan | 1 | pcs\n- Kit, fan cover, black: 96796647 | 1 | pcs | 151 | Fan cover | 1 | pcs | 152 | Pan head thread forming screw | 4 | pcs | 196 | Nipple | 1 | pcs\n- Kit, fan cover, black/red: 92891507 | 1 | pcs | 151 | Fan cover | 1 | pcs | 152 | Pan head thread forming screw | 4 | pcs",
+      "source_file": "Motor_MG160MA_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "MG160MA",
+      "equipment_aliases": [
+        "MG160MA",
+        "MG160MA4-42-H3",
+        "160MA",
+        "87420033",
+        "11 kW motor",
+        "1470 rpm motor",
+        "NK80-250 motor"
+      ],
+      "equipment_type": "motor",
+      "page_numbers": [
+        14
+      ],
+      "keywords": [
+        "spare parts",
+        "kit",
+        "MG160MA",
+        "96796712",
+        "96796652",
+        "96796647",
+        "92891507"
+      ],
+      "metadata": {
+        "kit_names": [
+          "Kit, Eyebolt",
+          "Kit, Fan",
+          "Kit, fan cover, black",
+          "Kit, fan cover, black/red"
+        ]
+      }
+    },
+    {
+      "chunk_id": "mg160ma_spares_03",
+      "title": "Grundfos MG160MA 11 kW 4-Pole 1470 rpm Motor Datasheet",
+      "section": "Spare Parts: Kit, Foot; Kit, Gaskets; Kit, Lubrication nipple; Kit, ND-end shield cpl.",
+      "content": "Spare Parts for MG160MA (Grundfos MG160MA 11 kW 4-Pole 1470 rpm Motor Datasheet):\n- Kit, Foot: 96796666 | 1 | pcs | 185b | Nut | 4 | pcs | 191a | Foot | 1 | pcs | 191 | Foot | 1 | pcs | 192 | Hex socket head cap screw | 4 | pcs | 194 | Lock washer | 4 | pcs\n- Kit, Gaskets: 96798508 | 1 | pcs | 184 | O-ring | Diameter: 235 | 2 | pcs\n- Kit, Lubrication nipple: 96796671 | 1 | pcs | 195b | Grease nipple | 2 | pcs | 195a | Grease nipple | 1 | pcs\n- Kit, ND-end shield cpl.: 96796669 | 1 | pcs | 32b | Waved washer | 1 | pcs | 156.a | End shield NDE | 1 | pcs | 157 | O-ring | 1 | pcs | 159 | V-ring | 1 | pcs | 185.c | Nut | 4 | pcs | 185.a | Hex socket head cap screw | 4 | pcs | 195b | Grease nipple | 1 | pcs",
+      "source_file": "Motor_MG160MA_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "MG160MA",
+      "equipment_aliases": [
+        "MG160MA",
+        "MG160MA4-42-H3",
+        "160MA",
+        "87420033",
+        "11 kW motor",
+        "1470 rpm motor",
+        "NK80-250 motor"
+      ],
+      "equipment_type": "motor",
+      "page_numbers": [
+        14
+      ],
+      "keywords": [
+        "spare parts",
+        "kit",
+        "MG160MA",
+        "96796666",
+        "96798508",
+        "96796671",
+        "96796669"
+      ],
+      "metadata": {
+        "kit_names": [
+          "Kit, Foot",
+          "Kit, Gaskets",
+          "Kit, Lubrication nipple",
+          "Kit, ND-end shield cpl."
+        ]
+      }
+    },
+    {
+      "chunk_id": "mg160ma_spares_04",
+      "title": "Grundfos MG160MA 11 kW 4-Pole 1470 rpm Motor Datasheet",
+      "section": "Spare Parts: Kit, Shaft seal; Kit, Terminal board; Kit, Terminal box cover; Spare, Key",
+      "content": "Spare Parts for MG160MA (Grundfos MG160MA 11 kW 4-Pole 1470 rpm Motor Datasheet):\n- Kit, Shaft seal: 96843459 | 1 | pcs | 159.b | V-ring | 1 | pcs | 159 | V-ring | 1 | pcs\n- Kit, Terminal board: 96796657 | 1 | pcs | Terminal connection | 3 | pcs | Washer | 12 | pcs | 36 | Hex nut | 12 | pcs | 173 | Torx Screw | 1 | pcs | 176.d | Terminal board | 1 | pcs | 176 | Terminal board | 1 | pcs | 177 | Torx Screw | 1 | pcs\n- Kit, Terminal box cover: 96796659 | 1 | pcs | 164 | Terminal box cover w/gasket | 1 | pcs | 166 | Pan head thread forming screw | 4 | pcs\n- Spare, Key: 96279873 | 1 | pcs | 40 | Parallel key | Designation: DS96 DIN 6885 | 1 | pcs | Dimension: 12X8X90",
+      "source_file": "Motor_MG160MA_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "MG160MA",
+      "equipment_aliases": [
+        "MG160MA",
+        "MG160MA4-42-H3",
+        "160MA",
+        "87420033",
+        "11 kW motor",
+        "1470 rpm motor",
+        "NK80-250 motor"
+      ],
+      "equipment_type": "motor",
+      "page_numbers": [
+        14,
+        15
+      ],
+      "keywords": [
+        "spare parts",
+        "kit",
+        "MG160MA",
+        "96843459",
+        "96796657",
+        "96796659",
+        "96279873",
+        "6885",
+        "DIN 6885"
+      ],
+      "metadata": {
+        "kit_names": [
+          "Kit, Shaft seal",
+          "Kit, Terminal board",
+          "Kit, Terminal box cover",
+          "Spare, Key"
+        ]
+      }
+    },
+    {
+      "chunk_id": "mg180mb_vibration_report",
+      "title": "Grundfos MG180MB 22 kW 2-Pole 2950 rpm Motor Datasheet",
+      "section": "Vibration Measurement Report (IEC 60034-14)",
+      "content": "MG180MB Vibration Measurement Report (IEC 60034-14):\n87470022 MG180MB 50 Hz\nVibration Measurement Report\nMechanical vibration measurement according to IEC 60034-14\nMotor type: MG180MB\nProduct number: 87470022\nFan diameter: D215 [mm]\nP2: 22 [kW]\nU: 400 [V]\nPole: 2\nFrequency: 50 [Hz]\nRemark: According to IEC 60034-14 the motor is tested at no load with all supply quantities at their rated value\nMeasuring equipment: SVANTEK, SVAN 958\nMeasuring method: Mounting: Free suspension\nMeasuring point\n[mm/s] RMS\n1\n0,70\n2\n1,40\n3\n1,40\n4\n5\nMeasuring points as indicated on the drawing\nLimits of vibration severity\nLimits of maximum vibratio velocity from IEC 60034-14\nVibration grade\nA\nB\nMounting\nFree suspension\nFree suspension\nRigid mounting\nRigid mounting\nFrame size H in [mm]\n56 <= H <= 132\n1,6\n1,3\n0,7\n--\n132 < H <= 280\n2,2\n1,8\n1,1\n0,9\n280 < H\n2,8\n2,3\n1,8\n1,5\nGrade 'A' applies to machines with no special vibration requirements\nGrade 'B' applies to machines with special vibration requirements",
+      "source_file": "Motor_MG180MB_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "MG180MB",
+      "equipment_aliases": [
+        "MG180MB",
+        "MG180MB2-48-F1",
+        "180MB",
+        "87470022",
+        "22 kW motor",
+        "2950 rpm motor",
+        "NK80-160 motor"
+      ],
+      "equipment_type": "motor",
+      "page_numbers": [
+        9
+      ],
+      "keywords": [
+        "vibration",
+        "IEC 60034-14",
+        "severity",
+        "RMS",
+        "mm/s",
+        "baseline",
+        "MG180MB",
+        "87470022"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "mg180mb_sound_report",
+      "title": "Grundfos MG180MB 22 kW 2-Pole 2950 rpm Motor Datasheet",
+      "section": "Sound Measurement Report",
+      "content": "MG180MB Sound Measurement Report:\n87470022 MG180MB 50 Hz\nSound Measurement Report\nSound Power measurement according to DS/ISO-3743\nMotor type: MG180MB\nProduct number: 87470022\nFan diameter: D215 [mm]\nP2: 22 [kW]\nU: 400 [V]\nPole: 2\nFrequency: 50 [Hz]\nRemarks: The declared noise emission value, does not take production variations and measurement uncertainties into account.\nThe declared value may therefore be up-to 3 dB higher, than the value for the average production unit.\nTested at: Octave Band Level [db]\nCenter Frequency\nSound Power\nLevel re: 1 pW\nSound Pressure Average\nat 1m. re: 20 UPa\n125\n250\n500\n1000\n2000\n4000\n8000\ndB(A)\ndB(lin)\n64,2\n69,6\n72,4\n71,3\n70,9\n68,0\n62,0\n76,9\n78,0\n51,7\n57,1\n59,9\n58,8\n58,4\n55,5\n49,5\n64,4\n65,5\nSound Pressure calculated according to ISO/DIS 11203 method Q2\nSound Pressure Level [dB]\n0\n20\n40\n60\n80\n100\n32\n63\n125\n250\n500\n1,000\n2,000\n4,000\n8,000\nFrequency [Hz]\n51.7\n57.1\n59.9\n58.8\n58.4\n55.5\n49.5\n64.4\n65.5\ndB(lin)\ndB(A)\nInitials: KIR\nFile no.: LY 27.06.2008",
+      "source_file": "Motor_MG180MB_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "MG180MB",
+      "equipment_aliases": [
+        "MG180MB",
+        "MG180MB2-48-F1",
+        "180MB",
+        "87470022",
+        "22 kW motor",
+        "2950 rpm motor",
+        "NK80-160 motor"
+      ],
+      "equipment_type": "motor",
+      "page_numbers": [
+        10
+      ],
+      "keywords": [
+        "sound",
+        "noise",
+        "dB(A)",
+        "MG180MB",
+        "87470022"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "mg180mb_sec_01",
+      "title": "Grundfos MG180MB 22 kW 2-Pole 2950 rpm Motor Datasheet",
+      "section": "Overview & Product Description",
+      "content": "MG180MB — Overview & Product Description:\n1\nMG180MB\nProduct No.: 87470022\nThe motor is a 3-phase AC standard motor.\nGrundfos motor technology represents the best from Grundfos within energy efficient motors. Grundfos motor either\nmeet or exceed legislative requirements such as the EuP IE3 grade.",
+      "source_file": "Motor_MG180MB_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "MG180MB",
+      "equipment_aliases": [
+        "MG180MB",
+        "MG180MB2-48-F1",
+        "180MB",
+        "87470022",
+        "22 kW motor",
+        "2950 rpm motor",
+        "NK80-160 motor"
+      ],
+      "equipment_type": "motor",
+      "page_numbers": [
+        1
+      ],
+      "keywords": [
+        "MG180MB",
+        "Overview & Product Description",
+        "87470022",
+        "IE3"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "mg180mb_sec_02",
+      "title": "Grundfos MG180MB 22 kW 2-Pole 2950 rpm Motor Datasheet",
+      "section": "Technical",
+      "content": "MG180MB — Technical:\nApprovals for motor: CE,EAC,UKCA,SEPRO,RCMMorocco\nEnergy approvals for motor: CE,CC,SingaporeAust./N.Z.\nMeasuring Equip: SVANTEK, SVAN 958\nCable gland entry: 2xM20 + 4xM40 knock out\nDrain holes: Yes (closed)",
+      "source_file": "Motor_MG180MB_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "MG180MB",
+      "equipment_aliases": [
+        "MG180MB",
+        "MG180MB2-48-F1",
+        "180MB",
+        "87470022",
+        "22 kW motor",
+        "2950 rpm motor",
+        "NK80-160 motor"
+      ],
+      "equipment_type": "motor",
+      "page_numbers": [
+        1
+      ],
+      "keywords": [
+        "MG180MB",
+        "Technical"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "mg180mb_sec_03",
+      "title": "Grundfos MG180MB 22 kW 2-Pole 2950 rpm Motor Datasheet",
+      "section": "Installation",
+      "content": "MG180MB — Installation:\nRange of ambient temperature: -30 .. 60 °C\nFlange size for motor: SP.FM",
+      "source_file": "Motor_MG180MB_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "MG180MB",
+      "equipment_aliases": [
+        "MG180MB",
+        "MG180MB2-48-F1",
+        "180MB",
+        "87470022",
+        "22 kW motor",
+        "2950 rpm motor",
+        "NK80-160 motor"
+      ],
+      "equipment_type": "motor",
+      "page_numbers": [
+        1
+      ],
+      "keywords": [
+        "MG180MB",
+        "Installation"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "mg180mb_sec_04",
+      "title": "Grundfos MG180MB 22 kW 2-Pole 2950 rpm Motor Datasheet",
+      "section": "Electrical data",
+      "content": "MG180MB — Electrical data:\nMotor standard: IEC\nMotor type: 180MB\nRated power - P2: 22 kW\nMains frequency: 50 Hz\nRated voltage: 3 x 380-415D/660-690Y V\nRated current: 39.5/22.8 A\nMaximum current consumption: 43.5/25.0 A\nStarting current: 830 %\nCos phi - power factor: 0.90-0.90\nRated speed: 2950 rpm\nRated full-load torque: 71.5-71.0 Nm\nLocked-rotor torque: 280 %\nBreakdown torque: 320-320 %\nMoment of inertia: 0.065 kg m²\nIE Efficiency class: IE3\nMotor efficiency at full load: 92.7-92.7 %\nMotor efficiency at 3/4 load: 93.7-94.0 %\nMotor efficiency at 1/2 load: 94.4-94.1 %\nNumber of poles: 2\nEnclosure class (IEC 34-5): 55 Dust/Jetting\nInsulation class (IEC 85): F\nLubricant type: UNIREX N3\nLubricant quan.: 15 g\nRelubrication interval 1: 8000 h / 40 °C\nRelubrication interval 2: 2000 h / 60 °C\nBearing insulation type N-end: STEEL BEARING",
+      "source_file": "Motor_MG180MB_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "MG180MB",
+      "equipment_aliases": [
+        "MG180MB",
+        "MG180MB2-48-F1",
+        "180MB",
+        "87470022",
+        "22 kW motor",
+        "2950 rpm motor",
+        "NK80-160 motor"
+      ],
+      "equipment_type": "motor",
+      "page_numbers": [
+        1
+      ],
+      "keywords": [
+        "MG180MB",
+        "Electrical data",
+        "IEC 34-5",
+        "IEC 85",
+        "UNIREX N3",
+        "IE3"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "mg180mb_sec_06",
+      "title": "Grundfos MG180MB 22 kW 2-Pole 2950 rpm Motor Datasheet",
+      "section": "Others",
+      "content": "MG180MB — Others:\nNet weight: 125 kg\nColour/Type: NCS 9000 gloss 40+-10 /E-coat\nEnvironmental approvals for motor: WEEE",
+      "source_file": "Motor_MG180MB_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "MG180MB",
+      "equipment_aliases": [
+        "MG180MB",
+        "MG180MB2-48-F1",
+        "180MB",
+        "87470022",
+        "22 kW motor",
+        "2950 rpm motor",
+        "NK80-160 motor"
+      ],
+      "equipment_type": "motor",
+      "page_numbers": [
+        2
+      ],
+      "keywords": [
+        "MG180MB",
+        "Others"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "mg180mb_sec_07",
+      "title": "Grundfos MG180MB 22 kW 2-Pole 2950 rpm Motor Datasheet",
+      "section": "Overview & Product Description",
+      "content": "MG180MB — Overview & Product Description:\n213\n2XM20, 4XM40\n48\n100\n110\n308\n279\n241\n15\n121\n318\n337\n662\n243\n204\n340\n180\n8\n312\n279\n61\n14\n51.5\n43\n48\nM16\nL3\nL2\nL1\n+T\n+T\n+T\nTO AMPLIFIER\nRELAY\nIEC TP211 THERMALLY PROTECTED WHEN THE THERMISTORS ARE\nCONNECTED TO AMPLIFIER RELAY FOR CONTROL OF MAIN SUPPLY\nTHERMISTORS PTC ACCORDING TO DIN 44082\nTO AMPLIFIER\nRELAY\n+T\n+T\n+T\nL1\nL2\nL3\nGeneral information:\nProduct name: MG180MB\nProduct No: 87470022\nEAN number: 5710622821246",
+      "source_file": "Motor_MG180MB_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "MG180MB",
+      "equipment_aliases": [
+        "MG180MB",
+        "MG180MB2-48-F1",
+        "180MB",
+        "87470022",
+        "22 kW motor",
+        "2950 rpm motor",
+        "NK80-160 motor"
+      ],
+      "equipment_type": "motor",
+      "page_numbers": [
+        3
+      ],
+      "keywords": [
+        "MG180MB",
+        "Overview & Product Description",
+        "87470022",
+        "DIN 44082",
+        "PTC"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "mg180mb_sec_08",
+      "title": "Grundfos MG180MB 22 kW 2-Pole 2950 rpm Motor Datasheet",
+      "section": "Technical",
+      "content": "MG180MB — Technical:\nShaft diameter: 48 mm\nLength of shaft end: 110 mm\nApprovals for motor: CE,EAC,UKCA,SEPRO,RCMMor\nocco\nEnergy approvals for motor: CE,CC,SingaporeAust./N.Z.\nModel: F1\nCooling: IC 411\nMeasuring Equip: SVANTEK, SVAN 958\nCable gland entry: 2xM20 + 4xM40 knock out\nDrain holes: Yes (closed)",
+      "source_file": "Motor_MG180MB_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "MG180MB",
+      "equipment_aliases": [
+        "MG180MB",
+        "MG180MB2-48-F1",
+        "180MB",
+        "87470022",
+        "22 kW motor",
+        "2950 rpm motor",
+        "NK80-160 motor"
+      ],
+      "equipment_type": "motor",
+      "page_numbers": [
+        3
+      ],
+      "keywords": [
+        "MG180MB",
+        "Technical"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "mg180mb_sec_09",
+      "title": "Grundfos MG180MB 22 kW 2-Pole 2950 rpm Motor Datasheet",
+      "section": "Electrical data",
+      "content": "MG180MB — Electrical data:\nMotor standard: IEC\nMotor type: 180MB\nRated power - P2: 22 kW\nMains frequency: 50 Hz\nRated voltage: 3 x 380-415D/660-690Y V\nRated current: 39.5/22.8 A\nMaximum current consumption: 43.5/25.0 A\nStarting current: 830 %\nCos phi - power factor: 0.90-0.90\nRated speed: 2950 rpm\nRated full-load torque: 71.5-71.0 Nm\nLocked-rotor torque: 280 %\nBreakdown torque: 320-320 %\nMoment of inertia: 0.065 kg m²\nIE Efficiency class: IE3\nMotor efficiency at full load: 92.7-92.7 %\nMotor efficiency at 3/4 load: 93.7-94.0 %\nMotor efficiency at 1/2 load: 94.4-94.1 %\nNumber of poles: 2\nEnclosure class (IEC 34-5): 55 Dust/Jetting\nInsulation class (IEC 85): F\nBuilt-in motor protection: PTC\nTropic protec: no\nThermal protec: external\nR1: 0.355 ohm\nR2: 0.355 ohm\nR3: 0.355 ohm\nWinding 1: PHASE 1\nWinding 2: PHASE 2\nWinding 3: PHASE 3\nMount. design. acc. IEC 34-7: IM B3\nLubricant type: UNIREX N3\nLubricant quan.: 15 g\nTemperature 1: 8000 h / 40 °C\nTemperature 2: 2000 h / 60 °C\nBearing insulation type N-end: STEEL BEARING\nCable gland entry: 2xM20 + 4xM40 knock out",
+      "source_file": "Motor_MG180MB_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "MG180MB",
+      "equipment_aliases": [
+        "MG180MB",
+        "MG180MB2-48-F1",
+        "180MB",
+        "87470022",
+        "22 kW motor",
+        "2950 rpm motor",
+        "NK80-160 motor"
+      ],
+      "equipment_type": "motor",
+      "page_numbers": [
+        3
+      ],
+      "keywords": [
+        "MG180MB",
+        "Electrical data",
+        "IEC 34-5",
+        "IEC 85",
+        "IEC 34-7",
+        "UNIREX N3",
+        "PTC",
+        "IE3"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "mg180mb_sec_10",
+      "title": "Grundfos MG180MB 22 kW 2-Pole 2950 rpm Motor Datasheet",
+      "section": "Others",
+      "content": "MG180MB — Others:\nNet weight: 125 kg\n213\n2XM20, 4XM40\n48\n100\n110\n308\n279\n241\n15\n121\n318\n337\n662\n243\n204\n340\n180\n8\n312\n279\n61\n14\n51.5\n43\n48\nM16",
+      "source_file": "Motor_MG180MB_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "MG180MB",
+      "equipment_aliases": [
+        "MG180MB",
+        "MG180MB2-48-F1",
+        "180MB",
+        "87470022",
+        "22 kW motor",
+        "2950 rpm motor",
+        "NK80-160 motor"
+      ],
+      "equipment_type": "motor",
+      "page_numbers": [
+        3
+      ],
+      "keywords": [
+        "MG180MB",
+        "Others"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "mg180mb_sec_11",
+      "title": "Grundfos MG180MB 22 kW 2-Pole 2950 rpm Motor Datasheet",
+      "section": "Overview & Product Description",
+      "content": "MG180MB — Overview & Product Description:\nColour/Type: NCS 9000 gloss 40+-10 /E-coat\nEnvironmental approvals for\nmotor: WEEE\nOrdering data:\nMG180MB2-48-F1\nProduct No.: 87470022",
+      "source_file": "Motor_MG180MB_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "MG180MB",
+      "equipment_aliases": [
+        "MG180MB",
+        "MG180MB2-48-F1",
+        "180MB",
+        "87470022",
+        "22 kW motor",
+        "2950 rpm motor",
+        "NK80-160 motor"
+      ],
+      "equipment_type": "motor",
+      "page_numbers": [
+        4,
+        8
+      ],
+      "keywords": [
+        "MG180MB",
+        "Overview & Product Description",
+        "87470022"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "mg180mb_sec_12",
+      "title": "Grundfos MG180MB 22 kW 2-Pole 2950 rpm Motor Datasheet",
+      "section": "Ordering Data - Electrical data",
+      "content": "MG180MB — Ordering Data - Electrical data:\nFrequency: 50 Hz\nRated motor voltage: 380-415D/660-690Y V\nRated motor power: 22 kW\nRated motor speed: 2950 rpm\nRated motor torque: 71,5-71,0 Nm\nWiring connection: D/Y\nRated motor current: 39,5/22,8 A\nMax motor current: 43,5/25,0 A\nEfficiency class: IE3\nFull load Efficiency %: 92.7-92.7 %\nPower factor: 0,90-0,90\nStarting- / Rated motor current\n(50/60 Hz)\n830 /\nBreakdown- / Rated motor torque\n(50/60 Hz)\n320-320 / %\nStarting- / Rated motor torque\n(50/60 Hz)\n280 /",
+      "source_file": "Motor_MG180MB_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "MG180MB",
+      "equipment_aliases": [
+        "MG180MB",
+        "MG180MB2-48-F1",
+        "180MB",
+        "87470022",
+        "22 kW motor",
+        "2950 rpm motor",
+        "NK80-160 motor"
+      ],
+      "equipment_type": "motor",
+      "page_numbers": [
+        8
+      ],
+      "keywords": [
+        "MG180MB",
+        "Ordering Data - Electrical data",
+        "IE3"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "mg180mb_sec_13",
+      "title": "Grundfos MG180MB 22 kW 2-Pole 2950 rpm Motor Datasheet",
+      "section": "Ordering Data - Mechanical data",
+      "content": "MG180MB — Ordering Data - Mechanical data:\nNoise measurements\n(50/60 Hz)\n64,4 dB(A)\nMoment of inertia: 0.065 kg m²\nDrain holes: Yes (open)\nBearing DE: 6310.Z.C4\nBearing NDE: 6310.Z.C4\nBearing arrangement: DE-locked\nType of bearing DE: Steel ball\nBearing seal DE\n-\nCharacteristic of grease DE\n-\nType of bearing NDE: Steel ball\nBearing seal NDE\n-\nCharacteristic of grease NDE\n-\nRegreasing device: Yes\nType of lubrication: UNIREX N3\nRelubrication interval: 8000\nQuantity of grease for relubrication: 15 g\nExternal earthing\nNO\nColour/type\nNCS 9000 gloss 40+-10 /E-coat\nOrdering Data - Explosion protection:\nType of protection\nWITHOUT (STANDARD)",
+      "source_file": "Motor_MG180MB_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "MG180MB",
+      "equipment_aliases": [
+        "MG180MB",
+        "MG180MB2-48-F1",
+        "180MB",
+        "87470022",
+        "22 kW motor",
+        "2950 rpm motor",
+        "NK80-160 motor"
+      ],
+      "equipment_type": "motor",
+      "page_numbers": [
+        8
+      ],
+      "keywords": [
+        "MG180MB",
+        "Ordering Data - Mechanical data",
+        "6310.Z.C4",
+        "UNIREX N3"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "mg180mb_sec_14",
+      "title": "Grundfos MG180MB 22 kW 2-Pole 2950 rpm Motor Datasheet",
+      "section": "Ordering Data - Ambient conditions",
+      "content": "MG180MB — Ordering Data - Ambient conditions:\nAmbient temperature: -30°C to 60°C\nAltitude above sea level\n1000 m\nApprovals and specifications\nIEC 60034",
+      "source_file": "Motor_MG180MB_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "MG180MB",
+      "equipment_aliases": [
+        "MG180MB",
+        "MG180MB2-48-F1",
+        "180MB",
+        "87470022",
+        "22 kW motor",
+        "2950 rpm motor",
+        "NK80-160 motor"
+      ],
+      "equipment_type": "motor",
+      "page_numbers": [
+        8
+      ],
+      "keywords": [
+        "MG180MB",
+        "Ordering Data - Ambient conditions",
+        "IEC 60034"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "mg180mb_sec_15",
+      "title": "Grundfos MG180MB 22 kW 2-Pole 2950 rpm Motor Datasheet",
+      "section": "Ordering Data - General data",
+      "content": "MG180MB — Ordering Data - General data:\nFrame size: 180MB\nType of construction\nIM B3\nFlange size SP.FM\nWeight, without optional accessories: 125 kg\nFrame material: Aluminium\nDegree of protection: IP 55 Dust/Jetting\nMethod of cooling, TEFC\nIC 411\nVibration class: A (Standard)\nInsulation class: 155(F) to 130(B)\nDuty type: S1 = Continuous operation\nDirection of rotation\nCCW / UNI-DIRECTIONAL",
+      "source_file": "Motor_MG180MB_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "MG180MB",
+      "equipment_aliases": [
+        "MG180MB",
+        "MG180MB2-48-F1",
+        "180MB",
+        "87470022",
+        "22 kW motor",
+        "2950 rpm motor",
+        "NK80-160 motor"
+      ],
+      "equipment_type": "motor",
+      "page_numbers": [
+        8
+      ],
+      "keywords": [
+        "MG180MB",
+        "Ordering Data - General data"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "mg180mb_sec_18",
+      "title": "Grundfos MG180MB 22 kW 2-Pole 2950 rpm Motor Datasheet",
+      "section": "Overview & Product Description",
+      "content": "MG180MB — Overview & Product Description:\nOrder Data: Position\nYour pos.\nProduct name\nAmount\nProduct No\nTotal\nMG180MB\n1\n87470022\nPrice on\nrequest",
+      "source_file": "Motor_MG180MB_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "MG180MB",
+      "equipment_aliases": [
+        "MG180MB",
+        "MG180MB2-48-F1",
+        "180MB",
+        "87470022",
+        "22 kW motor",
+        "2950 rpm motor",
+        "NK80-160 motor"
+      ],
+      "equipment_type": "motor",
+      "page_numbers": [
+        11
+      ],
+      "keywords": [
+        "MG180MB",
+        "Overview & Product Description",
+        "87470022"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "mg180mb_spares_01",
+      "title": "Grundfos MG180MB 22 kW 2-Pole 2950 rpm Motor Datasheet",
+      "section": "Spare Parts: Spare Parts Summary; Kit, Bearing cpl.; Kit, Bearing plate; Kit, End shield",
+      "content": "Spare Parts for MG180MB (Grundfos MG180MB 22 kW 2-Pole 2950 rpm Motor Datasheet):\n- Spare Parts Summary: Spare parts MG180MB, Product No. 87470022\n- Kit, Bearing cpl.: Designation: 6310.Z.C4-6310.Z.C4 | 96796811 | 1 | pcs | 153 | Ball bearing | 1 | pcs | 154 | Ball bearing | 1 | pcs | 158 | Waved washer | 1 | pcs\n- Kit, Bearing plate: 96796809 | 1 | pcs | 155a | Cover | 1 | pcs | 208a | Gasket | 3 | pcs | 208 | Hex socket head cap screw | Designation: DIN912 | 3 | pcs | Length (mm): 40 | Thread: M5\n- Kit, End shield: 96796805 | 1 | pcs | 156.b | End shield DE | 1 | pcs | 159.b | Seal ring | 1 | pcs | 185b | Nut | 4 | pcs | 185 | Hex socket head cap screw | 4 | pcs | 186 | Drain plug | 3 | pcs | 195a | Grease nipple | 1 | pcs",
+      "source_file": "Motor_MG180MB_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "MG180MB",
+      "equipment_aliases": [
+        "MG180MB",
+        "MG180MB2-48-F1",
+        "180MB",
+        "87470022",
+        "22 kW motor",
+        "2950 rpm motor",
+        "NK80-160 motor"
+      ],
+      "equipment_type": "motor",
+      "page_numbers": [
+        14
+      ],
+      "keywords": [
+        "spare parts",
+        "kit",
+        "MG180MB",
+        "87470022",
+        "96796811",
+        "96796809",
+        "96796805",
+        "6310.Z.C4",
+        "DIN912"
+      ],
+      "metadata": {
+        "kit_names": [
+          "Spare Parts Summary",
+          "Kit, Bearing cpl.",
+          "Kit, Bearing plate",
+          "Kit, End shield"
+        ]
+      }
+    },
+    {
+      "chunk_id": "mg180mb_spares_02",
+      "title": "Grundfos MG180MB 22 kW 2-Pole 2950 rpm Motor Datasheet",
+      "section": "Spare Parts: Kit, Eyebolt; Kit, Fan; Kit, fan cover, black; Kit, fan cover, black/red",
+      "content": "Spare Parts for MG180MB (Grundfos MG180MB 22 kW 2-Pole 2950 rpm Motor Datasheet):\n- Kit, Eyebolt: 96796712 | 1 | pcs | 189 | Eyebolt | 2 | pcs\n- Kit, Fan: 96796652 | 1 | pcs | 156.c | Retaining ring | 1 | pcs | 156 | Fan | 1 | pcs\n- Kit, fan cover, black: 96796647 | 1 | pcs | 151 | Fan cover | 1 | pcs | 152 | Pan head thread forming screw | 4 | pcs | 196 | Nipple | 1 | pcs\n- Kit, fan cover, black/red: 92891507 | 1 | pcs | 151 | Fan cover | 1 | pcs | 152 | Pan head thread forming screw | 4 | pcs",
+      "source_file": "Motor_MG180MB_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "MG180MB",
+      "equipment_aliases": [
+        "MG180MB",
+        "MG180MB2-48-F1",
+        "180MB",
+        "87470022",
+        "22 kW motor",
+        "2950 rpm motor",
+        "NK80-160 motor"
+      ],
+      "equipment_type": "motor",
+      "page_numbers": [
+        14
+      ],
+      "keywords": [
+        "spare parts",
+        "kit",
+        "MG180MB",
+        "96796712",
+        "96796652",
+        "96796647",
+        "92891507"
+      ],
+      "metadata": {
+        "kit_names": [
+          "Kit, Eyebolt",
+          "Kit, Fan",
+          "Kit, fan cover, black",
+          "Kit, fan cover, black/red"
+        ]
+      }
+    },
+    {
+      "chunk_id": "mg180mb_spares_03",
+      "title": "Grundfos MG180MB 22 kW 2-Pole 2950 rpm Motor Datasheet",
+      "section": "Spare Parts: Kit, Foot; Kit, Gaskets; Kit, Lubrication nipple; Kit, ND-end shield cpl.",
+      "content": "Spare Parts for MG180MB (Grundfos MG180MB 22 kW 2-Pole 2950 rpm Motor Datasheet):\n- Kit, Foot: 96796804 | 1 | pcs | 191.a | Foot | 1 | pcs | 191 | Foot | 1 | pcs | 192 | Hex socket head cap screw | 4 | pcs | 194 | Lock washer | 4 | pcs | 194 | Nut | 4 | pcs\n- Kit, Gaskets: 96798508 | 1 | pcs | 184 | O-ring | Diameter: 235 | 2 | pcs\n- Kit, Lubrication nipple: 96796671 | 1 | pcs | 195b | Grease nipple | 2 | pcs | 195a | Grease nipple | 1 | pcs\n- Kit, ND-end shield cpl.: 96796810 | 1 | pcs | 156a | End shield NDE | 1 | pcs | 158 | Waved washer | 1 | pcs | 159 | V-ring | 1 | pcs | 185.c | Nut | 4 | pcs | 185.a | Hex socket head cap screw | 4 | pcs | 195b | Grease nipple | 1 | pcs",
+      "source_file": "Motor_MG180MB_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "MG180MB",
+      "equipment_aliases": [
+        "MG180MB",
+        "MG180MB2-48-F1",
+        "180MB",
+        "87470022",
+        "22 kW motor",
+        "2950 rpm motor",
+        "NK80-160 motor"
+      ],
+      "equipment_type": "motor",
+      "page_numbers": [
+        14
+      ],
+      "keywords": [
+        "spare parts",
+        "kit",
+        "MG180MB",
+        "96796804",
+        "96798508",
+        "96796671",
+        "96796810"
+      ],
+      "metadata": {
+        "kit_names": [
+          "Kit, Foot",
+          "Kit, Gaskets",
+          "Kit, Lubrication nipple",
+          "Kit, ND-end shield cpl."
+        ]
+      }
+    },
+    {
+      "chunk_id": "mg180mb_spares_04",
+      "title": "Grundfos MG180MB 22 kW 2-Pole 2950 rpm Motor Datasheet",
+      "section": "Spare Parts: Kit, Shaft seal; Kit, Terminal board; Kit, Terminal box cover; Spare, Key",
+      "content": "Spare Parts for MG180MB (Grundfos MG180MB 22 kW 2-Pole 2950 rpm Motor Datasheet):\n- Kit, Shaft seal: 96843460 | 1 | pcs | 159.b | V-ring | 1 | pcs | 159 | V-ring | 1 | pcs\n- Kit, Terminal board: 96796657 | 1 | pcs | Terminal connection | 3 | pcs | Washer | 12 | pcs | 36 | Hex nut | 12 | pcs | 173 | Torx Screw | 1 | pcs | 176.d | Terminal board | 1 | pcs | 176 | Terminal board | 1 | pcs | 177 | Torx Screw | 1 | pcs\n- Kit, Terminal box cover: 96796659 | 1 | pcs | 164 | Terminal box cover w/gasket | 1 | pcs | 166 | Pan head thread forming screw | 4 | pcs\n- Spare, Key: 96796817 | 1 | pcs | 171 | Parallel key | 1 | pcs",
+      "source_file": "Motor_MG180MB_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "MG180MB",
+      "equipment_aliases": [
+        "MG180MB",
+        "MG180MB2-48-F1",
+        "180MB",
+        "87470022",
+        "22 kW motor",
+        "2950 rpm motor",
+        "NK80-160 motor"
+      ],
+      "equipment_type": "motor",
+      "page_numbers": [
+        14,
+        15
+      ],
+      "keywords": [
+        "spare parts",
+        "kit",
+        "MG180MB",
+        "96843460",
+        "96796657",
+        "96796659",
+        "96796817"
+      ],
+      "metadata": {
+        "kit_names": [
+          "Kit, Shaft seal",
+          "Kit, Terminal board",
+          "Kit, Terminal box cover",
+          "Spare, Key"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nk80-160_sec_01",
+      "title": "Grundfos NK 80-160/167 Centrifugal Pump Datasheet",
+      "section": "Overview & Product Description",
+      "content": "NK80-160 — Overview & Product Description:\n1\nNK 80-160/167 AA2F2AESBQQEQW1\nProduct No.: 98663370\nNon-self-priming, single-stage, centrifugal pump designed according to ISO 5199 with dimensions and rated\nperformance according to EN 733. Flanges are PN 16 with dimensions according to EN 1092-2. The pump has an\naxial suction port, a radial discharge port and horizontal shaft. It is of the back pull-out design enabling removal of the\nmotor, coupling, bearing bracket and impeller without disturbing the pump housing or pipework.\nThe unbalanced rubber bellows seal is according to DIN EN 12756.\nThe pump is fitted with a foot-mounted, fan-cooled asynchronous motor. Pump and motor are mounted on a common\nbase frame.\nThe product's minimum efficiency index (MEI) is greater or equal to 0.70. This is by the Commission Regulation (EU)\nconsidered as an indicative benchmark for best-performing water pump available on the market as from 1 January\n2013.\nPump and motor are mounted on a common steel base frame in accordance with ISO 3661.\nThe back pull-out design together with a spacer coupling makes it possible to service the pump without dismantling\nthe pump housing and motor from the base frame.\nThis saves realignment of pump and motor after service.\n1) Remove coupling.\n2) Remove the bolts in the bearing bracket support foot.\n3) Remove the bearing bracket from the pump housing.",
+      "source_file": "Pump_NK80-160_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "NK80-160",
+      "equipment_aliases": [
+        "NK80-160",
+        "NK 80-160",
+        "NK 80-160/167",
+        "NK 80-160/167 AA2F2AESBQQEQW1",
+        "98663370",
+        "22 kW pump",
+        "2950 rpm pump",
+        "MG180MB pump"
+      ],
+      "equipment_type": "pump",
+      "page_numbers": [
+        1
+      ],
+      "keywords": [
+        "NK80-160",
+        "Overview & Product Description",
+        "98663370",
+        "ISO 5199",
+        "EN 733",
+        "EN 1092-2",
+        "EN 12756",
+        "ISO 3661",
+        "BQQE",
+        "PN 16"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "nk80-160_sec_02",
+      "title": "Grundfos NK 80-160/167 Centrifugal Pump Datasheet",
+      "section": "Pump",
+      "content": "NK80-160 — Pump:\nThe pump is fitted with an unbalanced rubber bellows seal with torque transmission across the spring and around the\nbellows. Due to the bellows, the seal does not wear the shaft, and the axial movement is not prevented by deposits\non the shaft.\nSeal faces: •\nRotating seal ring material: silicon carbide (SiC)\n•\nStationary seat material: silicon carbide (SiC)\nThis material pairing is used where higher corrosion resistance is required. The high hardness of this material pairing\noffers good resistance against abrasive particles.\nSecondary seal material: EPDM (ethylene-propylene rubber)\nEPDM has excellent resistance to hot water. EPDM is not suitable for mineral oils.\nThe shaft is made of stainless steel and has a diameter of 24 mm where the coupling is mounted.\nThe pump uses a spacer coupling between the pump and motor shaft.",
+      "source_file": "Pump_NK80-160_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "NK80-160",
+      "equipment_aliases": [
+        "NK80-160",
+        "NK 80-160",
+        "NK 80-160/167",
+        "NK 80-160/167 AA2F2AESBQQEQW1",
+        "98663370",
+        "22 kW pump",
+        "2950 rpm pump",
+        "MG180MB pump"
+      ],
+      "equipment_type": "pump",
+      "page_numbers": [
+        1
+      ],
+      "keywords": [
+        "NK80-160",
+        "Pump",
+        "EPDM",
+        "SiC"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "nk80-160_sec_04",
+      "title": "Grundfos NK 80-160/167 Centrifugal Pump Datasheet",
+      "section": "Motor",
+      "content": "NK80-160 — Motor:\nThe motor is a totally enclosed, fan-cooled motor with principal dimensions to IEC and DIN standards. Electrical\ntolerances comply with IEC 60034.\nThe motor efficiency is classified as IE3 in accordance with IEC 60034-30-1.\nThe motor has thermistors (PTC sensors) in the windings in accordance with DIN 44081/DIN 44082. The protection\nreacts to both slow- and quick-rising temperatures, e.g. constant overload and stalled conditions.\nThermal switches must be connected to an external control circuit in a way which ensures that the automatic reset\ncannot cause accidents. The motors must be connected to a motor-protective circuit breaker according to local\nregulations.\nThe motor can be connected to a variable speed drive for adjustment of pump performance to any duty point.\nGrundfos CUE offers a range of variable speed drives. Please find more information in Grundfos Product Center.",
+      "source_file": "Pump_NK80-160_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "NK80-160",
+      "equipment_aliases": [
+        "NK80-160",
+        "NK 80-160",
+        "NK 80-160/167",
+        "NK 80-160/167 AA2F2AESBQQEQW1",
+        "98663370",
+        "22 kW pump",
+        "2950 rpm pump",
+        "MG180MB pump"
+      ],
+      "equipment_type": "pump",
+      "page_numbers": [
+        2
+      ],
+      "keywords": [
+        "NK80-160",
+        "Motor",
+        "IEC 60034",
+        "IEC 60034-30-1",
+        "DIN 44081",
+        "DIN 44082",
+        "PTC",
+        "IE3"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "nk80-160_sec_05",
+      "title": "Grundfos NK 80-160/167 Centrifugal Pump Datasheet",
+      "section": "Further product details",
+      "content": "NK80-160 — Further product details:\nCast-iron parts have an epoxy-based coating made in a cathodic electro-deposition (CED) process. CED is a\nhigh-quality dip-painting process where an electrical field around the products ensures deposition of paint particles as\na thin, well-controlled layer on the surface.",
+      "source_file": "Pump_NK80-160_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "NK80-160",
+      "equipment_aliases": [
+        "NK80-160",
+        "NK 80-160",
+        "NK 80-160/167",
+        "NK 80-160/167 AA2F2AESBQQEQW1",
+        "98663370",
+        "22 kW pump",
+        "2950 rpm pump",
+        "MG180MB pump"
+      ],
+      "equipment_type": "pump",
+      "page_numbers": [
+        2
+      ],
+      "keywords": [
+        "NK80-160",
+        "Further product details"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "nk80-160_sec_07",
+      "title": "Grundfos NK 80-160/167 Centrifugal Pump Datasheet",
+      "section": "Liquid",
+      "content": "NK80-160 — Liquid:\nPumped liquid: Water\nLiquid temperature range: -25 .. 120 °C\nSelected liquid temperature: 20 °C\nDensity: 998.2 kg/m³",
+      "source_file": "Pump_NK80-160_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "NK80-160",
+      "equipment_aliases": [
+        "NK80-160",
+        "NK 80-160",
+        "NK 80-160/167",
+        "NK 80-160/167 AA2F2AESBQQEQW1",
+        "98663370",
+        "22 kW pump",
+        "2950 rpm pump",
+        "MG180MB pump"
+      ],
+      "equipment_type": "pump",
+      "page_numbers": [
+        2
+      ],
+      "keywords": [
+        "NK80-160",
+        "Liquid"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "nk80-160_sec_08",
+      "title": "Grundfos NK 80-160/167 Centrifugal Pump Datasheet",
+      "section": "Technical",
+      "content": "NK80-160 — Technical:\nPump speed on which pump data are based: 2950 rpm\nRated flow: 200.4 m³/h\nPump with motor (Yes/No): Y\nRated head: 28.56 m\nActual impeller diameter: 167 mm\nNominal impeller diameter: 160\nCode for shaft seal: BQQE\nMechanical seal type: Single\nCurve tolerance: ISO9906:2012 3B\nBearing design: Standard",
+      "source_file": "Pump_NK80-160_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "NK80-160",
+      "equipment_aliases": [
+        "NK80-160",
+        "NK 80-160",
+        "NK 80-160/167",
+        "NK 80-160/167 AA2F2AESBQQEQW1",
+        "98663370",
+        "22 kW pump",
+        "2950 rpm pump",
+        "MG180MB pump"
+      ],
+      "equipment_type": "pump",
+      "page_numbers": [
+        2
+      ],
+      "keywords": [
+        "NK80-160",
+        "Technical",
+        "ISO9906:2012",
+        "BQQE"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "nk80-160_sec_09",
+      "title": "Grundfos NK 80-160/167 Centrifugal Pump Datasheet",
+      "section": "Materials",
+      "content": "NK80-160 — Materials:\nPump housing: Cast iron\nEN-GJL-250\nASTM class 35\nWear ring: Brass",
+      "source_file": "Pump_NK80-160_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "NK80-160",
+      "equipment_aliases": [
+        "NK80-160",
+        "NK 80-160",
+        "NK 80-160/167",
+        "NK 80-160/167 AA2F2AESBQQEQW1",
+        "98663370",
+        "22 kW pump",
+        "2950 rpm pump",
+        "MG180MB pump"
+      ],
+      "equipment_type": "pump",
+      "page_numbers": [
+        2
+      ],
+      "keywords": [
+        "NK80-160",
+        "Materials"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "nk80-160_sec_10",
+      "title": "Grundfos NK 80-160/167 Centrifugal Pump Datasheet",
+      "section": "Overview & Product Description",
+      "content": "NK80-160 — Overview & Product Description:\n1\nImpeller: Cast iron\nEN-GJL-200\nASTM class 30\nInternal pump house coating: CED\nShaft: Stainless steel\nEN 1.4301\nAISI 304",
+      "source_file": "Pump_NK80-160_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "NK80-160",
+      "equipment_aliases": [
+        "NK80-160",
+        "NK 80-160",
+        "NK 80-160/167",
+        "NK 80-160/167 AA2F2AESBQQEQW1",
+        "98663370",
+        "22 kW pump",
+        "2950 rpm pump",
+        "MG180MB pump"
+      ],
+      "equipment_type": "pump",
+      "page_numbers": [
+        3
+      ],
+      "keywords": [
+        "NK80-160",
+        "Overview & Product Description",
+        "EN 1"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "nk80-160_sec_11",
+      "title": "Grundfos NK 80-160/167 Centrifugal Pump Datasheet",
+      "section": "Installation",
+      "content": "NK80-160 — Installation:\nMaximum ambient temperature: 60 °C\nMaximum operating pressure: 16 bar\nPipe connection standard: EN 1092-2\nType of inlet connection: DIN\nType of outlet connection: DIN\nSize of inlet connection: DN 100\nSize of outlet connection: DN 80\nPressure rating for connection: PN 16\nCoupling type: Flexible w/spacer\nBase frame design: EN/ISO\nCode for base frame: 6\nGrouting (Yes/No): N",
+      "source_file": "Pump_NK80-160_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "NK80-160",
+      "equipment_aliases": [
+        "NK80-160",
+        "NK 80-160",
+        "NK 80-160/167",
+        "NK 80-160/167 AA2F2AESBQQEQW1",
+        "98663370",
+        "22 kW pump",
+        "2950 rpm pump",
+        "MG180MB pump"
+      ],
+      "equipment_type": "pump",
+      "page_numbers": [
+        3
+      ],
+      "keywords": [
+        "NK80-160",
+        "Installation",
+        "EN 1092-2",
+        "PN 16",
+        "DN 100",
+        "DN 80"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "nk80-160_sec_12",
+      "title": "Grundfos NK 80-160/167 Centrifugal Pump Datasheet",
+      "section": "Electrical data",
+      "content": "NK80-160 — Electrical data:\nMotor type: 180MB\nRated power - P2: 22 kW\nMains frequency: 50 Hz\nRated voltage: 3 x 380-415D/660-690Y V\nRated current: 39.5/22.8 A\nStarting current: 830 %\nCos phi - power factor: 0.90-0.90\nRated speed: 2950 rpm\nIE Efficiency class: IE3\nMotor efficiency at full load: 92.7-92.7 %\nMotor efficiency at 3/4 load: 93.7-94.0 %\nMotor efficiency at 1/2 load: 94.4-94.1 %\nNumber of poles: 2\nEnclosure class (IEC 34-5): 55 Dust/Jetting\nInsulation class (IEC 85): F\nMotor No: 87470022\nBearing insulation type N-end: STEEL BEARING",
+      "source_file": "Pump_NK80-160_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "NK80-160",
+      "equipment_aliases": [
+        "NK80-160",
+        "NK 80-160",
+        "NK 80-160/167",
+        "NK 80-160/167 AA2F2AESBQQEQW1",
+        "98663370",
+        "22 kW pump",
+        "2950 rpm pump",
+        "MG180MB pump"
+      ],
+      "equipment_type": "pump",
+      "page_numbers": [
+        3
+      ],
+      "keywords": [
+        "NK80-160",
+        "Electrical data",
+        "87470022",
+        "IEC 34-5",
+        "IEC 85",
+        "IE3"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "nk80-160_sec_13",
+      "title": "Grundfos NK 80-160/167 Centrifugal Pump Datasheet",
+      "section": "Others",
+      "content": "NK80-160 — Others:\nMinimum efficiency index, MEI ≥: 0.70\nNet weight: 265 kg\nGross weight: 280 kg\nShipping volume: 0.499 m³\nLanguage on pump nameplate: GB",
+      "source_file": "Pump_NK80-160_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "NK80-160",
+      "equipment_aliases": [
+        "NK80-160",
+        "NK 80-160",
+        "NK 80-160/167",
+        "NK 80-160/167 AA2F2AESBQQEQW1",
+        "98663370",
+        "22 kW pump",
+        "2950 rpm pump",
+        "MG180MB pump"
+      ],
+      "equipment_type": "pump",
+      "page_numbers": [
+        3
+      ],
+      "keywords": [
+        "NK80-160",
+        "Others"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "nk80-160_sec_14",
+      "title": "Grundfos NK 80-160/167 Centrifugal Pump Datasheet",
+      "section": "Overview & Product Description",
+      "content": "NK80-160 — Overview & Product Description:\nH\n[m]\n0\n5\n10\n15\n20\n25\n30\n35\n40\nQ [m³/h]\n0\n50\n100\n150\n200\neta\n[%]\n0\n20\n40\n60\n80\n100\n0\n20\n40\n60\n80\n100\nNK 80-160/167, 3*400 V, 50Hz\n167 mm\nPumped liquid = Water\nLiquid temperature during operation = 20 °C\nDensity = 998.2 kg/m³\nP\n[kW]\n0\n5\n10\n15\n20\n25\nNPSH\n[m]\n0\n5\n10\n15\n20\n25\n0\n5\n10\n15\n20\n25\nP1\nP2\n430\n1250\n840\n490\n469\n265\n1279\n540\n100\n125\n140\n80\n225\n80\n205\n205\n75\n19\nx\n19\nx\n24\nx\n4\n8\n8\nL3\nL2\nL1\n+T\n+T\n+T\nTO AMPLIFIER\nRELAY\nIEC TP211 THERMALLY PROTECTED WHEN THE THERMISTORS ARE\nCONNECTED TO AMPLIFIER RELAY FOR CONTROL OF MAIN SUPPLY\nTHERMISTORS PTC ACCORDING TO DIN 44082\nTO AMPLIFIER\nRELAY\n+T\n+T\n+T\nL1\nL2\nL3\nGeneral information:\nProduct name: NK 80-160/167\nAA2F2AESBQQEQW1\nProduct No: 98663370\nEAN number: 5711499165792",
+      "source_file": "Pump_NK80-160_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "NK80-160",
+      "equipment_aliases": [
+        "NK80-160",
+        "NK 80-160",
+        "NK 80-160/167",
+        "NK 80-160/167 AA2F2AESBQQEQW1",
+        "98663370",
+        "22 kW pump",
+        "2950 rpm pump",
+        "MG180MB pump"
+      ],
+      "equipment_type": "pump",
+      "page_numbers": [
+        5
+      ],
+      "keywords": [
+        "NK80-160",
+        "Overview & Product Description",
+        "98663370",
+        "DIN 44082",
+        "BQQE",
+        "PTC"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "nk80-160_sec_15",
+      "title": "Grundfos NK 80-160/167 Centrifugal Pump Datasheet",
+      "section": "Technical",
+      "content": "NK80-160 — Technical:\nPump speed on which pump data\nare based: 2950 rpm\nRated flow: 200.4 m³/h\nPump with motor (Yes/No): Y\nRated head: 28.56 m\nActual impeller diameter: 167 mm\nNominal impeller diameter: 160\nShaft diameter: 24 mm\nCode for shaft seal: BQQE\nMechanical seal type: Single\nCurve tolerance: ISO9906:2012 3B\nPump version: A2\nBearing design: Standard",
+      "source_file": "Pump_NK80-160_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "NK80-160",
+      "equipment_aliases": [
+        "NK80-160",
+        "NK 80-160",
+        "NK 80-160/167",
+        "NK 80-160/167 AA2F2AESBQQEQW1",
+        "98663370",
+        "22 kW pump",
+        "2950 rpm pump",
+        "MG180MB pump"
+      ],
+      "equipment_type": "pump",
+      "page_numbers": [
+        5
+      ],
+      "keywords": [
+        "NK80-160",
+        "Technical",
+        "ISO9906:2012",
+        "BQQE"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "nk80-160_sec_16",
+      "title": "Grundfos NK 80-160/167 Centrifugal Pump Datasheet",
+      "section": "Materials",
+      "content": "NK80-160 — Materials:\nPump housing: Cast iron\nPump housing: EN-GJL-250\nPump housing: ASTM class 35\nWear ring: Brass\nImpeller: Cast iron\nImpeller: EN-GJL-200\nImpeller: ASTM class 30\nInternal pump house coating: CED\nMaterial code: A\nCode for rubber: E\nShaft: Stainless steel\nShaft: EN 1.4301\nShaft: AISI 304",
+      "source_file": "Pump_NK80-160_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "NK80-160",
+      "equipment_aliases": [
+        "NK80-160",
+        "NK 80-160",
+        "NK 80-160/167",
+        "NK 80-160/167 AA2F2AESBQQEQW1",
+        "98663370",
+        "22 kW pump",
+        "2950 rpm pump",
+        "MG180MB pump"
+      ],
+      "equipment_type": "pump",
+      "page_numbers": [
+        5
+      ],
+      "keywords": [
+        "NK80-160",
+        "Materials",
+        "EN 1"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "nk80-160_sec_17",
+      "title": "Grundfos NK 80-160/167 Centrifugal Pump Datasheet",
+      "section": "Installation",
+      "content": "NK80-160 — Installation:\nMaximum ambient temperature: 60 °C\nMaximum operating pressure: 16 bar\nPipe connection standard: EN 1092-2\nType of inlet connection: DIN\nType of outlet connection: DIN\nSize of inlet connection: DN 100\nSize of outlet connection: DN 80\nPressure rating for connection: PN 16\nCoupling type: Flexible w/spacer\nBase frame design: EN/ISO\nCode for base frame: 6\nGrouting (Yes/No): N\nConnect code: F",
+      "source_file": "Pump_NK80-160_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "NK80-160",
+      "equipment_aliases": [
+        "NK80-160",
+        "NK 80-160",
+        "NK 80-160/167",
+        "NK 80-160/167 AA2F2AESBQQEQW1",
+        "98663370",
+        "22 kW pump",
+        "2950 rpm pump",
+        "MG180MB pump"
+      ],
+      "equipment_type": "pump",
+      "page_numbers": [
+        5
+      ],
+      "keywords": [
+        "NK80-160",
+        "Installation",
+        "EN 1092-2",
+        "PN 16",
+        "DN 100",
+        "DN 80"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "nk80-160_sec_18",
+      "title": "Grundfos NK 80-160/167 Centrifugal Pump Datasheet",
+      "section": "Electrical data",
+      "content": "NK80-160 — Electrical data:\nMotor type: 180MB\nRated power - P2: 22 kW\nMains frequency: 50 Hz\nRated voltage: 3 x 380-415D/660-690Y V\nRated current: 39.5/22.8 A\n430\n1250\n840\n490\n469\n265\n1279\n540\n100\n125\n140\n80\n225\n80\n205\n205\n75\n19\nx\n19\nx\n24\nx4\n8\n8",
+      "source_file": "Pump_NK80-160_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "NK80-160",
+      "equipment_aliases": [
+        "NK80-160",
+        "NK 80-160",
+        "NK 80-160/167",
+        "NK 80-160/167 AA2F2AESBQQEQW1",
+        "98663370",
+        "22 kW pump",
+        "2950 rpm pump",
+        "MG180MB pump"
+      ],
+      "equipment_type": "pump",
+      "page_numbers": [
+        5
+      ],
+      "keywords": [
+        "NK80-160",
+        "Electrical data"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "nk80-160_sec_19",
+      "title": "Grundfos NK 80-160/167 Centrifugal Pump Datasheet",
+      "section": "Overview & Product Description",
+      "content": "NK80-160 — Overview & Product Description:\nStarting current: 830 %\nCos phi - power factor: 0.90-0.90\nRated speed: 2950 rpm\nIE Efficiency class: IE3\nMotor efficiency at full load: 92.7-92.7 %\nMotor efficiency at 3/4 load: 93.7-94.0 %\nMotor efficiency at 1/2 load: 94.4-94.1 %\nNumber of poles: 2\nEnclosure class (IEC 34-5): 55 Dust/Jetting\nInsulation class (IEC 85): F\nBuilt-in motor protection: PTC\nMotor No: 87470022\nBearing insulation type N-end: STEEL BEARING",
+      "source_file": "Pump_NK80-160_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "NK80-160",
+      "equipment_aliases": [
+        "NK80-160",
+        "NK 80-160",
+        "NK 80-160/167",
+        "NK 80-160/167 AA2F2AESBQQEQW1",
+        "98663370",
+        "22 kW pump",
+        "2950 rpm pump",
+        "MG180MB pump"
+      ],
+      "equipment_type": "pump",
+      "page_numbers": [
+        6
+      ],
+      "keywords": [
+        "NK80-160",
+        "Overview & Product Description",
+        "87470022",
+        "IEC 34-5",
+        "IEC 85",
+        "PTC",
+        "IE3"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "nk80-160_sec_20",
+      "title": "Grundfos NK 80-160/167 Centrifugal Pump Datasheet",
+      "section": "Overview & Product Description",
+      "content": "NK80-160 — Overview & Product Description:\nOrder Data: Position\nYour pos.\nProduct name\nAmount\nProduct No\nTotal\nNK 80-160/167\n1\n98663370\nPrice on\nrequest",
+      "source_file": "Pump_NK80-160_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "NK80-160",
+      "equipment_aliases": [
+        "NK80-160",
+        "NK 80-160",
+        "NK 80-160/167",
+        "NK 80-160/167 AA2F2AESBQQEQW1",
+        "98663370",
+        "22 kW pump",
+        "2950 rpm pump",
+        "MG180MB pump"
+      ],
+      "equipment_type": "pump",
+      "page_numbers": [
+        10
+      ],
+      "keywords": [
+        "NK80-160",
+        "Overview & Product Description",
+        "98663370"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "nk80-160_sec_21",
+      "title": "Grundfos NK 80-160/167 Centrifugal Pump Datasheet",
+      "section": "Overview & Product Description",
+      "content": "NK80-160 — Overview & Product Description:\n( NK )\n17a\n17a\n17c\n110a\n110\n108\n107\n106\n17a\n17c\n17a\n17c\n17c\n17c\n17a\n159a\n156a\n159f\n54a\n54\n51\n124c\n124d\n86\n90d\n90c\n90e\n7k\n89b\n89b\n89b\n89p\n89p\n89p\n89d\n89f89 89q\n89s\n89g\n89e\n90a\n90b\n90\n89\n89\n89d\n89o\n89o\n89r\n89c\n89a\n89a\n89a\n89s\n7e\n7d\n7h\n26\n45a\n65\n66a\n45\n67\n66\n49\n24\n45\n116\n109\n72a\n77\n77b\n77\n72a\n109\n116\n105\n105\n116\n109\n72a\n45b\n24b\n105\n105b\n105\n72a\n45c\n77\n77\n77\n17\n17\n36\n26a\n36\n26a\n108\n106\n107\n110\n110a\n105c\n105c\n105b\n77a\n24\n24b\n11\n11a\n76a\n76\n124e\n36a\n53a\n53\n53b\n159f\n159a\n7b\n7\n7c\n7a\n7g\n7h\n7j\n156a\n65b\n45b\n6\n20\n501\n511\n510\n508\n506\n505\n509\n17d\n17d\n17d\n17b",
+      "source_file": "Pump_NK80-160_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "NK80-160",
+      "equipment_aliases": [
+        "NK80-160",
+        "NK 80-160",
+        "NK 80-160/167",
+        "NK 80-160/167 AA2F2AESBQQEQW1",
+        "98663370",
+        "22 kW pump",
+        "2950 rpm pump",
+        "MG180MB pump"
+      ],
+      "equipment_type": "pump",
+      "page_numbers": [
+        11
+      ],
+      "keywords": [
+        "NK80-160",
+        "Overview & Product Description"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "nk80-160_spares_01",
+      "title": "Grundfos NK 80-160/167 Centrifugal Pump Datasheet",
+      "section": "Spare Parts: Spare Parts Summary; Kit, Bearing; Kit, Bearing bracket; Kit, Coupling",
+      "content": "Spare Parts for NK80-160 (Grundfos NK 80-160/167 Centrifugal Pump Datasheet):\n- Spare Parts Summary: Spare parts NK 80-160/167, Product No. 98663370\n- Kit, Bearing: 96579598 | 1 | pcs | 53 | Ball bearing | 1 | pcs | 54a | O-ring | Diameter: 71,5 | 1 | pcs | Material type: EPDM | Thickness: 3 | 54a | O-ring | Diameter: 71,5 | 1 | pcs | Material type: EPDM | Thickness: 3 | 54 | Ball bearing | 1 | pcs | 156a | Bearing cover | 2 | pcs | 159f | Retaining ring | 2 | pcs | 159a | V-ring | 2 | pcs\n- Kit, Bearing bracket: 95131793 | 1 | pcs | 7k | Hex socket head cap screw | Length (mm): 10 | 4 | pcs | Thread: M6 | 36a | Nut | Thread: M10 | 6 | pcs | 76a | Rivet | 2 | pcs | 86 | Bearing bracket | 1 | pcs | 124e | Shaft guard | 1 | pcs | 124d | Pan head screw | 4 | pcs | 124c | Shaft guard | 1 | pcs\n- Kit, Coupling: 96579755 | 1 | pcs | - | 8 | Coupling cpl. | 1 | pcs | 89r | Spacer sleeve | 1 | pcs | 89b | Socket set screw | Length (mm): 8 | 1 | pcs | Thread: M6 | 89.s | Spacer ring | 1 | pcs | 89.p | Coupling female | 1 | pcs | 89.o | Coupling part spacer side | 1 | pcs | 89.d | Hex socket head cap screw | Length (mm): 20 | 6 | pcs | Thread: M8 | 89 | Rubber blocks for coupling | 6 | pcs | 11a | Parallel key | Dimension: 8X7X40 | 1 | pcs",
+      "source_file": "Pump_NK80-160_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "NK80-160",
+      "equipment_aliases": [
+        "NK80-160",
+        "NK 80-160",
+        "NK 80-160/167",
+        "NK 80-160/167 AA2F2AESBQQEQW1",
+        "98663370",
+        "22 kW pump",
+        "2950 rpm pump",
+        "MG180MB pump"
+      ],
+      "equipment_type": "pump",
+      "page_numbers": [
+        12
+      ],
+      "keywords": [
+        "spare parts",
+        "kit",
+        "NK80-160",
+        "98663370",
+        "96579598",
+        "95131793",
+        "96579755",
+        "EPDM"
+      ],
+      "metadata": {
+        "kit_names": [
+          "Spare Parts Summary",
+          "Kit, Bearing",
+          "Kit, Bearing bracket",
+          "Kit, Coupling"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nk80-160_spares_02",
+      "title": "Grundfos NK 80-160/167 Centrifugal Pump Datasheet",
+      "section": "Spare Parts: Kit, Coupling guard; Kit, Cover; Kit, Foot for bearing bracket",
+      "content": "Spare Parts for NK80-160 (Grundfos NK 80-160/167 Centrifugal Pump Datasheet):\n- Kit, Coupling guard: 97945067 | 1 | pcs | 7n | Retainer for coupling guard | 1 | pcs | 7k | Hex socket head cap screw | Length (mm): 10 | 4 | pcs | Thread: M6 | - | 7 | Coupling guard cpl. | 1 | pcs | 7e | Hex socket head cap screw | 3 | pcs | 7c | Spacer f/coupling guard | 1 | pcs | 7 | Coupling guard cpl. | 1 | pcs | 94 | Lock nut | Thread: M6 | 2 | pcs\n- Kit, Cover: 95131800 | 1 | pcs | 18 | Plug | 1 | pcs | 36 | Nut | Thread: M10 | 6 | pcs | 77 | Cover f/mech. seal | 1 | pcs\n- Kit, Foot for bearing bracket: 96909162 | 1 | pcs | 36 | Hex nut | Thread: M12 | 2 | pcs | 66 | Washer | 2 | pcs | 90e | Hex head screw | Length (mm): 25 | 1 | pcs | Thread: M12 | 90d | Hex head bolt | Length (mm): 100 | 2 | pcs | Thread: M12 | 90d | Hex head bolt | Length (mm): 80 | 2 | pcs | Thread: M12 | 90d | Hex head bolt | Length (mm): 55 | 2 | pcs | Thread: M12 | 90d | Hex socket head cap screw | 2 | pcs | 90d | Hex head screw | Length (mm): 35MM | 2 | pcs | Thread: M12 | 90d | Hex head screw | Length (mm): 30 | 2 | pcs | Thread: M12 | 90c | Foot | 1 | pcs",
+      "source_file": "Pump_NK80-160_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "NK80-160",
+      "equipment_aliases": [
+        "NK80-160",
+        "NK 80-160",
+        "NK 80-160/167",
+        "NK 80-160/167 AA2F2AESBQQEQW1",
+        "98663370",
+        "22 kW pump",
+        "2950 rpm pump",
+        "MG180MB pump"
+      ],
+      "equipment_type": "pump",
+      "page_numbers": [
+        12,
+        13
+      ],
+      "keywords": [
+        "spare parts",
+        "kit",
+        "NK80-160",
+        "97945067",
+        "95131800",
+        "96909162"
+      ],
+      "metadata": {
+        "kit_names": [
+          "Kit, Coupling guard",
+          "Kit, Cover",
+          "Kit, Foot for bearing bracket"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nk80-160_spares_03",
+      "title": "Grundfos NK 80-160/167 Centrifugal Pump Datasheet",
+      "section": "Spare Parts: Kit, Foot for coupling guard; Kit, Nut; Kit, Pump housing; Kit, Rubber blocks f. coupling",
+      "content": "Spare Parts for NK80-160 (Grundfos NK 80-160/167 Centrifugal Pump Datasheet):\n- Kit, Foot for coupling guard: 96848498 | 1 | pcs | 7h | Hex head screw | Length (mm): 16 | 2 | pcs | Thread: M8 | - | 7d | Foot cpl. | 1 | pcs | 7l | Support f/coupling guard foot | 1 | pcs | 7h | Hex socket head cap screw | 2 | pcs | 7d | Foot for coupling guard | 1 | pcs | 66 | Washer | 2 | pcs\n- Kit, Nut: 96939128 | 1 | pcs | 11 | Parallel key | Dimension: 6X6X35 | 1 | pcs | - | 36 | Nut | 1 | pcs | 66a | Spring lock washer | 1 | pcs | 66 | Washer | 1 | pcs | 67 | Nut | Thread: M14 | 1 | pcs\n- Kit, Pump housing: 95131728 | 1 | pcs | - | 6 | Pump housing | 1 | pcs | 26 | Staybolt | Length (mm): 40 | 6 | pcs | Thread: M10 | 45 | Wear ring | 1 | pcs | 20 | Plug | 2 | pcs | 36 | Nut | Thread: M10 | 6 | pcs\n- Kit, Rubber blocks f. coupling: 96480017 | 1 | pcs | 89 | Rubber blocks for coupling | 6 | pcs",
+      "source_file": "Pump_NK80-160_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "NK80-160",
+      "equipment_aliases": [
+        "NK80-160",
+        "NK 80-160",
+        "NK 80-160/167",
+        "NK 80-160/167 AA2F2AESBQQEQW1",
+        "98663370",
+        "22 kW pump",
+        "2950 rpm pump",
+        "MG180MB pump"
+      ],
+      "equipment_type": "pump",
+      "page_numbers": [
+        13
+      ],
+      "keywords": [
+        "spare parts",
+        "kit",
+        "NK80-160",
+        "96848498",
+        "96939128",
+        "95131728",
+        "96480017"
+      ],
+      "metadata": {
+        "kit_names": [
+          "Kit, Foot for coupling guard",
+          "Kit, Nut",
+          "Kit, Pump housing",
+          "Kit, Rubber blocks f. coupling"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nk80-160_spares_04",
+      "title": "Grundfos NK 80-160/167 Centrifugal Pump Datasheet",
+      "section": "Spare Parts: Kit, Shaft; Kit, Shaft cover; Spare, Wear ring; Spare, Wear ring",
+      "content": "Spare Parts for NK80-160 (Grundfos NK 80-160/167 Centrifugal Pump Datasheet):\n- Kit, Shaft: 96039654 | 1 | pcs | 11a | Parallel key | Dimension: 8X7X40 | 1 | pcs | 11 | Parallel key | Dimension: 6X6X35 | 1 | pcs | 51 | Shaft | 1 | pcs | 66a | Spring lock washer | 1 | pcs | 66 | Washer | 1 | pcs | 67 | Nut | Thread: M14 | 1 | pcs\n- Kit, Shaft cover: 96809954 | 1 | pcs | 124e | Shaft guard | 1 | pcs | 124d | Pan head screw | 4 | pcs | 124c | Shaft guard | 1 | pcs\n- Spare, Wear ring: 96810106 | 1 | pcs | 45 | Wear ring | 1 | pcs\n- Spare, Wear ring: 96939585 | 1 | pcs | 45 | Wear ring | 1 | pcs | - | V-ring | 96591314 | 1 | pcs | 159a | V-ring | 1 | pcs | - | Motor | 1 | pcs",
+      "source_file": "Pump_NK80-160_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "NK80-160",
+      "equipment_aliases": [
+        "NK80-160",
+        "NK 80-160",
+        "NK 80-160/167",
+        "NK 80-160/167 AA2F2AESBQQEQW1",
+        "98663370",
+        "22 kW pump",
+        "2950 rpm pump",
+        "MG180MB pump"
+      ],
+      "equipment_type": "pump",
+      "page_numbers": [
+        13
+      ],
+      "keywords": [
+        "spare parts",
+        "kit",
+        "NK80-160",
+        "96039654",
+        "96809954",
+        "96810106",
+        "96939585",
+        "96591314"
+      ],
+      "metadata": {
+        "kit_names": [
+          "Kit, Shaft",
+          "Kit, Shaft cover",
+          "Spare, Wear ring",
+          "Spare, Wear ring"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nk80-160_spares_05",
+      "title": "Grundfos NK 80-160/167 Centrifugal Pump Datasheet",
+      "section": "Spare Parts: Kit, Bearing cpl.; Kit, Bearing plate; Kit, End shield; Kit, Eyebolt",
+      "content": "Spare Parts for NK80-160 (Grundfos NK 80-160/167 Centrifugal Pump Datasheet):\n- Kit, Bearing cpl.: Designation: 6310.Z.C4-6310.Z.C4 | 96796811 | 1 | pcs | 153 | Ball bearing | 1 | pcs | 154 | Ball bearing | 1 | pcs | 158 | Waved washer | 1 | pcs\n- Kit, Bearing plate: 96796809 | 1 | pcs | 155a | Cover | 1 | pcs | 208a | Gasket | 3 | pcs | 208 | Hex socket head cap screw | Designation: DIN912 | 3 | pcs | Length (mm): 40 | Thread: M5\n- Kit, End shield: 96796805 | 1 | pcs | 156.b | End shield DE | 1 | pcs | 159.b | Seal ring | 1 | pcs | 185b | Nut | 4 | pcs | 185 | Hex socket head cap screw | 4 | pcs | 186 | Drain plug | 3 | pcs | 195a | Grease nipple | 1 | pcs\n- Kit, Eyebolt: 96796712 | 1 | pcs | 189 | Eyebolt | 2 | pcs",
+      "source_file": "Pump_NK80-160_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "NK80-160",
+      "equipment_aliases": [
+        "NK80-160",
+        "NK 80-160",
+        "NK 80-160/167",
+        "NK 80-160/167 AA2F2AESBQQEQW1",
+        "98663370",
+        "22 kW pump",
+        "2950 rpm pump",
+        "MG180MB pump"
+      ],
+      "equipment_type": "pump",
+      "page_numbers": [
+        13,
+        14
+      ],
+      "keywords": [
+        "spare parts",
+        "kit",
+        "NK80-160",
+        "96796811",
+        "96796809",
+        "96796805",
+        "96796712",
+        "6310.Z.C4",
+        "DIN912"
+      ],
+      "metadata": {
+        "kit_names": [
+          "Kit, Bearing cpl.",
+          "Kit, Bearing plate",
+          "Kit, End shield",
+          "Kit, Eyebolt"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nk80-160_spares_06",
+      "title": "Grundfos NK 80-160/167 Centrifugal Pump Datasheet",
+      "section": "Spare Parts: Kit, Fan; Kit, fan cover, black; Kit, fan cover, black/red; Kit, Foot",
+      "content": "Spare Parts for NK80-160 (Grundfos NK 80-160/167 Centrifugal Pump Datasheet):\n- Kit, Fan: 96796652 | 1 | pcs | 156.c | Retaining ring | 1 | pcs | 156 | Fan | 1 | pcs\n- Kit, fan cover, black: 96796647 | 1 | pcs | 151 | Fan cover | 1 | pcs | 152 | Pan head thread forming screw | 4 | pcs | 196 | Nipple | 1 | pcs\n- Kit, fan cover, black/red: 92891507 | 1 | pcs | 151 | Fan cover | 1 | pcs | 152 | Pan head thread forming screw | 4 | pcs\n- Kit, Foot: 96796804 | 1 | pcs | 191.a | Foot | 1 | pcs | 191 | Foot | 1 | pcs | 192 | Hex socket head cap screw | 4 | pcs | 194 | Lock washer | 4 | pcs | 194 | Nut | 4 | pcs",
+      "source_file": "Pump_NK80-160_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "NK80-160",
+      "equipment_aliases": [
+        "NK80-160",
+        "NK 80-160",
+        "NK 80-160/167",
+        "NK 80-160/167 AA2F2AESBQQEQW1",
+        "98663370",
+        "22 kW pump",
+        "2950 rpm pump",
+        "MG180MB pump"
+      ],
+      "equipment_type": "pump",
+      "page_numbers": [
+        14
+      ],
+      "keywords": [
+        "spare parts",
+        "kit",
+        "NK80-160",
+        "96796652",
+        "96796647",
+        "92891507",
+        "96796804"
+      ],
+      "metadata": {
+        "kit_names": [
+          "Kit, Fan",
+          "Kit, fan cover, black",
+          "Kit, fan cover, black/red",
+          "Kit, Foot"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nk80-160_spares_07",
+      "title": "Grundfos NK 80-160/167 Centrifugal Pump Datasheet",
+      "section": "Spare Parts: Kit, Gaskets; Kit, Lubrication nipple; Kit, ND-end shield cpl.; Kit, Shaft seal",
+      "content": "Spare Parts for NK80-160 (Grundfos NK 80-160/167 Centrifugal Pump Datasheet):\n- Kit, Gaskets: 96798508 | 1 | pcs | 184 | O-ring | Diameter: 235 | 2 | pcs\n- Kit, Lubrication nipple: 96796671 | 1 | pcs | 195b | Grease nipple | 2 | pcs | 195a | Grease nipple | 1 | pcs\n- Kit, ND-end shield cpl.: 96796810 | 1 | pcs | 156a | End shield NDE | 1 | pcs | 158 | Waved washer | 1 | pcs | 159 | V-ring | 1 | pcs | 185.c | Nut | 4 | pcs | 185.a | Hex socket head cap screw | 4 | pcs | 195b | Grease nipple | 1 | pcs\n- Kit, Shaft seal: 96843460 | 1 | pcs | 159.b | V-ring | 1 | pcs | 159 | V-ring | 1 | pcs",
+      "source_file": "Pump_NK80-160_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "NK80-160",
+      "equipment_aliases": [
+        "NK80-160",
+        "NK 80-160",
+        "NK 80-160/167",
+        "NK 80-160/167 AA2F2AESBQQEQW1",
+        "98663370",
+        "22 kW pump",
+        "2950 rpm pump",
+        "MG180MB pump"
+      ],
+      "equipment_type": "pump",
+      "page_numbers": [
+        14
+      ],
+      "keywords": [
+        "spare parts",
+        "kit",
+        "NK80-160",
+        "96798508",
+        "96796671",
+        "96796810",
+        "96843460"
+      ],
+      "metadata": {
+        "kit_names": [
+          "Kit, Gaskets",
+          "Kit, Lubrication nipple",
+          "Kit, ND-end shield cpl.",
+          "Kit, Shaft seal"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nk80-160_spares_08",
+      "title": "Grundfos NK 80-160/167 Centrifugal Pump Datasheet",
+      "section": "Spare Parts: Kit, Terminal board; Kit, Terminal box cover; Spare, Key",
+      "content": "Spare Parts for NK80-160 (Grundfos NK 80-160/167 Centrifugal Pump Datasheet):\n- Kit, Terminal board: 96796657 | 1 | pcs | Terminal connection | 3 | pcs | Washer | 12 | pcs | 36 | Hex nut | 12 | pcs | 173 | Torx Screw | 1 | pcs | 176.d | Terminal board | 1 | pcs | 176 | Terminal board | 1 | pcs | 177 | Torx Screw | 1 | pcs\n- Kit, Terminal box cover: 96796659 | 1 | pcs | 164 | Terminal box cover w/gasket | 1 | pcs | 166 | Pan head thread forming screw | 4 | pcs\n- Spare, Key: 96796817 | 1 | pcs | 171 | Parallel key | 1 | pcs | 7k | Bulk, Hex socket head cap screw (20 PC) | Length (mm): 10 | 97506946 | 4 | pcs | Thread: M6 | 28 | Bulk, Hex head screw (20 PC) | Length (mm): 50 MM | 96620477 | 4 | pcs | Thread: M12 | 28 | Bulk, Hex head screw (20 PC) | Length (mm): 30 | 92673889 | 2 | pcs | Thread: M12 | 28 | Hex head screw | Length (mm): 25 | 99522923 | 1 | pcs | Thread: M12 | 36 | Bulk, Nut (20 PC) | Thread: M10 | 96620484 | 6 | pcs | 36 | Nut | Thread: M10 | 92766626 | 6 | pcs | 49",
+      "source_file": "Pump_NK80-160_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "NK80-160",
+      "equipment_aliases": [
+        "NK80-160",
+        "NK 80-160",
+        "NK 80-160/167",
+        "NK 80-160/167 AA2F2AESBQQEQW1",
+        "98663370",
+        "22 kW pump",
+        "2950 rpm pump",
+        "MG180MB pump"
+      ],
+      "equipment_type": "pump",
+      "page_numbers": [
+        14,
+        15
+      ],
+      "keywords": [
+        "spare parts",
+        "kit",
+        "NK80-160",
+        "96796657",
+        "96796659",
+        "96796817",
+        "97506946",
+        "96620477",
+        "92673889",
+        "99522923",
+        "96620484",
+        "92766626"
+      ],
+      "metadata": {
+        "kit_names": [
+          "Kit, Terminal board",
+          "Kit, Terminal box cover",
+          "Spare, Key"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nk80-160_spares_09",
+      "title": "Grundfos NK 80-160/167 Centrifugal Pump Datasheet",
+      "section": "Spare Parts: Impeller",
+      "content": "Spare Parts for NK80-160 (Grundfos NK 80-160/167 Centrifugal Pump Datasheet):\n- Impeller: 98451561 | 1 | pcs | 53.b | Spacer ring | 96938908 | 1 | pcs | 54a | Bulk, O-ring (10 PC) | Diameter: 71,5 | 97511807 | 2 | pcs | Material type: EPDM | Thickness: 3 | 67 | Bulk, Nut (5 PC) | Thread: M14 | 92526531 | 1 | pcs | 72a | Bulk, O-ring (5 PC) | 92547662 | 1 | pcs | 72a | Bulk, O-ring (5 PC) | 92526508 | 1 | pcs | 72a | Bulk, O-ring (10 PC) | 97511824 | 1 | pcs | 72a | O-ring | 97757659 | 1 | pcs | 77a | Bulk, Pan head screw (20 PC) | 99266550 | 4 | pcs | 105 | Bulk, Shaft seal (5 PC) | 99380916 | 1 | pcs | 105 | Shaft seal | 98434904 | 1 | pcs | 156a | Bulk, Bearing cover (10 PC) | 97506936 | 2 | pcs",
+      "source_file": "Pump_NK80-160_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "NK80-160",
+      "equipment_aliases": [
+        "NK80-160",
+        "NK 80-160",
+        "NK 80-160/167",
+        "NK 80-160/167 AA2F2AESBQQEQW1",
+        "98663370",
+        "22 kW pump",
+        "2950 rpm pump",
+        "MG180MB pump"
+      ],
+      "equipment_type": "pump",
+      "page_numbers": [
+        15
+      ],
+      "keywords": [
+        "spare parts",
+        "kit",
+        "NK80-160",
+        "98451561",
+        "96938908",
+        "97511807",
+        "92526531",
+        "92547662",
+        "92526508",
+        "97511824",
+        "97757659",
+        "99266550",
+        "99380916",
+        "98434904",
+        "97506936",
+        "EPDM"
+      ],
+      "metadata": {
+        "kit_names": [
+          "Impeller"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nk80-250_sec_01",
+      "title": "Grundfos NK 80-250/270 Centrifugal Pump Datasheet",
+      "section": "Overview & Product Description",
+      "content": "NK80-250 — Overview & Product Description:\n1\nNK 80-250/270 AA2F2AESBQQENW3\nProduct No.: 98476530\nNon-self-priming, single-stage, centrifugal pump designed according to ISO 5199 with dimensions and rated\nperformance according to EN 733. Flanges are PN 16 with dimensions according to EN 1092-2. The pump has an\naxial suction port, a radial discharge port and horizontal shaft. It is of the back pull-out design enabling removal of the\nmotor, coupling, bearing bracket and impeller without disturbing the pump housing or pipework.\nThe unbalanced rubber bellows seal is according to DIN EN 12756.\nThe pump is fitted with a foot-mounted, fan-cooled asynchronous motor. Pump and motor are mounted on a common\nbase frame.\nThe product's minimum efficiency index (MEI) is greater or equal to 0.70. This is by the Commission Regulation (EU)\nconsidered as an indicative benchmark for best-performing water pump available on the market as from 1 January\n2013.\nPump and motor are mounted on a common steel base frame in accordance with ISO 3661.\nThe back pull-out design together with a spacer coupling makes it possible to service the pump without dismantling\nthe pump housing and motor from the base frame.\nThis saves realignment of pump and motor after service.\n1) Remove coupling.\n2) Remove the bolts in the bearing bracket support foot.\n3) Remove the bearing bracket from the pump housing.",
+      "source_file": "Pump_NK80-250_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "NK80-250",
+      "equipment_aliases": [
+        "NK80-250",
+        "NK 80-250",
+        "NK 80-250/270",
+        "NK 80-250/270 AA2F2AESBQQENW3",
+        "98476530",
+        "11 kW pump",
+        "1475 rpm pump",
+        "MG160MA pump"
+      ],
+      "equipment_type": "pump",
+      "page_numbers": [
+        1
+      ],
+      "keywords": [
+        "NK80-250",
+        "Overview & Product Description",
+        "98476530",
+        "ISO 5199",
+        "EN 733",
+        "EN 1092-2",
+        "EN 12756",
+        "ISO 3661",
+        "BQQE",
+        "PN 16"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "nk80-250_sec_02",
+      "title": "Grundfos NK 80-250/270 Centrifugal Pump Datasheet",
+      "section": "Pump",
+      "content": "NK80-250 — Pump:\nThe pump is fitted with an unbalanced rubber bellows seal with torque transmission across the spring and around the\nbellows. Due to the bellows, the seal does not wear the shaft, and the axial movement is not prevented by deposits\non the shaft.\nSeal faces: •\nRotating seal ring material: silicon carbide (SiC)\n•\nStationary seat material: silicon carbide (SiC)\nThis material pairing is used where higher corrosion resistance is required. The high hardness of this material pairing\noffers good resistance against abrasive particles.\nSecondary seal material: EPDM (ethylene-propylene rubber)\nEPDM has excellent resistance to hot water. EPDM is not suitable for mineral oils.\nThe shaft is made of stainless steel and has a diameter of 32 mm where the coupling is mounted.\nThe pump uses a spacer coupling between the pump and motor shaft.",
+      "source_file": "Pump_NK80-250_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "NK80-250",
+      "equipment_aliases": [
+        "NK80-250",
+        "NK 80-250",
+        "NK 80-250/270",
+        "NK 80-250/270 AA2F2AESBQQENW3",
+        "98476530",
+        "11 kW pump",
+        "1475 rpm pump",
+        "MG160MA pump"
+      ],
+      "equipment_type": "pump",
+      "page_numbers": [
+        1
+      ],
+      "keywords": [
+        "NK80-250",
+        "Pump",
+        "EPDM",
+        "SiC"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "nk80-250_sec_04",
+      "title": "Grundfos NK 80-250/270 Centrifugal Pump Datasheet",
+      "section": "Motor",
+      "content": "NK80-250 — Motor:\nThe motor is a totally enclosed, fan-cooled motor with principal dimensions to IEC and DIN standards. Electrical\ntolerances comply with IEC 60034.\nThe motor efficiency is classified as IE3 in accordance with IEC 60034-30-1.\nThe motor has thermistors (PTC sensors) in the windings in accordance with DIN 44081/DIN 44082. The protection\nreacts to both slow- and quick-rising temperatures, e.g. constant overload and stalled conditions.\nThermal switches must be connected to an external control circuit in a way which ensures that the automatic reset\ncannot cause accidents. The motors must be connected to a motor-protective circuit breaker according to local\nregulations.\nThe motor can be connected to a variable speed drive for adjustment of pump performance to any duty point.\nGrundfos CUE offers a range of variable speed drives. Please find more information in Grundfos Product Center.",
+      "source_file": "Pump_NK80-250_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "NK80-250",
+      "equipment_aliases": [
+        "NK80-250",
+        "NK 80-250",
+        "NK 80-250/270",
+        "NK 80-250/270 AA2F2AESBQQENW3",
+        "98476530",
+        "11 kW pump",
+        "1475 rpm pump",
+        "MG160MA pump"
+      ],
+      "equipment_type": "pump",
+      "page_numbers": [
+        2
+      ],
+      "keywords": [
+        "NK80-250",
+        "Motor",
+        "IEC 60034",
+        "IEC 60034-30-1",
+        "DIN 44081",
+        "DIN 44082",
+        "PTC",
+        "IE3"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "nk80-250_sec_05",
+      "title": "Grundfos NK 80-250/270 Centrifugal Pump Datasheet",
+      "section": "Further product details",
+      "content": "NK80-250 — Further product details:\nCast-iron parts have an epoxy-based coating made in a cathodic electro-deposition (CED) process. CED is a\nhigh-quality dip-painting process where an electrical field around the products ensures deposition of paint particles as\na thin, well-controlled layer on the surface.",
+      "source_file": "Pump_NK80-250_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "NK80-250",
+      "equipment_aliases": [
+        "NK80-250",
+        "NK 80-250",
+        "NK 80-250/270",
+        "NK 80-250/270 AA2F2AESBQQENW3",
+        "98476530",
+        "11 kW pump",
+        "1475 rpm pump",
+        "MG160MA pump"
+      ],
+      "equipment_type": "pump",
+      "page_numbers": [
+        2
+      ],
+      "keywords": [
+        "NK80-250",
+        "Further product details"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "nk80-250_sec_07",
+      "title": "Grundfos NK 80-250/270 Centrifugal Pump Datasheet",
+      "section": "Liquid",
+      "content": "NK80-250 — Liquid:\nPumped liquid: Water\nLiquid temperature range: -25 .. 120 °C\nSelected liquid temperature: 20 °C\nDensity: 998.2 kg/m³",
+      "source_file": "Pump_NK80-250_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "NK80-250",
+      "equipment_aliases": [
+        "NK80-250",
+        "NK 80-250",
+        "NK 80-250/270",
+        "NK 80-250/270 AA2F2AESBQQENW3",
+        "98476530",
+        "11 kW pump",
+        "1475 rpm pump",
+        "MG160MA pump"
+      ],
+      "equipment_type": "pump",
+      "page_numbers": [
+        2
+      ],
+      "keywords": [
+        "NK80-250",
+        "Liquid"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "nk80-250_sec_08",
+      "title": "Grundfos NK 80-250/270 Centrifugal Pump Datasheet",
+      "section": "Technical",
+      "content": "NK80-250 — Technical:\nPump speed on which pump data are based: 1475 rpm\nRated flow: 120.3 m³/h\nPump with motor (Yes/No): Y\nRated head: 23.28 m\nActual impeller diameter: 270 mm\nNominal impeller diameter: 250\nCode for shaft seal: BQQE\nMechanical seal type: Single\nCurve tolerance: ISO9906:2012 3B\nBearing design: Standard",
+      "source_file": "Pump_NK80-250_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "NK80-250",
+      "equipment_aliases": [
+        "NK80-250",
+        "NK 80-250",
+        "NK 80-250/270",
+        "NK 80-250/270 AA2F2AESBQQENW3",
+        "98476530",
+        "11 kW pump",
+        "1475 rpm pump",
+        "MG160MA pump"
+      ],
+      "equipment_type": "pump",
+      "page_numbers": [
+        2
+      ],
+      "keywords": [
+        "NK80-250",
+        "Technical",
+        "ISO9906:2012",
+        "BQQE"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "nk80-250_sec_09",
+      "title": "Grundfos NK 80-250/270 Centrifugal Pump Datasheet",
+      "section": "Materials",
+      "content": "NK80-250 — Materials:\nPump housing: Cast iron\nEN-GJL-250\nASTM class 35\nWear ring: Brass",
+      "source_file": "Pump_NK80-250_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "NK80-250",
+      "equipment_aliases": [
+        "NK80-250",
+        "NK 80-250",
+        "NK 80-250/270",
+        "NK 80-250/270 AA2F2AESBQQENW3",
+        "98476530",
+        "11 kW pump",
+        "1475 rpm pump",
+        "MG160MA pump"
+      ],
+      "equipment_type": "pump",
+      "page_numbers": [
+        2
+      ],
+      "keywords": [
+        "NK80-250",
+        "Materials"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "nk80-250_sec_10",
+      "title": "Grundfos NK 80-250/270 Centrifugal Pump Datasheet",
+      "section": "Overview & Product Description",
+      "content": "NK80-250 — Overview & Product Description:\n1\nImpeller: Cast iron\nEN-GJL-200\nASTM class 30\nInternal pump house coating: CED\nShaft: Stainless steel\nEN 1.4301\nAISI 304",
+      "source_file": "Pump_NK80-250_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "NK80-250",
+      "equipment_aliases": [
+        "NK80-250",
+        "NK 80-250",
+        "NK 80-250/270",
+        "NK 80-250/270 AA2F2AESBQQENW3",
+        "98476530",
+        "11 kW pump",
+        "1475 rpm pump",
+        "MG160MA pump"
+      ],
+      "equipment_type": "pump",
+      "page_numbers": [
+        3
+      ],
+      "keywords": [
+        "NK80-250",
+        "Overview & Product Description",
+        "EN 1"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "nk80-250_sec_11",
+      "title": "Grundfos NK 80-250/270 Centrifugal Pump Datasheet",
+      "section": "Installation",
+      "content": "NK80-250 — Installation:\nMaximum ambient temperature: 55 °C\nMaximum operating pressure: 16 bar\nPipe connection standard: EN 1092-2\nType of inlet connection: DIN\nType of outlet connection: DIN\nSize of inlet connection: DN 100\nSize of outlet connection: DN 80\nPressure rating for connection: PN 16\nCoupling type: Flexible w/spacer\nBase frame design: EN/ISO\nCode for base frame: 7\nGrouting (Yes/No): N",
+      "source_file": "Pump_NK80-250_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "NK80-250",
+      "equipment_aliases": [
+        "NK80-250",
+        "NK 80-250",
+        "NK 80-250/270",
+        "NK 80-250/270 AA2F2AESBQQENW3",
+        "98476530",
+        "11 kW pump",
+        "1475 rpm pump",
+        "MG160MA pump"
+      ],
+      "equipment_type": "pump",
+      "page_numbers": [
+        3
+      ],
+      "keywords": [
+        "NK80-250",
+        "Installation",
+        "EN 1092-2",
+        "PN 16",
+        "DN 100",
+        "DN 80"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "nk80-250_sec_12",
+      "title": "Grundfos NK 80-250/270 Centrifugal Pump Datasheet",
+      "section": "Electrical data",
+      "content": "NK80-250 — Electrical data:\nMotor type: SIEMENS\nRated power - P2: 11 kW\nMains frequency: 50 Hz\nRated voltage: 3 x 380-420D/660-725Y V\nRated current: 20.5/12 A\nStarting current: 680-680 %\nCos phi - power factor: 0.84\nRated speed: 1475 rpm\nIE efficiency: IE3 91,4%\nIE Efficiency class: IE3\nMotor efficiency at full load: 91.4-91.4 %\nMotor efficiency at 3/4 load: 91.9-91.9 %\nMotor efficiency at 1/2 load: 91.4-91.4 %\nNumber of poles: 4\nEnclosure class (IEC 34-5): IP55\nInsulation class (IEC 85): F\nMotor No: 98957795\nBearing insulation type N-end: N",
+      "source_file": "Pump_NK80-250_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "NK80-250",
+      "equipment_aliases": [
+        "NK80-250",
+        "NK 80-250",
+        "NK 80-250/270",
+        "NK 80-250/270 AA2F2AESBQQENW3",
+        "98476530",
+        "11 kW pump",
+        "1475 rpm pump",
+        "MG160MA pump"
+      ],
+      "equipment_type": "pump",
+      "page_numbers": [
+        3
+      ],
+      "keywords": [
+        "NK80-250",
+        "Electrical data",
+        "98957795",
+        "IEC 34-5",
+        "IEC 85",
+        "IE3",
+        "IP55"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "nk80-250_sec_13",
+      "title": "Grundfos NK 80-250/270 Centrifugal Pump Datasheet",
+      "section": "Others",
+      "content": "NK80-250 — Others:\nMinimum efficiency index, MEI ≥: 0.70\nNet weight: 308 kg\nGross weight: 335 kg\nShipping volume: 0.717 m³\nLanguage on pump nameplate: GB",
+      "source_file": "Pump_NK80-250_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "NK80-250",
+      "equipment_aliases": [
+        "NK80-250",
+        "NK 80-250",
+        "NK 80-250/270",
+        "NK 80-250/270 AA2F2AESBQQENW3",
+        "98476530",
+        "11 kW pump",
+        "1475 rpm pump",
+        "MG160MA pump"
+      ],
+      "equipment_type": "pump",
+      "page_numbers": [
+        3
+      ],
+      "keywords": [
+        "NK80-250",
+        "Others"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "nk80-250_sec_14",
+      "title": "Grundfos NK 80-250/270 Centrifugal Pump Datasheet",
+      "section": "Overview & Product Description",
+      "content": "NK80-250 — Overview & Product Description:\nH\n[m]\n0\n5\n10\n15\n20\n25\nQ [m³/h]\n0\n20\n40\n60\n80\n100\n120\neta\n[%]\n0\n50\n100\n0\n50\n100\nNK 80-250/270, 3*400 V, 50Hz\n270 mm\nPumped liquid = Water\nLiquid temperature during operation = 20 °C\nDensity = 998.2 kg/m³\nP\n[kW]\n0\n2\n4\n6\n8\n10\nNPSH\n[m]\n0.0\n0.5\n1.0\n1.5\n2.0\n2.5\n0.0\n0.5\n1.0\n1.5\n2.0\n2.5\nP1\nP2\n480\n1400\n940\n560\n537\n300\n1330\n610\n100\n125\n140\n80\n280\n100\n230\n230\n90\n19\nx\n19\nx\n28\nx\n4\n8\n8\nL3\nL2\nL1\n+T\n+T\n+T\nTO AMPLIFIER\nRELAY\nIEC TP211 THERMALLY PROTECTED WHEN THE THERMISTORS ARE\nCONNECTED TO AMPLIFIER RELAY FOR CONTROL OF MAIN SUPPLY\nTHERMISTORS PTC ACCORDING TO DIN 44082\nTO AMPLIFIER\nRELAY\n+T\n+T\n+T\nL1\nL2\nL3\nGeneral information:\nProduct name: NK 80-250/270\nAA2F2AESBQQENW3\nProduct No: 98476530\nEAN number: 5711495735296",
+      "source_file": "Pump_NK80-250_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "NK80-250",
+      "equipment_aliases": [
+        "NK80-250",
+        "NK 80-250",
+        "NK 80-250/270",
+        "NK 80-250/270 AA2F2AESBQQENW3",
+        "98476530",
+        "11 kW pump",
+        "1475 rpm pump",
+        "MG160MA pump"
+      ],
+      "equipment_type": "pump",
+      "page_numbers": [
+        5
+      ],
+      "keywords": [
+        "NK80-250",
+        "Overview & Product Description",
+        "98476530",
+        "DIN 44082",
+        "BQQE",
+        "PTC"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "nk80-250_sec_15",
+      "title": "Grundfos NK 80-250/270 Centrifugal Pump Datasheet",
+      "section": "Technical",
+      "content": "NK80-250 — Technical:\nPump speed on which pump data\nare based: 1475 rpm\nRated flow: 120.3 m³/h\nPump with motor (Yes/No): Y\nRated head: 23.28 m\nActual impeller diameter: 270 mm\nNominal impeller diameter: 250\nShaft diameter: 32 mm\nCode for shaft seal: BQQE\nMechanical seal type: Single\nCurve tolerance: ISO9906:2012 3B\nPump version: A2\nBearing design: Standard",
+      "source_file": "Pump_NK80-250_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "NK80-250",
+      "equipment_aliases": [
+        "NK80-250",
+        "NK 80-250",
+        "NK 80-250/270",
+        "NK 80-250/270 AA2F2AESBQQENW3",
+        "98476530",
+        "11 kW pump",
+        "1475 rpm pump",
+        "MG160MA pump"
+      ],
+      "equipment_type": "pump",
+      "page_numbers": [
+        5
+      ],
+      "keywords": [
+        "NK80-250",
+        "Technical",
+        "ISO9906:2012",
+        "BQQE"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "nk80-250_sec_16",
+      "title": "Grundfos NK 80-250/270 Centrifugal Pump Datasheet",
+      "section": "Materials",
+      "content": "NK80-250 — Materials:\nPump housing: Cast iron\nPump housing: EN-GJL-250\nPump housing: ASTM class 35\nWear ring: Brass\nImpeller: Cast iron\nImpeller: EN-GJL-200\nImpeller: ASTM class 30\nInternal pump house coating: CED\nMaterial code: A\nCode for rubber: E\nShaft: Stainless steel\nShaft: EN 1.4301\nShaft: AISI 304",
+      "source_file": "Pump_NK80-250_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "NK80-250",
+      "equipment_aliases": [
+        "NK80-250",
+        "NK 80-250",
+        "NK 80-250/270",
+        "NK 80-250/270 AA2F2AESBQQENW3",
+        "98476530",
+        "11 kW pump",
+        "1475 rpm pump",
+        "MG160MA pump"
+      ],
+      "equipment_type": "pump",
+      "page_numbers": [
+        5
+      ],
+      "keywords": [
+        "NK80-250",
+        "Materials",
+        "EN 1"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "nk80-250_sec_17",
+      "title": "Grundfos NK 80-250/270 Centrifugal Pump Datasheet",
+      "section": "Installation",
+      "content": "NK80-250 — Installation:\nMaximum ambient temperature: 55 °C\nMaximum operating pressure: 16 bar\nPipe connection standard: EN 1092-2\nType of inlet connection: DIN\nType of outlet connection: DIN\nSize of inlet connection: DN 100\nSize of outlet connection: DN 80\nPressure rating for connection: PN 16\nCoupling type: Flexible w/spacer\nBase frame design: EN/ISO\nCode for base frame: 7\nGrouting (Yes/No): N\nConnect code: F",
+      "source_file": "Pump_NK80-250_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "NK80-250",
+      "equipment_aliases": [
+        "NK80-250",
+        "NK 80-250",
+        "NK 80-250/270",
+        "NK 80-250/270 AA2F2AESBQQENW3",
+        "98476530",
+        "11 kW pump",
+        "1475 rpm pump",
+        "MG160MA pump"
+      ],
+      "equipment_type": "pump",
+      "page_numbers": [
+        5
+      ],
+      "keywords": [
+        "NK80-250",
+        "Installation",
+        "EN 1092-2",
+        "PN 16",
+        "DN 100",
+        "DN 80"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "nk80-250_sec_18",
+      "title": "Grundfos NK 80-250/270 Centrifugal Pump Datasheet",
+      "section": "Electrical data",
+      "content": "NK80-250 — Electrical data:\nMotor type: SIEMENS\nRated power - P2: 11 kW\nMains frequency: 50 Hz\nRated voltage: 3 x 380-420D/660-725Y V\nRated current: 20.5/12 A\n480\n1400\n940\n560\n537\n300\n1330\n610\n100\n125\n140\n80\n280\n100\n230\n230\n90\n19\nx\n19\nx\n28\nx4\n8\n8",
+      "source_file": "Pump_NK80-250_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "NK80-250",
+      "equipment_aliases": [
+        "NK80-250",
+        "NK 80-250",
+        "NK 80-250/270",
+        "NK 80-250/270 AA2F2AESBQQENW3",
+        "98476530",
+        "11 kW pump",
+        "1475 rpm pump",
+        "MG160MA pump"
+      ],
+      "equipment_type": "pump",
+      "page_numbers": [
+        5
+      ],
+      "keywords": [
+        "NK80-250",
+        "Electrical data"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "nk80-250_sec_19",
+      "title": "Grundfos NK 80-250/270 Centrifugal Pump Datasheet",
+      "section": "Overview & Product Description",
+      "content": "NK80-250 — Overview & Product Description:\nStarting current: 680-680 %\nCos phi - power factor: 0.84\nRated speed: 1475 rpm\nIE efficiency: IE3 91,4%\nIE Efficiency class: IE3\nMotor efficiency at full load: 91.4-91.4 %\nMotor efficiency at 3/4 load: 91.9-91.9 %\nMotor efficiency at 1/2 load: 91.4-91.4 %\nNumber of poles: 4\nEnclosure class (IEC 34-5): IP55\nInsulation class (IEC 85): F\nBuilt-in motor protection: PTC\nMotor No: 98957795\nBearing insulation type N-end: N",
+      "source_file": "Pump_NK80-250_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "NK80-250",
+      "equipment_aliases": [
+        "NK80-250",
+        "NK 80-250",
+        "NK 80-250/270",
+        "NK 80-250/270 AA2F2AESBQQENW3",
+        "98476530",
+        "11 kW pump",
+        "1475 rpm pump",
+        "MG160MA pump"
+      ],
+      "equipment_type": "pump",
+      "page_numbers": [
+        6
+      ],
+      "keywords": [
+        "NK80-250",
+        "Overview & Product Description",
+        "98957795",
+        "IEC 34-5",
+        "IEC 85",
+        "PTC",
+        "IE3",
+        "IP55"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "nk80-250_sec_20",
+      "title": "Grundfos NK 80-250/270 Centrifugal Pump Datasheet",
+      "section": "Overview & Product Description",
+      "content": "NK80-250 — Overview & Product Description:\nOrder Data: Position\nYour pos.\nProduct name\nAmount\nProduct No\nTotal\nNK 80-250/270\n1\n98476530\nPrice on\nrequest",
+      "source_file": "Pump_NK80-250_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "NK80-250",
+      "equipment_aliases": [
+        "NK80-250",
+        "NK 80-250",
+        "NK 80-250/270",
+        "NK 80-250/270 AA2F2AESBQQENW3",
+        "98476530",
+        "11 kW pump",
+        "1475 rpm pump",
+        "MG160MA pump"
+      ],
+      "equipment_type": "pump",
+      "page_numbers": [
+        10
+      ],
+      "keywords": [
+        "NK80-250",
+        "Overview & Product Description",
+        "98476530"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "nk80-250_sec_21",
+      "title": "Grundfos NK 80-250/270 Centrifugal Pump Datasheet",
+      "section": "Overview & Product Description",
+      "content": "NK80-250 — Overview & Product Description:\n( NK )\n17a\n17a\n17c\n110a\n110\n108\n107\n106\n17a\n17c\n17a\n17c\n17c\n17c\n17a\n159a\n156a\n159f\n54a\n54\n51\n124c\n124d\n86\n90d\n90c\n90e\n7k\n89b\n89b\n89b\n89p\n89p\n89p\n89d\n89f89 89q\n89s\n89g\n89e\n90a\n90b\n90\n89\n89\n89d\n89o\n89o\n89r\n89c\n89a\n89a\n89a\n89s\n7e\n7d\n7h\n26\n45a\n65\n66a\n45\n67\n66\n49\n24\n45\n116\n109\n72a\n77\n77b\n77\n72a\n109\n116\n105\n105\n116\n109\n72a\n45b\n24b\n105\n105b\n105\n72a\n45c\n77\n77\n77\n17\n17\n36\n26a\n36\n26a\n108\n106\n107\n110\n110a\n105c\n105c\n105b\n77a\n24\n24b\n11\n11a\n76a\n76\n124e\n36a\n53a\n53\n53b\n159f\n159a\n7b\n7\n7c\n7a\n7g\n7h\n7j\n156a\n65b\n45b\n6\n20\n501\n511\n510\n508\n506\n505\n509\n17d\n17d\n17d\n17b",
+      "source_file": "Pump_NK80-250_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "NK80-250",
+      "equipment_aliases": [
+        "NK80-250",
+        "NK 80-250",
+        "NK 80-250/270",
+        "NK 80-250/270 AA2F2AESBQQENW3",
+        "98476530",
+        "11 kW pump",
+        "1475 rpm pump",
+        "MG160MA pump"
+      ],
+      "equipment_type": "pump",
+      "page_numbers": [
+        11
+      ],
+      "keywords": [
+        "NK80-250",
+        "Overview & Product Description"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "nk80-250_spares_01",
+      "title": "Grundfos NK 80-250/270 Centrifugal Pump Datasheet",
+      "section": "Spare Parts: Spare Parts Summary; Kit, Bearing; Kit, Bearing bracket; Kit, Coupling",
+      "content": "Spare Parts for NK80-250 (Grundfos NK 80-250/270 Centrifugal Pump Datasheet):\n- Spare Parts Summary: Spare parts NK 80-250/270, Product No. 98476530\n- Kit, Bearing: 96579599 | 1 | pcs | 53 | Ball bearing | 1 | pcs | 54a | O-ring | Diameter: 89,5 | 1 | pcs | Material type: EPDM | Thickness: 3 | 54a | O-ring | Diameter: 89,5 | 1 | pcs | Material type: EPDM | Thickness: 3 | 54 | Ball bearing | 1 | pcs | 156a | Bearing cover | 2 | pcs | 159f | Retaining ring | 2 | pcs | 159a | V-ring | 2 | pcs\n- Kit, Bearing bracket: 95131794 | 1 | pcs | 7k | Hex socket head cap screw | Length (mm): 10 | 4 | pcs | Thread: M6 | 36a | Nut | Thread: M10 | 6 | pcs | 76a | Rivet | 2 | pcs | 86 | Bearing bracket | 1 | pcs | 124e | Shaft guard | 1 | pcs | 124d | Pan head screw | 4 | pcs | 124c | Shaft guard | 1 | pcs\n- Kit, Coupling: 96579802 | 1 | pcs | - | 8 | Coupling cpl. | 1 | pcs | 89s | Spacer ring | 1 | pcs | 89r | Spacer sleeve | 1 | pcs | 89o | Coupling part spacer side | 1 | pcs | 89b | Socket set screw | Length (mm): 8 | 1 | pcs | Thread: M6 | 89.p | Coupling female | 1 | pcs | 89.d | Hex socket head cap screw | Length (mm): 16 | 6 | pcs | Thread: M6 | 89 | Rubber blocks for coupling | 6 | pcs | 11a | Parallel key | 1 | pcs",
+      "source_file": "Pump_NK80-250_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "NK80-250",
+      "equipment_aliases": [
+        "NK80-250",
+        "NK 80-250",
+        "NK 80-250/270",
+        "NK 80-250/270 AA2F2AESBQQENW3",
+        "98476530",
+        "11 kW pump",
+        "1475 rpm pump",
+        "MG160MA pump"
+      ],
+      "equipment_type": "pump",
+      "page_numbers": [
+        12
+      ],
+      "keywords": [
+        "spare parts",
+        "kit",
+        "NK80-250",
+        "98476530",
+        "96579599",
+        "95131794",
+        "96579802",
+        "EPDM"
+      ],
+      "metadata": {
+        "kit_names": [
+          "Spare Parts Summary",
+          "Kit, Bearing",
+          "Kit, Bearing bracket",
+          "Kit, Coupling"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nk80-250_spares_02",
+      "title": "Grundfos NK 80-250/270 Centrifugal Pump Datasheet",
+      "section": "Spare Parts: Kit, Coupling guard; Kit, Cover; Kit, Foot for bearing bracket",
+      "content": "Spare Parts for NK80-250 (Grundfos NK 80-250/270 Centrifugal Pump Datasheet):\n- Kit, Coupling guard: 98078801 | 1 | pcs | 7n | Retainer for coupling guard | 1 | pcs | 7k | Hex socket head cap screw | Length (mm): 10 | 4 | pcs | Thread: M6 | - | 7 | Coupling guard cpl. | 1 | pcs | 7e | Hex socket head cap screw | 3 | pcs | 7c | Spacer f/coupling guard | 1 | pcs | 7 | Coupling guard cpl. | 1 | pcs | 94 | Lock nut | Thread: M6 | 2 | pcs\n- Kit, Cover: 95131790 | 1 | pcs | 18 | Plug | 1 | pcs | 36 | Hex nut | Thread: M12 | 10 | pcs | 36 | Nut | Thread: M10 | 8 | pcs | 77 | Cover f/mech. seal | 1 | pcs\n- Kit, Foot for bearing bracket: 96909170 | 1 | pcs | 36 | Hex nut | Thread: M12 | 2 | pcs | 66 | Washer | 2 | pcs | 90e | Hex head screw | Length (mm): 25 | 1 | pcs | Thread: M12 | 90d | Hex head bolt | Length (mm): 110 | 2 | pcs | Thread: M12 | 90d | Hex head bolt | Length (mm): 90 | 2 | pcs | Thread: M12 | 90d | Hex head bolt | Length (mm): 65 | 2 | pcs | Thread: M12 | 90d | Hex head bolt | Length (mm): 55 | 2 | pcs | Thread: M12 | 90d | Hex head screw | Length (mm): 35MM | 2 | pcs | Thread: M12 | 90d | Hex head screw | Length (mm): 40 | 2 | pcs | Thread: M12 | 90d | Hex head screw | Length (mm): 30 | 2 | pcs | Thread: M12 | 90c | Foot | 1 | pcs",
+      "source_file": "Pump_NK80-250_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "NK80-250",
+      "equipment_aliases": [
+        "NK80-250",
+        "NK 80-250",
+        "NK 80-250/270",
+        "NK 80-250/270 AA2F2AESBQQENW3",
+        "98476530",
+        "11 kW pump",
+        "1475 rpm pump",
+        "MG160MA pump"
+      ],
+      "equipment_type": "pump",
+      "page_numbers": [
+        12,
+        13
+      ],
+      "keywords": [
+        "spare parts",
+        "kit",
+        "NK80-250",
+        "98078801",
+        "95131790",
+        "96909170"
+      ],
+      "metadata": {
+        "kit_names": [
+          "Kit, Coupling guard",
+          "Kit, Cover",
+          "Kit, Foot for bearing bracket"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nk80-250_spares_03",
+      "title": "Grundfos NK 80-250/270 Centrifugal Pump Datasheet",
+      "section": "Spare Parts: Kit, Foot for coupling guard; Kit, Nut; Kit, Pump housing; Kit, Rubber blocks f. coupling",
+      "content": "Spare Parts for NK80-250 (Grundfos NK 80-250/270 Centrifugal Pump Datasheet):\n- Kit, Foot for coupling guard: 96848478 | 1 | pcs | 7h | Hex head screw | Length (mm): 16 | 2 | pcs | Thread: M8 | - | 7d | Foot cpl. | 1 | pcs | 7l | Support f/coupling guard foot | 1 | pcs | 7h | Hex socket head cap screw | 2 | pcs | 7d | Foot for coupling guard | 1 | pcs | 66 | Washer | 2 | pcs\n- Kit, Nut: 96939130 | 1 | pcs | 11 | Parallel key | 1 | pcs | - | 36 | Nut | 1 | pcs | 66a | Spring lock washer | 1 | pcs | 66 | Washer | 1 | pcs | 67 | Nut | Thread: M18 | 1 | pcs\n- Kit, Pump housing: 95131731 | 1 | pcs | - | 6 | Pump housing | 1 | pcs | 26 | Staybolt | Length (mm): 40 | 10 | pcs | Thread: M12 | 45 | Wear ring | 1 | pcs | 20 | Plug | 2 | pcs | 36 | Hex nut | Thread: M12 | 10 | pcs\n- Kit, Rubber blocks f. coupling: 96480016 | 1 | pcs | 89 | Rubber blocks for coupling | 6 | pcs",
+      "source_file": "Pump_NK80-250_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "NK80-250",
+      "equipment_aliases": [
+        "NK80-250",
+        "NK 80-250",
+        "NK 80-250/270",
+        "NK 80-250/270 AA2F2AESBQQENW3",
+        "98476530",
+        "11 kW pump",
+        "1475 rpm pump",
+        "MG160MA pump"
+      ],
+      "equipment_type": "pump",
+      "page_numbers": [
+        13
+      ],
+      "keywords": [
+        "spare parts",
+        "kit",
+        "NK80-250",
+        "96848478",
+        "96939130",
+        "95131731",
+        "96480016"
+      ],
+      "metadata": {
+        "kit_names": [
+          "Kit, Foot for coupling guard",
+          "Kit, Nut",
+          "Kit, Pump housing",
+          "Kit, Rubber blocks f. coupling"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nk80-250_spares_04",
+      "title": "Grundfos NK 80-250/270 Centrifugal Pump Datasheet",
+      "section": "Spare Parts: Kit, Shaft; Kit, Shaft cover; Spare, Wear ring; Spare, Wear ring",
+      "content": "Spare Parts for NK80-250 (Grundfos NK 80-250/270 Centrifugal Pump Datasheet):\n- Kit, Shaft: 96039655 | 1 | pcs | 11a | Parallel key | 1 | pcs | 11 | Parallel key | 1 | pcs | 51 | Shaft | 1 | pcs | 66a | Spring lock washer | 1 | pcs | 66 | Washer | 1 | pcs | 67 | Nut | Thread: M18 | 1 | pcs\n- Kit, Shaft cover: 96809957 | 1 | pcs | 124e | Shaft guard | 1 | pcs | 124d | Pan head screw | 4 | pcs | 124c | Shaft guard | 1 | pcs\n- Spare, Wear ring: 96797626 | 1 | pcs | 45 | Wear ring | 1 | pcs\n- Spare, Wear ring: 96797628 | 1 | pcs | 45 | Wear ring | 1 | pcs | - | V-ring | 96871238 | 1 | pcs | 159a | V-ring | 2 | pcs | - | Motor | 1 | pcs | 156",
+      "source_file": "Pump_NK80-250_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "NK80-250",
+      "equipment_aliases": [
+        "NK80-250",
+        "NK 80-250",
+        "NK 80-250/270",
+        "NK 80-250/270 AA2F2AESBQQENW3",
+        "98476530",
+        "11 kW pump",
+        "1475 rpm pump",
+        "MG160MA pump"
+      ],
+      "equipment_type": "pump",
+      "page_numbers": [
+        13
+      ],
+      "keywords": [
+        "spare parts",
+        "kit",
+        "NK80-250",
+        "96039655",
+        "96809957",
+        "96797626",
+        "96797628",
+        "96871238"
+      ],
+      "metadata": {
+        "kit_names": [
+          "Kit, Shaft",
+          "Kit, Shaft cover",
+          "Spare, Wear ring",
+          "Spare, Wear ring"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nk80-250_spares_05",
+      "title": "Grundfos NK 80-250/270 Centrifugal Pump Datasheet",
+      "section": "Spare Parts: Spare, Motor fan; Spare, Motor fan cover; Spare, Terminal board; Spare, Terminal box",
+      "content": "Spare Parts for NK80-250 (Grundfos NK 80-250/270 Centrifugal Pump Datasheet):\n- Spare, Motor fan: 98507837 | 1 | pcs | 151\n- Spare, Motor fan cover: 98507838 | 1 | pcs | 176\n- Spare, Terminal board: 98505488 | 1 | pcs | 164a\n- Spare, Terminal box: 98505713 | 1 | pcs | 7k | Bulk, Hex socket head cap screw (20 PC) | Length (mm): 10 | 97506946 | 4 | pcs | Thread: M6 | 28 | Bulk, Hex head screw (10 PC) | 92884780 | 4 | pcs | 28 | Hex head screw | Length (mm): 25 | 99522923 | 1 | pcs | Thread: M12 | 36 | Bulk, Hex nut (20 PC) | Thread: M12 | 96620479 | 10 | pcs | 36 | Bulk, Nut (20 PC) | Thread: M10 | 96620484 | 8 | pcs | 36 | Nut | Thread: M10 | 92766626 | 8 | pcs | 49",
+      "source_file": "Pump_NK80-250_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "NK80-250",
+      "equipment_aliases": [
+        "NK80-250",
+        "NK 80-250",
+        "NK 80-250/270",
+        "NK 80-250/270 AA2F2AESBQQENW3",
+        "98476530",
+        "11 kW pump",
+        "1475 rpm pump",
+        "MG160MA pump"
+      ],
+      "equipment_type": "pump",
+      "page_numbers": [
+        13,
+        14
+      ],
+      "keywords": [
+        "spare parts",
+        "kit",
+        "NK80-250",
+        "98507837",
+        "98507838",
+        "98505488",
+        "98505713",
+        "97506946",
+        "92884780",
+        "99522923",
+        "96620479",
+        "96620484",
+        "92766626"
+      ],
+      "metadata": {
+        "kit_names": [
+          "Spare, Motor fan",
+          "Spare, Motor fan cover",
+          "Spare, Terminal board",
+          "Spare, Terminal box"
+        ]
+      }
+    },
+    {
+      "chunk_id": "nk80-250_spares_06",
+      "title": "Grundfos NK 80-250/270 Centrifugal Pump Datasheet",
+      "section": "Spare Parts: Impeller",
+      "content": "Spare Parts for NK80-250 (Grundfos NK 80-250/270 Centrifugal Pump Datasheet):\n- Impeller: 96591299 | 1 | pcs | 67 | Bulk, Nut (5 PC) | Thread: M18 | 92526535 | 1 | pcs | 72a | Bulk, O-ring (5 PC) | Diameter: 278,99 | 92547634 | 1 | pcs | Material type: EPDM | Thickness: 3,53 | 72a | Bulk, O-ring (5 PC) | Diameter: 278,99 | 92526510 | 1 | pcs | Material type: EPDM | Thickness: 3,53 | 72a | Bulk, O-ring (10 PC) | Diameter: 278,99 | 97511839 | 1 | pcs | Material type: EPDM | Thickness: 3,53 | 72a | O-ring | Diameter: 278,99 | 97757673 | 1 | pcs | Material type: EPDM | Thickness: 3,53 | 77a | Bulk, Pan head screw (20 PC) | 99266550 | 4 | pcs | 105b | Spacer | 96591277 | 1 | pcs | 105 | Bulk, Shaft seal (5 PC) | 92514302 | 1 | pcs | 105 | Shaft seal | 98434906 | 1 | pcs | 109 | Bulk, O-ring (10 PC) | Diameter: 89,5 | 97511809 | 2 | pcs | Material type: EPDM | Thickness: 3 | 154 | Bulk, Ball bearing (5 PC) | 98638919 | 2 | pcs | 156a | Bulk, Bearing cover (10 PC) | 97506937 | 2 | pcs",
+      "source_file": "Pump_NK80-250_datasheet.pdf",
+      "doc_type": "oem_datasheet",
+      "equipment_id": "NK80-250",
+      "equipment_aliases": [
+        "NK80-250",
+        "NK 80-250",
+        "NK 80-250/270",
+        "NK 80-250/270 AA2F2AESBQQENW3",
+        "98476530",
+        "11 kW pump",
+        "1475 rpm pump",
+        "MG160MA pump"
+      ],
+      "equipment_type": "pump",
+      "page_numbers": [
+        14
+      ],
+      "keywords": [
+        "spare parts",
+        "kit",
+        "NK80-250",
+        "96591299",
+        "92526535",
+        "92547634",
+        "92526510",
+        "97511839",
+        "97757673",
+        "99266550",
+        "96591277",
+        "92514302",
+        "98434906",
+        "97511809",
+        "98638919",
+        "97506937",
+        "EPDM"
+      ],
+      "metadata": {
+        "kit_names": [
+          "Impeller"
+        ]
+      }
+    },
+    {
+      "chunk_id": "iso_20816_fault_diagnostics_02",
+      "title": "ISO 20816-3 Vibration Severity Standards and Industrial Fault Diagnostic Reference",
+      "section": "ISO 20816-3 Vibration Severity Zones (Industrial Machines > 15 kW and Pumps)",
+      "content": "ISO 20816-3 Vibration Severity Zones (Industrial Machines > 15 kW and Pumps)\nISO 20816-3 evaluates broadband vibration velocity RMS (mm/s, typically 10 Hz to 1000 Hz) for industrial rotating machinery with rated power above 15 kW (and applicable industrial motor-pump sets operating between 120 rpm and 15,000 rpm).",
+      "source_file": "iso_20816_fault_diagnostics.md",
+      "doc_type": "standard_reference",
+      "equipment_id": "general",
+      "equipment_aliases": [],
+      "equipment_type": "general",
+      "page_numbers": [],
+      "keywords": [
+        "ISO 20816-3 Vibration Severity Zones (Industrial Machines > 15 kW and Pumps)",
+        "ISO 20816-3"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "iso_20816_fault_diagnostics_03",
+      "title": "ISO 20816-3 Vibration Severity Standards and Industrial Fault Diagnostic Reference",
+      "section": "ISO 20816-3 Vibration Severity Zones (Industrial Machines > 15 kW and Pumps) > Group 2: Medium-Sized Machines (15 kW to 300 kW, e.g., 22 kW MG180MB / NK80-160 and 11-15 kW Motor-Pump Skids)",
+      "content": "ISO 20816-3 Vibration Severity Zones (Industrial Machines > 15 kW and Pumps) > Group 2: Medium-Sized Machines (15 kW to 300 kW, e.g., 22 kW MG180MB / NK80-160 and 11-15 kW Motor-Pump Skids)\n- **Rigid Foundation** (natural frequency above main excitation frequency):\n  - **Zone A (Newly commissioned / Excellent)**: <= 1.4 mm/s RMS. Machine operates within normal healthy baseline.\n  - **Zone B (Satisfactory / Acceptable for unrestricted long-term operation)**: > 1.4 to 2.8 mm/s RMS. Continue normal operation; monitor trend if rising above machine's learned healthy band.\n  - **Zone C (Unsatisfactory / Alert — Restricted operation)**: > 2.8 to 4.5 mm/s RMS. Acceptable only for limited periods until remedial maintenance is scheduled. Plan corrective intervention at next scheduled stop.\n  - **Zone D (Unacceptable / Danger — Damage likely)**: > 4.5 mm/s RMS. Vibration severity is sufficient to cause imminent mechanical damage. Reduce load or schedule immediate shutdown and inspection.\n- **Flexible Foundation**:\n  - **Zone A**: <= 2.3 mm/s RMS.\n  - **Zone B**: > 2.3 to 4.5 mm/s RMS.\n  - **Zone C**: > 4.5 to 7.1 mm/s RMS.\n  - **Zone D**: > 7.1 mm/s RMS.",
+      "source_file": "iso_20816_fault_diagnostics.md",
+      "doc_type": "standard_reference",
+      "equipment_id": "general",
+      "equipment_aliases": [],
+      "equipment_type": "pump",
+      "page_numbers": [],
+      "keywords": [
+        "ISO 20816-3 Vibration Severity Zones (Industrial Machines > 15 kW and Pumps) > Group 2: Medium-Sized Machines (15 kW to 300 kW, e.g., 22 kW MG180MB / NK80-160 and 11-15 kW Motor-Pump Skids)",
+        "MG180MB",
+        "NK80-160",
+        "ISO 20816-3"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "iso_20816_fault_diagnostics_04",
+      "title": "ISO 20816-3 Vibration Severity Standards and Industrial Fault Diagnostic Reference",
+      "section": "ISO 20816-3 Vibration Severity Zones (Industrial Machines > 15 kW and Pumps) > Group 4: Centrifugal, Mixed-Flow, and Axial Pumps (> 15 kW with Separate Driver, e.g., Grundfos NK Base-Frame Mounted Motor-Pump Sets)",
+      "content": "ISO 20816-3 Vibration Severity Zones (Industrial Machines > 15 kW and Pumps) > Group 4: Centrifugal, Mixed-Flow, and Axial Pumps (> 15 kW with Separate Driver, e.g., Grundfos NK Base-Frame Mounted Motor-Pump Sets)\n- **Rigid Foundation**:\n  - **Zone A**: <= 2.3 mm/s RMS (healthy commissioning baseline).\n  - **Zone B**: > 2.3 to 4.5 mm/s RMS (acceptable long-term; watch if trend exceeds learned normal behaviour band).\n  - **Zone C**: > 4.5 to 7.1 mm/s RMS (unsatisfactory; plan maintenance soon).\n  - **Zone D**: > 7.1 mm/s RMS (unacceptable; risk of seal, bearing, or impeller failure — immediate action required).",
+      "source_file": "iso_20816_fault_diagnostics.md",
+      "doc_type": "standard_reference",
+      "equipment_id": "general",
+      "equipment_aliases": [],
+      "equipment_type": "general",
+      "page_numbers": [],
+      "keywords": [
+        "ISO 20816-3 Vibration Severity Zones (Industrial Machines > 15 kW and Pumps) > Group 4: Centrifugal, Mixed-Flow, and Axial Pumps (> 15 kW with Separate Driver, e.g., Grundfos NK Base-Frame Mounted Motor-Pump Sets)",
+        "ISO 20816-3"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "iso_20816_fault_diagnostics_05",
+      "title": "ISO 20816-3 Vibration Severity Standards and Industrial Fault Diagnostic Reference",
+      "section": "ISO 20816-3 Vibration Severity Zones (Industrial Machines > 15 kW and Pumps) > IEC 60034-14 Factory No-Load Motor Vibration Limits (Grundfos MG160MA and MG180MB)",
+      "content": "ISO 20816-3 Vibration Severity Zones (Industrial Machines > 15 kW and Pumps) > IEC 60034-14 Factory No-Load Motor Vibration Limits (Grundfos MG160MA and MG180MB)\nFor AC motors with shaft height frame size `132 < H <= 280 mm` (covers both Frame 160MA and Frame 180MB):\n- Grade A (standard): Free suspension <= 2.2 mm/s RMS; Rigid mounting <= 1.1 mm/s RMS.\n- Grade B (special low-vibration): Free suspension <= 1.8 mm/s RMS; Rigid mounting <= 0.9 mm/s RMS.\n- Factory test baselines from OEM datasheets: MG160MA (11 kW, 4-pole, 1470 rpm) measured 0.20 to 0.60 mm/s RMS free suspension; MG180MB (22 kW, 2-pole, 2950 rpm) measured 0.70 to 1.40 mm/s RMS free suspension.",
+      "source_file": "iso_20816_fault_diagnostics.md",
+      "doc_type": "standard_reference",
+      "equipment_id": "general",
+      "equipment_aliases": [],
+      "equipment_type": "motor",
+      "page_numbers": [],
+      "keywords": [
+        "ISO 20816-3 Vibration Severity Zones (Industrial Machines > 15 kW and Pumps) > IEC 60034-14 Factory No-Load Motor Vibration Limits (Grundfos MG160MA and MG180MB)",
+        "MG160MA",
+        "MG180MB",
+        "ISO 20816-3",
+        "IEC 60034-14"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "iso_20816_fault_diagnostics_06",
+      "title": "ISO 20816-3 Vibration Severity Standards and Industrial Fault Diagnostic Reference",
+      "section": "Mapping ML Model Severity Levels (0 to 6) to Engineering Urgency",
+      "content": "Mapping ML Model Severity Levels (0 to 6) to Engineering Urgency\nThe ML diagnostic pipeline (aligned with NLN-EMP 1-to-6 fault severity grading and OCP Behaviour Analytics) classifies machine health into standardized severity tiers:\n- **Severity 0 (Healthy / Normal)**: No fault detected. Behaviour state Normal (`HI >= 85`, ISO Zone A/B within learned normal band). Action: routine automated monitoring.\n- **Severity 1 (Incipient / Very Low)**: Early micro-defect or initial behaviour drift (`Watch` state, `HI 75-85`). Action: increase sampling/trend scrutiny, log watch item, no immediate stop required.\n- **Severity 2 (Mild / Low)**: Confirmed early fault signature (`HI 65-75`, ISO Zone B). Action: inspect at next routine PM window (within 2-4 weeks), check lubrication and visual condition.\n- **Severity 3 (Moderate)**: Clear fault progression (`HI 50-65`, ISO Zone B high / Zone C low). Action: schedule planned maintenance intervention within 1-2 weeks, prepare OEM spare parts kit.\n- **Severity 4 (Significant / High)**: Advanced fault (`HI 35-50`, ISO Zone C). Action: prioritize repair within days, restrict peak load/speed if possible, verify temperature and oil/grease condition.\n- **Severity 5 (Severe)**: Critical degradation (`HI 20-35`, ISO Zone C high / Zone D). Action: urgent shutdown planning within 24-48 hours to prevent secondary damage to shaft, casing, or windings.\n- **Severity 6 (Critical / Imminent Failure)**: Extreme fault (`HI < 20`, ISO Zone D > 7.1 mm/s or rapid runaway trend). Action: immediate controlled shutdown and lockout-tagout; do not restart until full mechanical/electrical overhaul.",
+      "source_file": "iso_20816_fault_diagnostics.md",
+      "doc_type": "standard_reference",
+      "equipment_id": "general",
+      "equipment_aliases": [],
+      "equipment_type": "system",
+      "page_numbers": [],
+      "keywords": [
+        "Mapping ML Model Severity Levels (0 to 6) to Engineering Urgency"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "iso_20816_fault_diagnostics_08",
+      "title": "ISO 20816-3 Vibration Severity Standards and Industrial Fault Diagnostic Reference",
+      "section": "Mechanical, Hydraulic, and Electrical Fault Diagnostic Playbook > Misalignment (Shaft / Motor-Pump Coupling Misalignment)",
+      "content": "Mechanical, Hydraulic, and Electrical Fault Diagnostic Playbook > Misalignment (Shaft / Motor-Pump Coupling Misalignment)\n- **Vibration Signature**: Elevated 2X shaft running speed (2X often exceeds 1X at motor DE and pump DE), high axial vibration on both motor and pump sides (often 180-degree phase shift across the coupling), elevated 1X and 3X harmonics. Envelope acceleration remains normal unless secondary bearing wear has developed.\n- **Physics Check**: For 4-pole 1470 rpm unit (MG160MA / NK80-250), 1X = 24.5 Hz, 2X = 49.0 Hz. For 2-pole 2950 rpm unit (MG180MB / NK80-160), 1X = 49.2 Hz, 2X = 98.3 Hz.\n- **Recommended Engineering Action**: Perform laser shaft alignment check between motor and pump across the flexible spacer coupling; inspect coupling rubber blocks / spacer sleeve for wear or dust; check baseframe mounting bolts and thermal growth; verify pipe strain on DN 100 suction and DN 80 discharge flanges.",
+      "source_file": "iso_20816_fault_diagnostics.md",
+      "doc_type": "standard_reference",
+      "equipment_id": "general",
+      "equipment_aliases": [],
+      "equipment_type": "general",
+      "page_numbers": [],
+      "keywords": [
+        "Mechanical, Hydraulic, and Electrical Fault Diagnostic Playbook > Misalignment (Shaft / Motor-Pump Coupling Misalignment)",
+        "MG160MA",
+        "MG180MB",
+        "NK80-250",
+        "NK80-160",
+        "SiC",
+        "DN 100",
+        "DN 80"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "iso_20816_fault_diagnostics_09",
+      "title": "ISO 20816-3 Vibration Severity Standards and Industrial Fault Diagnostic Reference",
+      "section": "Mechanical, Hydraulic, and Electrical Fault Diagnostic Playbook > Unbalance (Rotor or Impeller Mass Unbalance)",
+      "content": "Mechanical, Hydraulic, and Electrical Fault Diagnostic Playbook > Unbalance (Rotor or Impeller Mass Unbalance)\n- **Vibration Signature**: Dominant radial vibration at 1X shaft running speed (typically > 80% of overall energy), low axial vibration relative to radial, clean sinusoidal waveform, 90-degree phase shift between horizontal and vertical radial sensors.\n- **Common Causes**: Impeller erosion/clogging/buildup, missing balance weight, bent shaft, coupling asymmetry.\n- **Recommended Engineering Action**: Inspect pump impeller for fouling, debris, or uneven wear; check motor cooling fan (D215 mm) for buildup or broken blades; perform in-situ dynamic balancing or impeller replacement if damaged.",
+      "source_file": "iso_20816_fault_diagnostics.md",
+      "doc_type": "standard_reference",
+      "equipment_id": "general",
+      "equipment_aliases": [],
+      "equipment_type": "pump",
+      "page_numbers": [],
+      "keywords": [
+        "Mechanical, Hydraulic, and Electrical Fault Diagnostic Playbook > Unbalance (Rotor or Impeller Mass Unbalance)"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "iso_20816_fault_diagnostics_10",
+      "title": "ISO 20816-3 Vibration Severity Standards and Industrial Fault Diagnostic Reference",
+      "section": "Mechanical, Hydraulic, and Electrical Fault Diagnostic Playbook > Bearing Faults (Inner Race, Outer Race, Ball/Roller, Cage, Grease Contamination)",
+      "content": "Mechanical, Hydraulic, and Electrical Fault Diagnostic Playbook > Bearing Faults (Inner Race, Outer Race, Ball/Roller, Cage, Grease Contamination)\n- **Vibration Signature**: High-frequency impacting in envelope demodulation spectrum (`gE`) and elevated kurtosis/crest factor prior to velocity RMS rise. Characteristic defect frequencies:\n  - BPFO (Ball Pass Frequency Outer race): stationary load-zone impacts, harmonics of BPFO.\n  - BPFI (Ball Pass Frequency Inner race): BPFI harmonics modulated with 1X sidebands.\n  - BSF (Ball Spin Frequency) and FTF (Fundamental Train / Cage Frequency).\n  - **Grease Contamination / Lubrication Starvation**: Broadband high-frequency noise floor elevation (1 kHz to 10+ kHz), rising bearing temperature, erratic friction spikes before discrete BPFO/BPFI peaks lock in.\n- **OEM Bearing Reference**:\n  - Motor MG160MA (11 kW): DE and NDE bearings `6309.Z.C4`, lubricant `UNIREX N3`, 13 g, relubrication every 14,000 h at 40 C (3,500 h at 60 C). Spare bearing kit: `96796674`.\n  - Motor MG180MB (22 kW): DE and NDE bearings `6310.Z.C4`, lubricant `UNIREX N3`, 15 g, relubrication every 8,000 h.\n  - Pump NK80-250: Pump bearing kit `96579599` (includes ball bearings pos 53/54, EPDM O-rings, V-rings).\n  - Pump NK80-160: Pump bearing kit `96579598` (includes ball bearings pos 53/54, EPDM O-rings, V-rings).\n- **Recommended Engineering Action**: For grease contamination at Severity 1-2, flush/regrease with UNIREX N3 per OEM quantity and check V-ring/seal integrity; for confirmed race/ball spalling (Severity >= 3), schedule bearing kit replacement using the NK back pull-out design (remove spacer coupling, bearing bracket bolts, and bracket without disturbing pipework).",
+      "source_file": "iso_20816_fault_diagnostics.md",
+      "doc_type": "standard_reference",
+      "equipment_id": "general",
+      "equipment_aliases": [],
+      "equipment_type": "general",
+      "page_numbers": [],
+      "keywords": [
+        "Mechanical, Hydraulic, and Electrical Fault Diagnostic Playbook > Bearing Faults (Inner Race, Outer Race, Ball/Roller, Cage, Grease Contamination)",
+        "MG160MA",
+        "MG180MB",
+        "NK80-250",
+        "NK80-160",
+        "96796674",
+        "96579599",
+        "96579598",
+        "6309.Z.C4",
+        "6310.Z.C4",
+        "UNIREX N3",
+        "EPDM",
+        "BPFO",
+        "BPFI",
+        "BSF",
+        "FTF"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "iso_20816_fault_diagnostics_11",
+      "title": "ISO 20816-3 Vibration Severity Standards and Industrial Fault Diagnostic Reference",
+      "section": "Mechanical, Hydraulic, and Electrical Fault Diagnostic Playbook > Loose Foot and Soft Foot (Mechanical Looseness)",
+      "content": "Mechanical, Hydraulic, and Electrical Fault Diagnostic Playbook > Loose Foot and Soft Foot (Mechanical Looseness)\n- **Vibration Signature**: Multiple shaft-speed harmonics (1X, 2X, 3X, 4X, ... up to 10X) and sometimes 0.5X sub-harmonics; directional vibration amplification on the loose corner; high sensitivity to bolt torque changes. Soft foot twists the motor frame, often mimicking misalignment or causing elevated 2X line frequency (100 Hz) due to air-gap distortion.\n- **Recommended Engineering Action**: Inspect and torque-check all motor foot bolts, bearing bracket support foot bolts, and ISO 3661 steel baseframe anchor bolts; perform feeler-gauge soft-foot check and shim appropriately; verify shaft alignment after correcting soft foot.",
+      "source_file": "iso_20816_fault_diagnostics.md",
+      "doc_type": "standard_reference",
+      "equipment_id": "general",
+      "equipment_aliases": [],
+      "equipment_type": "general",
+      "page_numbers": [],
+      "keywords": [
+        "Mechanical, Hydraulic, and Electrical Fault Diagnostic Playbook > Loose Foot and Soft Foot (Mechanical Looseness)",
+        "ISO 3661"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "iso_20816_fault_diagnostics_12",
+      "title": "ISO 20816-3 Vibration Severity Standards and Industrial Fault Diagnostic Reference",
+      "section": "Mechanical, Hydraulic, and Electrical Fault Diagnostic Playbook > Coupling Wear",
+      "content": "Mechanical, Hydraulic, and Electrical Fault Diagnostic Playbook > Coupling Wear\n- **Vibration Signature**: Elevated 1X, 2X, and 3X harmonics with fluctuating amplitude under load changes, axial vibration spikes, and audible knocking during start/stop transients.\n- **OEM Spare Parts**: Grundfos flexible spacer coupling uses 6 rubber blocks (pos 89), spacer sleeve, and parallel key. NK80-250 Coupling Kit: `96579802`; NK80-160 Coupling Kit: `96579755`.\n- **Recommended Engineering Action**: Stop pump, remove coupling guard, inspect elastomeric rubber blocks for cracking, compression set, or elastomer debris; replace worn coupling kit and verify shaft-to-shaft gap and alignment.",
+      "source_file": "iso_20816_fault_diagnostics.md",
+      "doc_type": "standard_reference",
+      "equipment_id": "general",
+      "equipment_aliases": [],
+      "equipment_type": "general",
+      "page_numbers": [],
+      "keywords": [
+        "Mechanical, Hydraulic, and Electrical Fault Diagnostic Playbook > Coupling Wear",
+        "NK80-250",
+        "NK80-160",
+        "96579802",
+        "96579755"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "iso_20816_fault_diagnostics_13",
+      "title": "ISO 20816-3 Vibration Severity Standards and Industrial Fault Diagnostic Reference",
+      "section": "Mechanical, Hydraulic, and Electrical Fault Diagnostic Playbook > Cavitation (Hydraulic Pump Fault)",
+      "content": "Mechanical, Hydraulic, and Electrical Fault Diagnostic Playbook > Cavitation (Hydraulic Pump Fault)\n- **Vibration Signature**: High-frequency random broadband noise (typically 1 kHz to 10 kHz), crackling/gravel sound, fluctuating discharge pressure and flow, elevated energy around Vane Pass Frequency (VPF = number of impeller vanes x shaft RPM / 60) with broadband sideband skirt.\n- **Common Causes**: Insufficient Net Positive Suction Head Available (NPSHa < NPSHr), partially closed suction valve, clogged suction strainer, air ingress at suction flange (DN 100) or shaft seal (`BQQE` SiC/SiC EPDM), excessive flow beyond Best Efficiency Point (BEP), high liquid temperature.\n- **Recommended Engineering Action**: Verify suction tank level, suction line pressure, and NPSH margin; open suction valve fully and clean strainer; check operating point against NK80-250 / NK80-160 Q-H curve (NK80-250 rated 120.3 m3/h at 23.28 m head); throttle discharge slightly if running far right of BEP; inspect BQQE mechanical seal for air leakage.",
+      "source_file": "iso_20816_fault_diagnostics.md",
+      "doc_type": "standard_reference",
+      "equipment_id": "general",
+      "equipment_aliases": [],
+      "equipment_type": "pump",
+      "page_numbers": [],
+      "keywords": [
+        "Mechanical, Hydraulic, and Electrical Fault Diagnostic Playbook > Cavitation (Hydraulic Pump Fault)",
+        "NK80-250",
+        "NK80-160",
+        "BQQE",
+        "EPDM",
+        "SiC",
+        "DN 100",
+        "VPF"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "iso_20816_fault_diagnostics_14",
+      "title": "ISO 20816-3 Vibration Severity Standards and Industrial Fault Diagnostic Reference",
+      "section": "Mechanical, Hydraulic, and Electrical Fault Diagnostic Playbook > Impeller Damage (Hydraulic / Mechanical Pump Fault)",
+      "content": "Mechanical, Hydraulic, and Electrical Fault Diagnostic Playbook > Impeller Damage (Hydraulic / Mechanical Pump Fault)\n- **Vibration Signature**: Prominent Vane Pass Frequency (VPF) peak and 2xVPF harmonics, often accompanied by elevated 1X radial vibration (mass unbalance from eroded/broken vane) and hydraulic head/flow drop at constant speed and motor current change.\n- **OEM Reference**: Cast-iron impeller (EN-GJL-200 / ASTM class 30), brass wear ring. NK80-250 nominal diameter 250 mm (actual 270 mm); NK80-160 actual diameter 167 mm.\n- **Recommended Engineering Action**: Compare measured head/flow/power against OEM pump curve; pull bearing bracket and impeller assembly via back pull-out design; inspect impeller vanes and brass wear ring clearances for cavitation pitting, erosion, or cracking; replace impeller/wear ring if out of tolerance.",
+      "source_file": "iso_20816_fault_diagnostics.md",
+      "doc_type": "standard_reference",
+      "equipment_id": "general",
+      "equipment_aliases": [],
+      "equipment_type": "pump",
+      "page_numbers": [],
+      "keywords": [
+        "Mechanical, Hydraulic, and Electrical Fault Diagnostic Playbook > Impeller Damage (Hydraulic / Mechanical Pump Fault)",
+        "NK80-250",
+        "NK80-160",
+        "VPF"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "iso_20816_fault_diagnostics_15",
+      "title": "ISO 20816-3 Vibration Severity Standards and Industrial Fault Diagnostic Reference",
+      "section": "Mechanical, Hydraulic, and Electrical Fault Diagnostic Playbook > Bent Shaft",
+      "content": "Mechanical, Hydraulic, and Electrical Fault Diagnostic Playbook > Bent Shaft\n- **Vibration Signature**: High 1X and 2X axial vibration (often with 180-degree axial phase difference from one end of the machine to the other) combined with elevated 1X radial vibration. Unlike pure unbalance, axial vibration is prominent.\n- **Recommended Engineering Action**: Measure shaft runout with a dial indicator at coupling hub and shaft extension (stainless steel EN 1.4301 / AISI 304 shaft, 32 mm at coupling for NK80-250); verify thermal distortion vs permanent bend; replace shaft if runout exceeds OEM tolerance.",
+      "source_file": "iso_20816_fault_diagnostics.md",
+      "doc_type": "standard_reference",
+      "equipment_id": "general",
+      "equipment_aliases": [],
+      "equipment_type": "general",
+      "page_numbers": [],
+      "keywords": [
+        "Mechanical, Hydraulic, and Electrical Fault Diagnostic Playbook > Bent Shaft",
+        "NK80-250",
+        "EN 1"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "iso_20816_fault_diagnostics_16",
+      "title": "ISO 20816-3 Vibration Severity Standards and Industrial Fault Diagnostic Reference",
+      "section": "Mechanical, Hydraulic, and Electrical Fault Diagnostic Playbook > Broken Rotor Bar (Electrical Motor Fault)",
+      "content": "Mechanical, Hydraulic, and Electrical Fault Diagnostic Playbook > Broken Rotor Bar (Electrical Motor Fault)\n- **Vibration Signature & MCSA (Motor Current Signature Analysis)**: Sidebands around the 50 Hz supply line frequency at `f_s * (1 +/- 2 * s)` in motor phase current (where `s` is rotor slip, e.g., for 1470 rpm at 1500 rpm sync, `s = 0.02`, pole-pass frequency `2*s*f_s = 2 Hz`, sidebands at 48 Hz and 52 Hz) plus pole-pass sidebands around 1X vibration and 2x line frequency (100 Hz). Severity increases with load and number of broken bars (1 to 4 bars).\n- **Recommended Engineering Action**: Perform loaded MCSA verification (sideband amplitude relative to fundamental in dB); monitor motor current stability and winding PTC temperature (160 C limit); schedule rotor inspection/replacement if sideband amplitude exceeds -45 dB to -35 dB or multiple bars are indicated.",
+      "source_file": "iso_20816_fault_diagnostics.md",
+      "doc_type": "standard_reference",
+      "equipment_id": "general",
+      "equipment_aliases": [],
+      "equipment_type": "motor",
+      "page_numbers": [],
+      "keywords": [
+        "Mechanical, Hydraulic, and Electrical Fault Diagnostic Playbook > Broken Rotor Bar (Electrical Motor Fault)",
+        "PTC",
+        "MCSA"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "iso_20816_fault_diagnostics_17",
+      "title": "ISO 20816-3 Vibration Severity Standards and Industrial Fault Diagnostic Reference",
+      "section": "Mechanical, Hydraulic, and Electrical Fault Diagnostic Playbook > Stator Winding Short (Inter-Turn / Inter-Coil Electrical Fault)",
+      "content": "Mechanical, Hydraulic, and Electrical Fault Diagnostic Playbook > Stator Winding Short (Inter-Turn / Inter-Coil Electrical Fault)\n- **Vibration Signature & Electrical Signature**: Strong 2x line frequency (100 Hz for 50 Hz supply) radial vibration that drops instantaneously upon power cutoff, current phase unbalance across 3 phases, rising stator temperature approaching PTC 160 C threshold, and negative-sequence current increase.\n- **Recommended Engineering Action**: Measure 3-phase current balance and phase-to-phase winding resistance; perform insulation resistance (Megger) and surge comparison testing; verify PTC thermistor trip circuit; de-energize immediately at Severity >= 4 to prevent catastrophic stator burnout.",
+      "source_file": "iso_20816_fault_diagnostics.md",
+      "doc_type": "standard_reference",
+      "equipment_id": "general",
+      "equipment_aliases": [],
+      "equipment_type": "motor",
+      "page_numbers": [],
+      "keywords": [
+        "Mechanical, Hydraulic, and Electrical Fault Diagnostic Playbook > Stator Winding Short (Inter-Turn / Inter-Coil Electrical Fault)",
+        "PTC"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "ocp_system_architecture_02",
+      "title": "OCP Predictive Vibration Monitoring System Architecture",
+      "section": "Overview and Value Proposition",
+      "content": "Overview and Value Proposition\nThe OCP Predictive Maintenance Initiative provides a 100% in-house OCP predictive vibration monitoring solution that catches rotating equipment faults before they stop production. It combines in-house MEMS sensors, a DIN-rail acquisition box, a behaviour analytics platform, and specialist AI diagnostic models paired with an LLM engineering assistant.\n- Estimated economic gain: approximately 1.4 MDH per year for a 20-machine pilot.\n- Hardware cost: approximately 5 kDH per measurement point in-house versus approximately 20 kDH per point for commercial systems (~4x cheaper), with zero third-party software licences.",
+      "source_file": "ocp_system_architecture.md",
+      "doc_type": "system_architecture",
+      "equipment_id": "general",
+      "equipment_aliases": [],
+      "equipment_type": "system",
+      "page_numbers": [],
+      "keywords": [
+        "Overview and Value Proposition"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "ocp_system_architecture_03",
+      "title": "OCP Predictive Vibration Monitoring System Architecture",
+      "section": "Hardware: In-House Vibration Sensor",
+      "content": "Hardware: In-House Vibration Sensor\n- Physical envelope: 31 mm diameter x 23.5 mm height, mounted via a 20 mm diameter magnet (fitted in seconds, no drilling required).\n- Construction: shielded cable (one cable per sensor to the acquisition box), locking JST plug on top of cap, cap with X, Y, Z axis orientation marks so axis directions are always known, accelerometer board on a rigid floor (1 or 3 axes).\n- Sensor bandwidth and detectable faults:\n  - ADXL345 (prototype, 1.6 kHz bandwidth): detects unbalance, misalignment, mechanical looseness, and belt faults (10 Hz to ~1 kHz).\n  - ADXL1005 (target sensor, ~6 kHz on magnet): covers common mechanical and hydraulic faults including unbalance, misalignment, looseness, belts, gear mesh frequency (GMF), and vane pass frequency (VPF).\n  - IEPE / stud-mounted accelerometer (later phase, 10 to 20 kHz bandwidth): extends high-frequency coverage to early bearing wear and high-frequency resonance demodulation.",
+      "source_file": "ocp_system_architecture.md",
+      "doc_type": "system_architecture",
+      "equipment_id": "general",
+      "equipment_aliases": [],
+      "equipment_type": "system",
+      "page_numbers": [],
+      "keywords": [
+        "Hardware: In-House Vibration Sensor",
+        "SiC",
+        "VPF",
+        "GMF",
+        "ADXL1005",
+        "ADXL345",
+        "IEPE"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "ocp_system_architecture_04",
+      "title": "OCP Predictive Vibration Monitoring System Architecture",
+      "section": "Hardware: Acquisition Box",
+      "content": "Hardware: Acquisition Box\n- Channels: 12 channels per box (4 sensor inputs x 1 or 3 axes each).\n- Core hardware: ESP32-S3 / STM32 microcontroller with local memory buffering if the plant network goes offline.\n- Enclosure and mounting: 110 x 70 x 32 mm, clips directly onto a DIN rail inside the electrical cabinet.\n- Power and connectivity: 24 V DC terminal (standard cabinet supply), wired Ethernet RJ45 to the plant network, status LEDs for power, network, and measuring.\n- Installation workflow (4 steps, no drilling, no Wi-Fi, no on-site software): (1) Clip box on DIN rail, (2) Snap magnetic sensors on machine, (3) Plug in sensors, Ethernet, and 24 V DC, (4) Platform pushes settings and data streams automatically.",
+      "source_file": "ocp_system_architecture.md",
+      "doc_type": "system_architecture",
+      "equipment_id": "general",
+      "equipment_aliases": [],
+      "equipment_type": "system",
+      "page_numbers": [],
+      "keywords": [
+        "Hardware: Acquisition Box"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "ocp_system_architecture_05",
+      "title": "OCP Predictive Vibration Monitoring System Architecture",
+      "section": "Software: Behaviour Analytics Pipeline",
+      "content": "Software: Behaviour Analytics Pipeline\nBehaviour analytics judges a window of measurements against each machine's own learned healthy behaviour across operating speed and load, rather than comparing a single point to a fixed alarm setpoint. This detects degradation weeks earlier (providing time to plan preventive maintenance instead of reactive corrective repair) and lowers false alarms.\n1. Window normalization: compute residual `r = p - x(speed, load)` so speed and load variations are removed (\"faster is not faulty\").\n2. Four statistical scores per feature per window: Level, Spread, Exceedance, and Shape.\n3. Score fusion: Mahalanobis distance `H_t = (s_t - mu)^T Sigma^-1 (s_t - mu)` producing a single anomaly score against healthy baseline windows.\n4. Persistence filtering: CUSUM chart on `H_t` (`C_t`) so a single transient bad window does not trigger a false alarm.\n5. Decision states:\n   - Normal: `H_t <= h*` and `C_t <= h`\n   - Watch: `H_t > h*` (early warning / elevated deviation)\n   - Abnormal: `C_t > h` (persistent degradation confirmed; triggers specialist AI diagnosis)\n6. Explainability and Health Index: `HI_t = 100 * exp(-H_t / h*)` mapping health score (0 to 100) to remaining useful life (RUL) / days-to-alarm forecast, while the top contributing feature scores name the physical cause.",
+      "source_file": "ocp_system_architecture.md",
+      "doc_type": "system_architecture",
+      "equipment_id": "general",
+      "equipment_aliases": [],
+      "equipment_type": "system",
+      "page_numbers": [],
+      "keywords": [
+        "Software: Behaviour Analytics Pipeline",
+        "SiC",
+        "CUSUM"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "ocp_system_architecture_06",
+      "title": "OCP Predictive Vibration Monitoring System Architecture",
+      "section": "Software: Specialist AI Models and Orchestrator",
+      "content": "Software: Specialist AI Models and Orchestrator\n- Data inputs: 3-axis vibration, motor phase current, shaft speed (RPM), load, temperature, machine configuration metadata (bearings, gears, pump vanes), and historical work orders (used as confirmed fault labels).\n- Signal processing (physics-based, no training): order tracking, envelope demodulation, time synchronous averaging (TSA), and analytical fault frequency calculation (BPFO, BPFI, BSF, FTF, GMF, VPF).\n- Shared encoder: one vibration foundation model (1D-CNN + Transformer, self-supervised) with Domain-Adversarial Neural Network (DANN) adaptation to transfer from lab test rigs to industrial field machines and across speeds.\n- Specialist ML models:\n  - Motor model: rotor bar, stator winding short, eccentricity (CNN on vibration + motor current, sideband features).\n  - Pump model: cavitation, impeller damage, unbalance (CNN-BiLSTM with physics loss at vane pass frequency VPF).\n  - Gearbox model: tooth crack, pitting, wear (TSA + attention on gear mesh frequency GMF and sidebands).\n  - Bearing model: inner race, outer race, ball, cage (Physics-Informed Neural Network PINN loss on BPFO, BPFI, BSF, FTF; flags unknown faults).\n- Orchestrator:\n  - Router: maps machine type to relevant specialist models and executes when behaviour analytics alarms.\n  - Fusion: calibrates fault probabilities and performs cross-model consistency checks.\n  - LLM Agent Governance Rule: the LLM agent reads ISO 20816 standards, OEM manuals/datasheets, and historical work orders; **it explains and recommends actions, and NEVER diagnoses independently**. Diagnosis (fault presence, fault type, confidence, severity, health index) comes strictly from the ML models and physics checks; the maintenance analyst confirms or rejects to create new ground-truth labels.",
+      "source_file": "ocp_system_architecture.md",
+      "doc_type": "system_architecture",
+      "equipment_id": "general",
+      "equipment_aliases": [],
+      "equipment_type": "general",
+      "page_numbers": [],
+      "keywords": [
+        "Software: Specialist AI Models and Orchestrator",
+        "ISO 20816",
+        "SiC",
+        "BPFO",
+        "BPFI",
+        "BSF",
+        "FTF",
+        "VPF",
+        "GMF"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "ocp_system_architecture_07",
+      "title": "OCP Predictive Vibration Monitoring System Architecture",
+      "section": "Example Platform Diagnostic Output (P-102 Pump Train)",
+      "content": "Example Platform Diagnostic Output (P-102 Pump Train)\n- Asset: P-102 Pump train (Motor 132 kW, 1475 rpm, Bearings 6316/6313, Pump 6 vanes, Flexible coupling).\n- Indicators: Velocity RMS 3.9 mm/s (+36%), Acceleration peak 1.2 g (normal), Envelope 0.8 gE (normal), 2X/1X ratio 1.65 (high), Crest factor 3.1 (normal), Temperature 58 C (normal).\n- AI diagnosis: Misalignment (Motor-pump coupling) at 82% confidence; other hypotheses: Mechanical looseness 9%, Bearing defect (BPFO) 4%.\n- Evidence & rules checked: 2X above 1X at motor DE (2X = 49.2 Hz, 3.3 mm/s), high axial vibration on both sides, behaviour change at day 74 at same load; ISO 20816-3 zone B (below fixed 4.5 mm/s alarm); envelope normal indicating bearings not involved.\n- Forecast and action: Health 74/100; at current trend velocity reaches alarm level in ~12 days; recommended action: check coupling alignment at the next planned stop within 2 weeks.",
+      "source_file": "ocp_system_architecture.md",
+      "doc_type": "system_architecture",
+      "equipment_id": "general",
+      "equipment_aliases": [],
+      "equipment_type": "general",
+      "page_numbers": [],
+      "keywords": [
+        "Example Platform Diagnostic Output (P-102 Pump Train)",
+        "6316",
+        "6313",
+        "ISO 20816-3",
+        "BPFO"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "vibration_datasets_catalog_02",
+      "title": "Vibration Datasets Catalog for Motors, Pumps, and Gearboxes",
+      "section": "Quick Picks by Machine Type",
+      "content": "Quick Picks by Machine Type\n- **Motor**: Start with Paderborn KAt (real and artificial bearing damage, vibration plus motor current, several operating conditions). Add next: ZZU-MCC5 motor, KAIST multi-sensor, and CWRU as a pipeline sanity check.\n- **Pump**: Start with NLN-EMP navy motor-pump set (the only public dataset with real industrial centrifugal pumps, hydraulic faults such as cavitation and impeller damage, motor electrical faults, and 1 to 6 severity levels). Add next: VBL-VA001 and UCI hydraulic (pump leakage). Note: pump vibration data is scarce; plan on collecting plant pump data or using transfer learning from motor and bearing datasets.\n- **Gearbox**: Start with MCC5-THU gearbox (varying speed and load, 3 severity levels per fault, compound gear plus bearing faults). Add next: Tecnalia, LASPI, and NREL GRC for real-scale validation.",
+      "source_file": "vibration_datasets_catalog.md",
+      "doc_type": "dataset_catalog",
+      "equipment_id": "general",
+      "equipment_aliases": [],
+      "equipment_type": "system",
+      "page_numbers": [],
+      "keywords": [
+        "Quick Picks by Machine Type"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "vibration_datasets_catalog_03",
+      "title": "Vibration Datasets Catalog for Motors, Pumps, and Gearboxes",
+      "section": "Motor and Bearing Datasets",
+      "content": "Motor and Bearing Datasets\n- **NLN-EMP Navy Motor-Pump Set (Royal Netherlands Navy, Univ. of Twente, 4TU)**:\n  - Machines: 11 kW motor (MG160MA class) with Grundfos NK80-250 pump at 1470 rpm (50%, 75%, 100% speed), and 22 kW motor (MG180MB class) with Grundfos NK80-160 pump at 2950 rpm (70% speed), VFD-driven.\n  - Signals: 5 accelerometers on motor and pump bearings, 3 phase currents, 3 phase voltages, sampled at 20 kHz (CSV in .7z, 60 s every 5 min, CC0 1.0).\n  - Faults and severities (1 to 6 severity levels): motor and pump bearing faults (including grease contamination), loose foot, soft foot, impeller damage, stator short, broken rotor bar, misalignment, unbalance, coupling wear, cavitation, bent shaft.\n  - Best use & caveats: Clear first choice for motor-pump diagnosis with real centrifugal pumps, hydraulic faults, electrical faults, and graded 1-6 severities. Only two machines, so validate generalization by training on one unit and testing on the other.\n- **Paderborn KAt**: Vibration + 2 motor phase currents + speed, torque, radial load, temperature at 64 kHz; 4 operating conditions (1500 and 900 rpm); 6 healthy, 12 artificial, 14 real accelerated-life damaged 6203 bearings. Best all-round motor bearing dataset; enables realistic transfer testing (train on artificial damage, test on real damage).\n- **CWRU (Case Western Reserve University)**: Drive-end and fan-end accelerometers at 12 kHz and 48 kHz; 2 hp motor, 0-3 hp load, 1797-1720 rpm; seeded EDM inner race, ball, outer race faults (0.007 to 0.040 in). Universal pipeline sanity-check benchmark; split strictly by load or file, never by random window to avoid data leakage.\n- **MaFaulDa (UFRJ)**: 2 triaxial accelerometers, tachometer, microphone (8 channels) at 50 kHz; 1,951 runs from 737 to 3,686 rpm; normal, imbalance (6-35 g), horizontal misalignment (0.5-2 mm), vertical misalignment (0.51-1.9 mm), bearing faults (outer, ball, inner). Best for shaft-level faults across wide speed range.\n- **KAIST Multi-Sensor (Varying Load)**: x/y vibration on 2 housings (25.6 kHz), acoustic (51.2 kHz), temperature, 3-phase current; loads 0, 2, 4 Nm; normal, inner/outer race (0.3, 1.0, 3.0 mm), misalignment, unbalance. Good for multimodal models with controlled severities (CC BY 4.0).\n- **KAIST PMSM Stator Faults**: 1 accelerometer (25.6 kHz) and 3-phase current (100 kHz); 1, 1.5, 3 kW PMSMs at 3000 rpm; inter-turn and inter-coil stator shorts (0.7% to 37.7% fault ratio).\n- **ZZU-MCC5 Motor (Zhengzhou, Tsinghua)**: Triaxial drive-end accelerometer, 3 currents, key-phase speed at 12.8 kHz; widest fault list including bearing (inner, outer, ball), bent rotor, broken bar, misalignment, unbalance, stator short, voltage imbalance, plus compound faults (CSV, CC BY 4.0).\n- **Broken Rotor Bar (USP, IEEE DataPort)**: 5 accelerometers, 3-phase voltage and current; 1 hp motor across 8 loads (12.5% to 100%); healthy and 1 to 4 broken rotor bars. Good for rotor bar severity; sensor bandwidth limited to 5-2000 Hz.\n- **Run-to-Failure Bearing Sets (NASA IMS, XJTU-SY, FEMTO-ST PRONOSTIA)**: Sampled at 20-25.6 kHz; accelerated or natural bearing failures. Use for remaining-useful-life (RUL) prognostics rather than multi-class fault classification.",
+      "source_file": "vibration_datasets_catalog.md",
+      "doc_type": "dataset_catalog",
+      "equipment_id": "general",
+      "equipment_aliases": [],
+      "equipment_type": "pump",
+      "page_numbers": [],
+      "keywords": [
+        "Motor and Bearing Datasets",
+        "MG160MA",
+        "MG180MB",
+        "NK80-250",
+        "NK80-160",
+        "6203"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "vibration_datasets_catalog_04",
+      "title": "Vibration Datasets Catalog for Motors, Pumps, and Gearboxes",
+      "section": "Pump Datasets",
+      "content": "Pump Datasets\n- **VBL-VA001 (ITS Surabaya, Zenodo)**: Triaxial accelerometer at 20 kHz on small Panasonic GP-129JXK domestic water pump (4,000 CSV x 5 s, 3.8 GB, CC BY 4.0); normal, bearing outer race, 3 mm misalignment, unbalance. Clean for mechanical pretraining, no hydraulic faults.\n- **UCI Hydraulic System (ZeMA)**: Vibration at 1 Hz (trend value, not waveform), pressures/motor power at 100 Hz, flows, temperatures; 2,205 cycles of 60 s; internal pump leakage (none, weak, severe) plus cooler, valve, accumulator states (CC BY 4.0).\n- **CIRA Industrial Multistage Pumps & Smart Water Pumps (Zenodo)**: Field baselines from real industrial plants (e.g., 3 x 110 kW 7-stage pumps at 1 Hz); normal operation only / system events; useful for anomaly detection false-alarm validation.",
+      "source_file": "vibration_datasets_catalog.md",
+      "doc_type": "dataset_catalog",
+      "equipment_id": "general",
+      "equipment_aliases": [],
+      "equipment_type": "general",
+      "page_numbers": [],
+      "keywords": [
+        "Pump Datasets"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "vibration_datasets_catalog_05",
+      "title": "Vibration Datasets Catalog for Motors, Pumps, and Gearboxes",
+      "section": "Gearbox Datasets",
+      "content": "Gearbox Datasets\n- **MCC5-THU Gearbox (Tsinghua)**: 2 triaxial accelerometers, input torque, key-phase speed at 12.8 kHz; 2.2 kW 2-stage parallel gearbox at 1000/2000/3000 rpm with varying load or 10/20 Nm with varying speed; healthy, missing tooth, wear, pitting, crack, broken tooth (3 severities each), and 2 compound tooth + bearing faults (240 CSV x 60 s, CC BY 4.0).\n- **Tecnalia Gearbox**: 8 accelerometers, tachometer, 2 encoders, torque, 2 currents, axial force at 20.48 kHz; speed ramps, load ramps, combined; healthy, broken tooth, bearing outer race, combined (CC BY 4.0).\n- **LASPI Gearbox (FEMTO-ST)**: 3-phase current/voltage + 1 accelerometer at 25.6 kHz; 1500/2100/2700 rpm x 0-75% load; 7 states (healthy, 2 gear faults, inner/outer race, 2 combined).\n- **NREL GRC Wind Turbine Gearbox**: 8 accelerometers + high-speed shaft RPM at 40 kHz; 750 kW real-scale gearbox with genuine field loss-of-oil damage (scuffing, fretting, dents, overheating). Use for real-scale validation rather than training.\n- **UConn Gearbox (UoC)**, **PHM 2009**, **SEU**, **Ferrara & Pretoria Planetary**: Useful for severity benchmarks (UConn 5 severities), spur/helical generalization (PHM 2009), and planetary crack prognostics (Ferrara/Pretoria).",
+      "source_file": "vibration_datasets_catalog.md",
+      "doc_type": "dataset_catalog",
+      "equipment_id": "general",
+      "equipment_aliases": [],
+      "equipment_type": "gearbox",
+      "page_numbers": [],
+      "keywords": [
+        "Gearbox Datasets"
+      ],
+      "metadata": {}
+    },
+    {
+      "chunk_id": "vibration_datasets_catalog_06",
+      "title": "Vibration Datasets Catalog for Motors, Pumps, and Gearboxes",
+      "section": "ML Training and Validation Best Practices",
+      "content": "ML Training and Validation Best Practices\n1. Never split train and test by random windows from the same recording; always split by bearing, run, load, or machine to prevent data leakage.\n2. Test cross-domain generalization: train on one load/speed and test on another, or train on artificial damage and test on real damage.\n3. Resample signals to a common rate and normalize by shaft speed (order analysis) before combining datasets.\n4. For centrifugal pumps, pretrain on motor and bearing datasets, then fine-tune on NLN-EMP and site-specific OCP pump data.\n5. Verify dataset licences before commercial deployment (CWRU, Paderborn, SEU, XJTU-SY, and Pretoria do not explicitly state licences).",
+      "source_file": "vibration_datasets_catalog.md",
+      "doc_type": "dataset_catalog",
+      "equipment_id": "general",
+      "equipment_aliases": [],
+      "equipment_type": "general",
+      "page_numbers": [],
+      "keywords": [
+        "ML Training and Validation Best Practices"
+      ],
+      "metadata": {}
+    }
+  ]
+}

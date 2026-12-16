@@ -1,0 +1,453 @@
+"""Diagnostic BM25 RAG Pipeline connecting ML fault predictions to OEM & ISO knowledge.
+
+Follows the OCP Predictive Vibration Monitoring governance principle:
+- The ML model + behaviour analytics perform the diagnosis (fault presence, fault type,
+  confidence, severity level, health index).
+- This BM25 RAG pipeline retrieves grounded OEM datasheet specs, ISO 20816-3 / IEC 60034-14
+  vibration limits, fault verification playbooks, and exact spare parts kit numbers to
+  generate an explainable engineering report and an LLM-ready grounded prompt.
+"""
+
+from __future__ import annotations
+
+import re
+from pathlib import Path
+
+from rag.bm25 import BM25FIndex
+from rag.ingestion import build_corpus
+from rag.models import (
+    Citation,
+    DiagnosticReport,
+    MLPrediction,
+    SearchFilter,
+    SearchResult,
+)
+
+SEVERITY_SCALE: dict[int, tuple[str, str]] = {
+    0: ("Healthy / Normal", "Routine automated monitoring; no maintenance action required."),
+    1: ("Incipient (Level 1/6)", "Watch state — monitor trend closely; no immediate stop required."),
+    2: ("Mild (Level 2/6)", "Low urgency — inspect at next routine PM window (2 to 4 weeks)."),
+    3: ("Moderate (Level 3/6)", "Medium urgency — schedule planned maintenance within 1 to 2 weeks and stage OEM spares."),
+    4: ("Significant (Level 4/6)", "High urgency — prioritize intervention within days; restrict peak load if possible."),
+    5: ("Severe (Level 5/6)", "Urgent — plan controlled shutdown within 24 to 48 hours to prevent secondary damage."),
+    6: ("Critical (Level 6/6)", "Immediate shutdown & lockout-tagout — do not operate until overhaul is completed."),
+}
+
+# Maps canonical ML fault classes to targeted spare-parts / maintenance query terms
+FAULT_TO_SPARE_TERMS: dict[str, str] = {
+    "healthy": "baseline vibration measurement report relubrication interval maintenance",
+    "misalignment": "coupling kit rubber blocks spacer sleeve alignment back pull-out",
+    "coupling_wear": "coupling kit rubber blocks spacer sleeve parallel key",
+    "unbalance": "impeller fan balance kit wear ring",
+    "bearing_outer_race": "kit bearing ball bearing 6309 6310 UNIREX N3 relubrication",
+    "bearing_inner_race": "kit bearing ball bearing 6309 6310 UNIREX N3 relubrication",
+    "bearing_ball": "kit bearing ball bearing 6309 6310 UNIREX N3 relubrication",
+    "bearing_cage": "kit bearing ball bearing 6309 6310 UNIREX N3 relubrication",
+    "grease_contamination": "lubricant UNIREX N3 relubrication interval grease nipple V-ring shaft seal",
+    "loose_foot": "kit foot bearing bracket hex head bolt nut base frame",
+    "soft_foot": "kit foot bearing bracket hex head bolt base frame alignment",
+    "cavitation": "mechanical seal BQQE EPDM SiC impeller NPSH suction inlet DN 100 rated flow head",
+    "impeller_damage": "impeller wear ring brass cast iron kit bearing bracket back pull-out",
+    "bent_shaft": "shaft stainless steel coupling kit bearing bracket runout",
+    "broken_rotor_bar": "rated current motor efficiency starting current PTC protection electrical data",
+    "stator_short": "stator winding insulation class PTC 160 terminal board electrical data rated current",
+}
+
+
+def evaluate_iso_20816_3(
+    velocity_rms_mm_s: float | None,
+    *,
+    is_pump_train: bool = True,
+    foundation_type: str = "rigid",
+) -> str:
+    """Classify broadband velocity RMS (mm/s) according to ISO 20816-3."""
+    if velocity_rms_mm_s is None:
+        return "Not assessed (velocity RMS not provided)"
+
+    v = velocity_rms_mm_s
+    # Group 4 centrifugal pump (rigid) or Group 2 flexible share the 2.3 / 4.5 / 7.1 thresholds;
+    # Group 2 medium motor/machine rigid uses 1.4 / 2.8 / 4.5 thresholds.
+    if is_pump_train or foundation_type == "flexible":
+        group_label = "ISO 20816-3 Group 4 (Pump, Rigid)" if is_pump_train else "ISO 20816-3 Group 2 (Flexible)"
+        if v <= 2.3:
+            return f"Zone A — Excellent / Newly Commissioned ({v:.2f} mm/s <= 2.3 mm/s, {group_label})"
+        if v <= 4.5:
+            return f"Zone B — Satisfactory / Acceptable Long-Term ({v:.2f} mm/s in 2.3–4.5 mm/s, {group_label})"
+        if v <= 7.1:
+            return f"Zone C — Unsatisfactory / Alert ({v:.2f} mm/s in 4.5–7.1 mm/s, {group_label})"
+        return f"Zone D — Unacceptable / Danger ({v:.2f} mm/s > 7.1 mm/s, {group_label})"
+
+    group_label = "ISO 20816-3 Group 2 (Medium Machine, Rigid)"
+    if v <= 1.4:
+        return f"Zone A — Excellent ({v:.2f} mm/s <= 1.4 mm/s, {group_label})"
+    if v <= 2.8:
+        return f"Zone B — Satisfactory ({v:.2f} mm/s in 1.4–2.8 mm/s, {group_label})"
+    if v <= 4.5:
+        return f"Zone C — Unsatisfactory / Alert ({v:.2f} mm/s in 2.8–4.5 mm/s, {group_label})"
+    return f"Zone D — Unacceptable / Danger ({v:.2f} mm/s > 4.5 mm/s, {group_label})"
+
+
+def _normalize_fault_key(fault_type: str) -> str:
+    return re.sub(r"[\s\-]+", "_", fault_type.strip().lower())
+
+
+def _extract_bullet_lines(text: str, prefix_keywords: tuple[str, ...], limit: int = 3) -> list[str]:
+    """Extract clean, informative sentences/lines matching domain keywords from retrieved chunks."""
+    results: list[str] = []
+    for raw_line in text.splitlines():
+        line = raw_line.strip().lstrip("-•* ").strip()
+        line = line.replace("**", "").strip()
+        if len(line) < 18:
+            continue
+        low = line.lower()
+        if any(k in low for k in prefix_keywords):
+            results.append(line)
+            if len(results) >= limit:
+                break
+    return results
+
+
+def _format_citation_tag(res: SearchResult) -> str:
+    c = res.chunk
+    pages = f" p.{','.join(str(p) for p in c.page_numbers)}" if c.page_numbers else ""
+    return f"[{c.chunk_id} | {c.source_file}{pages}]"
+
+
+class DiagnosticRAGPipeline:
+    """High-level BM25 RAG orchestrator for industrial predictive vibration monitoring."""
+
+    def __init__(self, index: BM25FIndex) -> None:
+        self.index = index
+
+    @classmethod
+    def from_directories(
+        cls,
+        datasheets_dir: Path,
+        knowledge_base_dir: Path,
+        save_index_to: Path | None = None,
+    ) -> "DiagnosticRAGPipeline":
+        chunks = build_corpus(datasheets_dir, knowledge_base_dir)
+        index = BM25FIndex().build(chunks)
+        if save_index_to is not None:
+            index.save(save_index_to)
+        return cls(index)
+
+    @classmethod
+    def from_index_file(cls, index_path: Path) -> "DiagnosticRAGPipeline":
+        return cls(BM25FIndex.load(index_path))
+
+    def search(
+        self,
+        query: str,
+        *,
+        top_k: int = 5,
+        search_filter: SearchFilter | None = None,
+        equipment_boost: list[str] | None = None,
+    ) -> list[SearchResult]:
+        """Direct BM25F search over all OEM datasheets and domain knowledge chunks."""
+        return self.index.search(
+            query,
+            top_k=top_k,
+            search_filter=search_filter,
+            equipment_boost=equipment_boost,
+        )
+
+    def explain_ml_prediction(
+        self,
+        prediction: MLPrediction,
+        *,
+        top_k_per_aspect: int = 3,
+    ) -> DiagnosticReport:
+        """Retrieve grounded OEM, ISO 20816, and spare-parts context for an ML fault prediction."""
+        active_equipment = [
+            eq
+            for eq in (prediction.motor_model, prediction.pump_model, prediction.gearbox_model)
+            if eq
+        ]
+        fault_key = _normalize_fault_key(prediction.fault_type)
+        fault_phrase = fault_key.replace("_", " ")
+        effective_severity = 0 if not prediction.fault_detected else max(prediction.severity_level, 1)
+        severity_label, urgency = SEVERITY_SCALE.get(
+            effective_severity,
+            (f"Level {effective_severity}/6", "Review with vibration specialist."),
+        )
+        iso_zone = evaluate_iso_20816_3(
+            prediction.velocity_rms_mm_s,
+            is_pump_train=bool(prediction.pump_model),
+            foundation_type=prediction.foundation_type,
+        )
+
+        # Aspect 1: Equipment OEM Specs & Baseline Vibration Limits (balanced per machine)
+        equipment_hits: list[SearchResult] = []
+        seen_eq_ids: set[str] = set()
+        if active_equipment:
+            per_eq_k = max(2, (top_k_per_aspect + len(active_equipment) - 1) // len(active_equipment))
+            for eq in active_equipment:
+                eq_query = (
+                    f"{eq} bearing DE NDE lubricant relubrication rated power speed flow head "
+                    f"shaft seal coupling vibration measurement report IEC 60034-14"
+                )
+                hits = self.index.search(
+                    eq_query,
+                    top_k=per_eq_k + 1,
+                    search_filter=SearchFilter(equipment_ids=[eq], doc_types=["oem_datasheet"]),
+                    equipment_boost=[eq],
+                )
+                added = 0
+                for h in hits:
+                    if "sound measurement" in h.chunk.section.lower():
+                        continue
+                    if h.chunk.chunk_id not in seen_eq_ids:
+                        equipment_hits.append(h)
+                        seen_eq_ids.add(h.chunk.chunk_id)
+                        added += 1
+                    if added >= per_eq_k:
+                        break
+        else:
+            equipment_hits = self.index.search(
+                "rated speed power bearing vibration measurement report IEC 60034-14",
+                top_k=top_k_per_aspect,
+                search_filter=SearchFilter(doc_types=["oem_datasheet"]),
+            )
+        eq_filter = (
+            SearchFilter(equipment_ids=active_equipment, doc_types=["oem_datasheet"])
+            if active_equipment
+            else SearchFilter(doc_types=["oem_datasheet"])
+        )
+
+        # Aspect 2: Fault Signature, ISO 20816-3 Severity Rules & Physics Verification
+        # Focus query on the primary ML fault + severity tier (avoid negative sensor phrases
+        # like "bearings not involved" pulling unrelated fault playbooks to rank #1)
+        if not prediction.fault_detected:
+            fault_query = (
+                f"Severity 0 Healthy Normal ISO 20816-3 Zone A Zone B IEC 60034-14 "
+                f"{' '.join(active_equipment)}"
+            ).strip()
+        else:
+            fault_query = (
+                f"{fault_phrase} {fault_phrase} vibration signature recommended engineering action "
+                f"ISO 20816-3 severity {effective_severity} {' '.join(active_equipment)}"
+            ).strip()
+        fault_hits = self.index.search(
+            fault_query,
+            top_k=top_k_per_aspect,
+            search_filter=SearchFilter(doc_types=["standard_reference", "system_architecture"]),
+            equipment_boost=active_equipment,
+        )
+
+        # Aspect 3: Maintenance Action & OEM Spare Parts Kits
+        spare_terms = FAULT_TO_SPARE_TERMS.get(fault_key, f"{fault_phrase} spare parts kit maintenance")
+        spares_query = f"{' '.join(active_equipment)} {spare_terms}".strip()
+        spares_hits = self.index.search(
+            spares_query,
+            top_k=top_k_per_aspect,
+            search_filter=eq_filter if active_equipment else None,
+            equipment_boost=active_equipment,
+        )
+
+        retrieved_by_aspect: dict[str, list[SearchResult]] = {
+            "equipment_baseline": equipment_hits,
+            "fault_and_severity": fault_hits,
+            "spares_and_maintenance": spares_hits,
+        }
+
+        # Deduplicated citation list preserving highest-priority aspect
+        citations: list[Citation] = []
+        seen_ids: set[str] = set()
+        for aspect, hits in retrieved_by_aspect.items():
+            for h in hits:
+                if h.chunk.chunk_id in seen_ids:
+                    continue
+                seen_ids.add(h.chunk.chunk_id)
+                citations.append(
+                    Citation(
+                        chunk_id=h.chunk.chunk_id,
+                        source_file=h.chunk.source_file,
+                        section=h.chunk.section,
+                        equipment_id=h.chunk.equipment_id,
+                        page_numbers=h.chunk.page_numbers,
+                        score=h.score,
+                        aspect=aspect,
+                    )
+                )
+
+        # Build concise, grounded engineering bullet lists directly from retrieved chunks
+        equipment_context: list[str] = []
+        for h in equipment_hits:
+            tag = _format_citation_tag(h)
+            snippets = _extract_bullet_lines(
+                h.chunk.content,
+                (
+                    "rated power",
+                    "rated speed",
+                    "rated flow",
+                    "rated head",
+                    "bearing de",
+                    "bearing nde",
+                    "lubricant",
+                    "relubrication",
+                    "iec 60034-14",
+                    "free suspension",
+                    "rigid mounting",
+                    "code for shaft seal",
+                    "coupling type",
+                ),
+                limit=3,
+            )
+            if snippets:
+                equipment_context.append(f"{h.chunk.equipment_id} ({h.chunk.section}): " + "; ".join(snippets) + f" {tag}")
+            else:
+                first_line = h.chunk.content.splitlines()[0]
+                equipment_context.append(f"{first_line} {tag}")
+
+        diagnostic_verification: list[str] = [
+            f"ISO 20816-3 Assessment: {iso_zone}",
+        ]
+        if prediction.health_index is not None:
+            hi_line = f"OCP Behaviour Analytics: State={prediction.behaviour_state}, Health Index={prediction.health_index:.1f}/100"
+            if prediction.days_to_alarm is not None:
+                hi_line += f", estimated {prediction.days_to_alarm} days to alarm threshold"
+            diagnostic_verification.append(hi_line)
+        if prediction.sensor_evidence:
+            diagnostic_verification.append("ML / Signal-Processing Evidence: " + "; ".join(prediction.sensor_evidence))
+        playbook_seen_verif = False
+        for h in fault_hits:
+            tag = _format_citation_tag(h)
+            is_playbook = "fault diagnostic playbook" in h.chunk.section.lower()
+            if is_playbook and playbook_seen_verif:
+                continue
+            if is_playbook:
+                playbook_seen_verif = True
+            snippets = _extract_bullet_lines(
+                h.chunk.content,
+                ("vibration signature", "physics check", "common causes", "zone ", f"severity {effective_severity}"),
+                limit=2,
+            )
+            for s in snippets:
+                diagnostic_verification.append(f"{s} {tag}")
+
+        recommended_actions: list[str] = [f"Urgency Policy ({severity_label}): {urgency}"]
+        playbook_seen_act = False
+        for h in fault_hits:
+            tag = _format_citation_tag(h)
+            is_playbook = "fault diagnostic playbook" in h.chunk.section.lower()
+            if is_playbook and playbook_seen_act:
+                continue
+            if is_playbook:
+                playbook_seen_act = True
+            snippets = _extract_bullet_lines(
+                h.chunk.content,
+                ("recommended engineering action", f"severity {effective_severity}"),
+                limit=2,
+            )
+            for s in snippets:
+                recommended_actions.append(f"{s} {tag}")
+
+        spare_parts_references: list[str] = []
+        for h in spares_hits:
+            tag = _format_citation_tag(h)
+            if "spare" in h.chunk.section.lower() or "kit," in h.chunk.content.lower():
+                kits = _extract_bullet_lines(h.chunk.content, ("kit,", "impeller", "spare,"), limit=4)
+                for k in kits:
+                    spare_parts_references.append(f"{h.chunk.equipment_id}: {k[:220]} {tag}")
+            else:
+                snippets = _extract_bullet_lines(
+                    h.chunk.content,
+                    ("back pull-out", "spacer coupling", "lubricant", "relubrication", "ptc", "bqqe"),
+                    limit=2,
+                )
+                for s in snippets:
+                    spare_parts_references.append(f"{h.chunk.equipment_id}: {s} {tag}")
+
+        # Executive summary
+        eq_desc = " + ".join(active_equipment) if active_equipment else "Rotating Equipment"
+        if not prediction.fault_detected:
+            summary = (
+                f"Asset {prediction.asset_id} ({eq_desc}): NO FAULT DETECTED "
+                f"(ML confidence {prediction.confidence:.0%}, {severity_label}). "
+                f"ISO 20816-3 status: {iso_zone}."
+            )
+        else:
+            alt_text = ""
+            if prediction.secondary_hypotheses:
+                top_alts = ", ".join(
+                    f"{k.replace('_', ' ')} ({v:.0%})"
+                    for k, v in sorted(prediction.secondary_hypotheses.items(), key=lambda kv: kv[1], reverse=True)[:2]
+                )
+                alt_text = f" Secondary hypotheses: {top_alts}."
+            summary = (
+                f"Asset {prediction.asset_id} ({eq_desc}): FAULT DETECTED — "
+                f"{fault_phrase.upper()} (ML confidence {prediction.confidence:.0%}, "
+                f"Severity {effective_severity}/6 — {severity_label}). "
+                f"{iso_zone}.{alt_text}"
+            )
+
+        llm_prompt = self._build_llm_prompt(
+            prediction=prediction,
+            summary=summary,
+            iso_zone=iso_zone,
+            severity_label=severity_label,
+            retrieved_by_aspect=retrieved_by_aspect,
+        )
+
+        return DiagnosticReport(
+            asset_id=prediction.asset_id,
+            fault_detected=prediction.fault_detected,
+            fault_type=fault_key,
+            confidence=prediction.confidence,
+            severity_level=effective_severity,
+            severity_label=severity_label,
+            iso_20816_zone=iso_zone,
+            urgency=urgency,
+            summary=summary,
+            equipment_context=equipment_context,
+            diagnostic_verification=diagnostic_verification,
+            recommended_actions=recommended_actions,
+            spare_parts_references=spare_parts_references,
+            citations=citations,
+            retrieved_by_aspect=retrieved_by_aspect,
+            llm_prompt=llm_prompt,
+        )
+
+    @staticmethod
+    def _build_llm_prompt(
+        *,
+        prediction: MLPrediction,
+        summary: str,
+        iso_zone: str,
+        severity_label: str,
+        retrieved_by_aspect: dict[str, list[SearchResult]],
+    ) -> str:
+        """Assemble a strictly grounded prompt for the downstream LLM maintenance agent."""
+        context_blocks: list[str] = []
+        for aspect, hits in retrieved_by_aspect.items():
+            if not hits:
+                continue
+            context_blocks.append(f"### Retrieved Context — {aspect.replace('_', ' ').title()}")
+            for h in hits:
+                tag = _format_citation_tag(h)
+                context_blocks.append(f"{tag} (BM25 score={h.score})\n{h.chunk.content}\n")
+
+        ml_json = prediction.model_dump_json(indent=2)
+        context_str = "\n".join(context_blocks)
+
+        return (
+            "SYSTEM ROLE:\n"
+            "You are the OCP Predictive Maintenance Engineering Assistant.\n"
+            "STRICT GOVERNANCE RULE: The specialist ML model and behaviour analytics engine perform\n"
+            "the diagnosis. You NEVER invent or contradict the ML fault diagnosis. Your job is to:\n"
+            "1. Clearly tell the maintenance engineer whether a fault is present, the fault type, and severity.\n"
+            "2. Cross-check the ML prediction against ISO 20816-3 / IEC 60034-14 limits and physical signatures.\n"
+            "3. Cite exact OEM specifications, bearing/seal codes, relubrication rules, and Grundfos spare part\n"
+            "   kit numbers ONLY from the retrieved context below, using inline [chunk_id | source] citations.\n"
+            "4. Give a clear, prioritized maintenance action plan with timeframe.\n\n"
+            f"EXECUTIVE ML SUMMARY:\n{summary}\n"
+            f"ISO 20816-3 CLASSIFICATION: {iso_zone}\n"
+            f"SEVERITY TIER: {severity_label}\n\n"
+            f"STRUCTURED ML MODEL OUTPUT:\n{ml_json}\n\n"
+            f"BM25 RETRIEVED KNOWLEDGE BASE CONTEXT:\n{context_str}\n"
+            "USER REQUEST:\n"
+            "Generate a concise, engineer-ready diagnostic brief answering: (1) Is there a fault?, "
+            "(2) What is the fault type and physical evidence?, (3) What is the severity & ISO 20816-3 status?, "
+            "and (4) What exact maintenance steps and OEM spare part kits are recommended?"
+        )
