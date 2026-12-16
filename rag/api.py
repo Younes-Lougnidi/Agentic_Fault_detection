@@ -1,7 +1,7 @@
 """FastAPI service exposing the OCP BM25 RAG system for agent & dashboard integration.
 
 Run with:
-    py -m uvicorn rag.api:app --reload --port 8000
+    uv run uvicorn rag.api:app --reload --port 8000
 """
 
 from __future__ import annotations

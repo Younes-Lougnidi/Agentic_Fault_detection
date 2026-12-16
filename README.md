@@ -21,22 +21,25 @@ Following the OCP Predictive Vibration Monitoring architecture:
 - `scripts/query_demo.py` — Free-text BM25 search & simulated ML prediction scenarios
 - `tests/test_bm25_rag.py` — Automated retrieval & diagnostic verification tests
 
-## Quick Start
+## Quick Start (with `uv`)
 
 ```powershell
-# 1. Build the BM25F index
-py scripts\build_index.py
+# 1. Install dependencies & create .venv
+uv sync
 
-# 2. Run a free-text BM25 query
-py scripts\query_demo.py -q "MG160MA bearing code and lubricant"
+# 2. Build the BM25F index
+uv run python scripts/build_index.py
 
-# 3. Run simulated ML fault diagnostic scenarios
-py scripts\query_demo.py -s misalignment
-py scripts\query_demo.py -s all
+# 3. Run a free-text BM25 query
+uv run python scripts/query_demo.py -q "MG160MA bearing code and lubricant"
 
-# 4. Run tests
-py tests\test_bm25_rag.py
+# 4. Run simulated ML fault diagnostic scenarios
+uv run python scripts/query_demo.py -s misalignment
+uv run python scripts/query_demo.py -s all
 
-# 5. (Optional) Start FastAPI endpoint for agent / frontend integration
-py -m uvicorn rag.api:app --reload --port 8000
+# 5. Run tests
+uv run python tests/test_bm25_rag.py
+
+# 6. (Optional) Start FastAPI endpoint for agent / frontend integration
+uv run uvicorn rag.api:app --reload --port 8000
 ```
