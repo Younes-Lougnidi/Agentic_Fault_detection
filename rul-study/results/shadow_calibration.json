@@ -1,0 +1,55 @@
+{
+  "model_sha256": "2e3d2b6a76afa16dbeeb1210feda76a78e104ef617b935df47feb3f47d61f6e9",
+  "method": "development_bearing_weighted_ratio_quantile",
+  "quantile": 0.3333333333333333,
+  "factor": 0.5088067805652111,
+  "target": "minutes to the recorded laboratory endpoint",
+  "usage": "retrospective lab comparison only",
+  "scoring": "late minutes weighted twice as heavily as early minutes",
+  "comparison": {
+    "test": {
+      "released": {
+        "mae": 24.260360428620885,
+        "late": 11.4884787745291,
+        "loss": 35.748839203149984
+      },
+      "conservative_offset0": {
+        "mae": 27.969591137290706,
+        "late": 2.5245805511309305,
+        "loss": 30.49417168842163
+      },
+      "cost_constant": {
+        "mae": 36.15310102438816,
+        "late": 3.90988384552741,
+        "loss": 40.06298486991556
+      },
+      "direct_quantile": {
+        "mae": 40.730520607291695,
+        "late": 25.612742194961935,
+        "loss": 66.34326280225362
+      }
+    },
+    "external": {
+      "released": {
+        "mae": 47.90774943807965,
+        "late": 39.027579846106505,
+        "loss": 86.93532928418615
+      },
+      "conservative_offset0": {
+        "mae": 32.69277090333819,
+        "late": 14.411407127113106,
+        "loss": 47.1041780304513
+      },
+      "cost_constant": {
+        "mae": 38.05933714755887,
+        "late": 7.976097145208004,
+        "loss": 46.03543429276687
+      },
+      "direct_quantile": {
+        "mae": 104.74694222229756,
+        "late": 93.9545543023977,
+        "loss": 198.70149652469527
+      }
+    }
+  }
+}

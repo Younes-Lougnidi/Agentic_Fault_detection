@@ -1,0 +1,63 @@
+{
+  "sha256": "2e3d2b6a76afa16dbeeb1210feda76a78e104ef617b935df47feb3f47d61f6e9",
+  "development_XJTU": {
+    "forecasted_bearings": 11,
+    "total_bearings": 12,
+    "decisions": 1153,
+    "macro_mae_min": 30.234410694908764,
+    "row_mae_min": 52.03661931787541,
+    "original_forest_macro_mae_min": 43.81067512630825,
+    "zero_forecast_macro_mae_min": 52.90909090909091,
+    "mean_positive_error_min": 11.547242708634762,
+    "paired_wins": 7,
+    "bootstrap_gain_interval_min": [
+      2.0122474466889937,
+      26.78690076504484
+    ],
+    "worst_bearing_mae_min": 87.70799966620476,
+    "interval_coverage": 0.800177999896195,
+    "mean_interval_width_min": 77.57121433872248,
+    "median_warning_among_forecasted_min": 74.0,
+    "five_or_fewer_minutes_mean_prediction": 25.42142879366174
+  },
+  "internal_XJTU": {
+    "forecasted_bearings": 3,
+    "total_bearings": 3,
+    "decisions": 269,
+    "macro_mae_min": 24.260360428620885,
+    "row_mae_min": 28.28272137548249,
+    "original_forest_macro_mae_min": 39.124782618512604,
+    "zero_forecast_macro_mae_min": 45.333333333333336,
+    "mean_positive_error_min": 11.4884787745291,
+    "paired_wins": 3,
+    "bootstrap_gain_interval_min": [
+      9.46891639528269,
+      18.337631994426896
+    ],
+    "worst_bearing_mae_min": 33.98457864737781,
+    "interval_coverage": 0.8512494106553512,
+    "mean_interval_width_min": 78.510898259459,
+    "median_warning_among_forecasted_min": 101.0,
+    "five_or_fewer_minutes_mean_prediction": 26.280998026957423
+  },
+  "external_FEMTO": {
+    "forecasted_bearings": 14,
+    "total_bearings": 17,
+    "decisions": 1090,
+    "macro_mae_min": 47.90774943807964,
+    "row_mae_min": 76.6909788268024,
+    "original_forest_macro_mae_min": 60.46391716983748,
+    "zero_forecast_macro_mae_min": 39.10714285714285,
+    "mean_positive_error_min": 39.027579846106505,
+    "paired_wins": 10,
+    "bootstrap_gain_interval_min": [
+      -2.5710923686970673,
+      26.28481562690513
+    ],
+    "worst_bearing_mae_min": 102.02542953761132,
+    "interval_coverage": 0.655294745274855,
+    "mean_interval_width_min": 80.87507550325391,
+    "median_warning_among_forecasted_min": 34.5,
+    "five_or_fewer_minutes_mean_prediction": 56.025124804662525
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "xjtu_features.csv": {
+    "url": "https://raw.githubusercontent.com/bhavjeetsinghh/bearing-early-warning-transfer/85b244f6e39668836a9bd1f601b5ff2cd1f439d9/data/xjtu_features.csv",
+    "sha256": "d62b2f2cd69779436441dd994d692aa6e6409e6e0e12c2c6cdb92e4ebbb703ea",
+    "bytes": 2743163
+  },
+  "femto_features.csv": {
+    "url": "https://raw.githubusercontent.com/bhavjeetsinghh/bearing-early-warning-transfer/85b244f6e39668836a9bd1f601b5ff2cd1f439d9/data/femto_features.csv",
+    "sha256": "b02942f056a9b60bbee822aca1a246135c0207b84be40b83c866c75bd837990d",
+    "bytes": 7931713
+  }
+}

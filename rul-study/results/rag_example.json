@@ -1,0 +1,119 @@
+{
+  "bearing_replay": {
+    "site_id": "LAB",
+    "asset_id": "xjtu/Bearing1_5",
+    "component_id": "bearing",
+    "as_of": "2026-12-17T12:41:00+00:00",
+    "forecast": {
+      "band_method": "development cross-validation residuals, nominal 80%",
+      "elapsed_min": 40.0,
+      "empirical_band_min": [
+        0,
+        66.09432186525122
+      ],
+      "evaluation": {
+        "bootstrap_gain_interval_min": [
+          9.46891639528269,
+          18.337631994426896
+        ],
+        "decisions": 269,
+        "five_or_fewer_minutes_mean_prediction": 26.280998026957423,
+        "forecasted_bearings": 3,
+        "interval_coverage": 0.8512494106553512,
+        "macro_mae_min": 24.260360428620885,
+        "mean_interval_width_min": 78.510898259459,
+        "mean_positive_error_min": 11.4884787745291,
+        "median_warning_among_forecasted_min": 101.0,
+        "original_forest_macro_mae_min": 39.124782618512604,
+        "paired_wins": 3,
+        "row_mae_min": 28.28272137548249,
+        "total_bearings": 3,
+        "worst_bearing_mae_min": 33.98457864737781,
+        "zero_forecast_macro_mae_min": 45.333333333333336
+      },
+      "minutes": 21.689452,
+      "minutes_since_alarm": 3.0,
+      "model": "trend_tree_average",
+      "model_sha256": "2e3d2b6a76afa16dbeeb1210feda76a78e104ef617b935df47feb3f47d61f6e9",
+      "rms_ratio": 5.891510517547344,
+      "target": "minutes to final recorded rig snapshot"
+    },
+    "replacement_date": null,
+    "retrieval_filters": {
+      "site_id": "LAB",
+      "asset_id": "xjtu/Bearing1_5",
+      "component_id": "bearing",
+      "approved_for_ingestion": true
+    },
+    "planning_basis": "applicable approved maintenance decision and CMMS schedule",
+    "component_type": "rolling_bearing",
+    "diagnosis": {
+      "status": "unknown"
+    },
+    "domain": "xjtu",
+    "evidence_id": "1f6bf4bdc7ce54781140739d8794915ee240a8fdaf7eec982528699f97893638",
+    "monitoring": {
+      "confirmed_rms_alarm": true,
+      "exploratory_multifeature_watch": true,
+      "minutes_observed": 40
+    },
+    "observed_at": "2026-12-17T12:40:00+00:00",
+    "permitted_use": "diagnostic review and laboratory benchmarking",
+    "quality": "verified",
+    "request_evidence": [
+      "sensor mounting and quality",
+      "speed and load at measurement",
+      "applicable OEM revision",
+      "component history and verified maintenance cases",
+      "waveform, spectrum and independent diagnostic review"
+    ],
+    "schema_version": "1.0",
+    "sensor_evidence_id": "replay-snapshot-41",
+    "status": "laboratory_forecast",
+    "next_action": "retrieve matching measurement evidence and investigate the unresolved cause"
+  },
+  "synthetic_gear": {
+    "site_id": "EXAMPLE",
+    "asset_id": "DEMO-DRIVE",
+    "component_id": "gear",
+    "as_of": "2026-12-17T12:41:00+00:00",
+    "forecast": null,
+    "replacement_date": null,
+    "retrieval_filters": {
+      "site_id": "EXAMPLE",
+      "asset_id": "DEMO-DRIVE",
+      "component_id": "gear",
+      "approved_for_ingestion": true
+    },
+    "planning_basis": "applicable approved maintenance decision and CMMS schedule",
+    "component_type": "gear",
+    "diagnosis": {
+      "evidence_id": "synthetic-workshop-record-12",
+      "family": "gear_damage",
+      "status": "confirmed"
+    },
+    "domain": "plant",
+    "evidence_id": "6ba1778f4704a403cd68b96f4e5540f16a7269db9ee3f643677dddbb1b37394b",
+    "observed_at": "2026-12-17T12:40:00+00:00",
+    "permitted_use": "diagnostic review and laboratory benchmarking",
+    "quality": "verified",
+    "request_evidence": [
+      "sensor mounting and quality",
+      "speed and load at measurement",
+      "applicable OEM revision",
+      "component history and verified maintenance cases"
+    ],
+    "schema_version": "1.0",
+    "sensor_evidence_id": "synthetic-inspection-12",
+    "status": "outside_lab_validation",
+    "next_action": "retrieve the cited diagnostic evidence and applicable procedure",
+    "work_order_planning": {
+      "status": "candidate_window_for_planner",
+      "start": "2026-12-18T14:00:00+00:00",
+      "finish": "2026-12-18T15:30:00+00:00",
+      "work_order_id": "synthetic-job-8",
+      "finish_by": "2026-12-18T18:00:00+00:00",
+      "basis": "approved work order and available outage windows"
+    }
+  }
+}

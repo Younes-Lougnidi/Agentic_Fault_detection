@@ -1,0 +1,39 @@
+{
+  "recipe": {
+    "name": "trend_tree_average",
+    "method": "blend",
+    "inputs": "compact",
+    "gate": "hard",
+    "log": true
+  },
+  "radius_min": 44.404869865251214,
+  "sklearn": "1.10.0",
+  "assets": [
+    "xjtu/Bearing1_1",
+    "xjtu/Bearing1_2",
+    "xjtu/Bearing1_3",
+    "xjtu/Bearing1_4",
+    "xjtu/Bearing2_1",
+    "xjtu/Bearing2_2",
+    "xjtu/Bearing2_3",
+    "xjtu/Bearing2_4",
+    "xjtu/Bearing3_1",
+    "xjtu/Bearing3_2",
+    "xjtu/Bearing3_3",
+    "xjtu/Bearing3_4"
+  ],
+  "columns": [
+    "hard_age",
+    "soft_age",
+    "age_on_soft",
+    "rise_time",
+    "log_level",
+    "log_slow",
+    "log_rate",
+    "peak_level",
+    "impulse",
+    "imbalance"
+  ],
+  "selection": "Lowest average of hard-gate bearing-macro MAE in leave-one-bearing and leave-one-condition-out development folds",
+  "sha256": "2e3d2b6a76afa16dbeeb1210feda76a78e104ef617b935df47feb3f47d61f6e9"
+}
